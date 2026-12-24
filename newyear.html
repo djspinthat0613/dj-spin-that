@@ -18,10 +18,11 @@
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:#fff;font:20px/1.5 var(--sans);-webkit-text-size-adjust:100%;overflow-x:clip}
 a,button,summary{touch-action:manipulation}
-#room{position:absolute;top:0;left:0;width:100%;height:760px;pointer-events:none}
+#stars{position:fixed;top:0;left:0;width:100%;pointer-events:none}#room{position:absolute;top:0;left:0;width:100%;pointer-events:none}
 main{position:relative;max-width:980px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) 60px max(18px,env(safe-area-inset-left,0px))}
 .back{display:inline-flex;align-items:center;min-height:48px;color:#fff;font-weight:700;font-size:19px;text-underline-offset:4px}
-.hero{padding-top:286px;text-align:center}
+:root{--show:322px}.hero{padding-top:calc(var(--show) - 26px);text-align:center}
+.play{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:0 0 34px}.play button{appearance:none;background:rgba(11,10,13,.6);cursor:pointer}.play .btn{min-width:0;width:auto;flex:0 1 auto;font-size:20px;min-height:58px}@media(min-width:760px){:root{--show:400px}}@media(prefers-reduced-motion:reduce){.play{display:none}}
 h1{margin:0;font:700 clamp(42px,9vw,84px)/1.02 var(--sans);letter-spacing:-.035em;text-wrap:balance}
 .lead{margin:14px auto 0;max-width:30em;font-size:21px;color:var(--soft)}
 .clocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:0 48px;margin:30px 0 14px;text-align:left}
@@ -31,7 +32,7 @@ h2{margin:0;font:700 25px/1.2 var(--sans)}
 .time b{display:block;font:700 clamp(52px,15vw,80px)/1 var(--sans);letter-spacing:-.015em;font-variant-numeric:tabular-nums}
 .time.d4 b{font-size:clamp(42px,12vw,64px)}
 .time i{font-style:normal;font-weight:600;font-size:18px;color:var(--soft)}
-#mik .in{font:700 clamp(30px,7vw,40px)/1.15 var(--sans);letter-spacing:-.02em;color:var(--gold);margin:4px 0 18px}#mik .time{margin-bottom:12px}#mik .when{margin-bottom:18px}
+#mik .btn{margin:0 12px 12px 0}@media(max-width:759px){#mik .btn{margin-right:0}}#mik .in{font:700 clamp(30px,7vw,40px)/1.15 var(--sans);letter-spacing:-.02em;color:var(--gold);margin:4px 0 18px}#mik .time{margin-bottom:12px}#mik .when{margin-bottom:18px}
 .clock p{margin:0;font-size:19px;color:var(--soft)}.clock .in{font:700 clamp(32px,8vw,44px)/1.1 var(--sans);letter-spacing:-.02em;color:var(--gold);margin:16px 0 0}
 section{border-top:2px solid var(--rule);padding:28px 0}
 section h2{font-size:clamp(30px,6vw,40px);letter-spacing:-.02em;margin-bottom:10px}
@@ -51,19 +52,20 @@ footer{border-top:2px solid var(--rule);padding-top:20px;font-size:17px;color:va
 </style>
 </head>
 <body>
-<canvas id="room" aria-hidden="true"></canvas><canvas id="sky" aria-hidden="true"></canvas><div id="ten" aria-hidden="true"></div>
+<canvas id="stars" aria-hidden="true"></canvas><canvas id="room" aria-hidden="true"></canvas><canvas id="sky" aria-hidden="true"></canvas><div id="ten" aria-hidden="true"></div>
 <main>
 <a class="back" href="./">← DJ Spin That</a>
 <div class="hero"><h1 id="h">Count down to 2027</h1><p class="lead" id="p"></p></div>
 <div class="clocks"><div class="clock" id="a"><h2>Midnight in Seoul</h2><div class="body"></div><p class="when"></p></div><div class="clock" id="b"><h2>Your midnight</h2><div class="body"></div><p class="when"></p></div></div>
-<section id="mik"><h2>Mikrokosmos to #1</h2><p id="mikP"></p><div class="body" style="max-width:480px"></div><p class="when"></p><a class="btn" href="https://mikrokosmos27.carrd.co" target="_blank" rel="noopener" data-t="mikrokosmos">See the ARMY project</a></section>
+<div class="play"><button class="btn" id="boom" type="button" data-t="fireworks">Set off fireworks</button><button class="btn" id="hold" type="button">Pause the sky</button></div>
+<section id="mik"><h2>Mikrokosmos to #1</h2><p id="mikP"></p><div class="body" style="max-width:480px"></div><p class="when"></p><a class="btn" href="https://mikrokosmos27.carrd.co" target="_blank" rel="noopener" data-t="mikrokosmos">See the ARMY project</a><a class="btn" href="https://www.youtube.com/watch?v=FVOFycytFDE" target="_blank" rel="noopener" data-t="mikrokosmos-stage">Watch the 2019 space stage</a></section>
 <section id="ago" hidden><h2>One year ago tonight</h2><p>With 12 minutes left in 2025, all seven went live on Weverse and counted down to midnight in Korea with us. It was their first New Year's greeting as seven since the army.</p><p>Their handwritten postcards had just reached ARMY with a date on them: March 20, 2026. On January 1, BIGHIT made the comeback official.</p><a class="btn" href="https://weverse.io/bts/live/0-168276423" target="_blank" rel="noopener" data-t="replay">Watch the replay on Weverse</a></section>
 <section id="wv" hidden><h2>Will they go live again?</h2><p>We don't know. If they do, it'll be on Weverse, so it's worth a look.</p><a class="btn" href="https://weverse.io/bts" target="_blank" rel="noopener" data-t="weverse">Check Weverse</a></section>
 <section id="mix"><div><h2>My 2026 Mixtape</h2><p style="margin:0">Let the DJ spin 7 surprise songs onto your tape, then fill the liner notes with your photos, clips and Top 7 moments.</p></div><a class="btn go" href="mixtape.html" data-t="mixtape">Make my mixtape</a></section>
 <section><details><summary>Songs to ring it in</summary><ol id="set"></ol><a class="btn" id="all" target="_blank" rel="noopener" data-t="set/all">Play all 5 on YouTube</a></details></section>
 <footer>Fan-made by djspinthat.net. Not affiliated with BTS, BIGHIT MUSIC or HYBE.</footer>
 </main>
-<script src="disco.js"></script>
+<script src="newyear-sky.js"></script>
 <script>
 {
 /* Seoul midnight = Dec 31 15:00 UTC. "Your midnight" comes from the fan's own device clock. */
@@ -73,23 +75,20 @@ const SEOUL=Date.UTC(YEAR-1,11,31,15),MINE=+new Date(YEAR,0,1),SAME=SEOUL===MINE
 const MIK=Date.UTC(YEAR,0,1);
 const track=p=>{try{goatcounter.count({path:"newyear/"+p,title:p,event:true})}catch(e){}};
 document.addEventListener("click",e=>{const a=e.target.closest("[data-t]");if(a)track(a.dataset.t)});
-const SET=[["Life Goes On","For the year that was","-5q5mZbe3V8"],["SWIM","The one that brought them back","b4iVv91Z6lY"],["Permission to Dance","For the last few minutes","CuklIb9d3fI"],["Yet To Come","The best moment is still ahead","kXpOEzNZ8hQ"],["Mikrokosmos","ARMY's song to start 2027","Iq6RdCTLBd8"]];
+const SET=[["Life Goes On","For the year that was","-5q5mZbe3V8"],["SWIM","The one that brought them back","b4iVv91Z6lY"],["Permission to Dance","For the last few minutes","CuklIb9d3fI"],["Yet To Come","The best moment is still ahead","kXpOEzNZ8hQ"],["Mikrokosmos","The space stage, MMA 2019","FVOFycytFDE"]];
 $("set").innerHTML=SET.map(s=>`<li><a href="https://www.youtube.com/watch?v=${s[2]}" target="_blank" rel="noopener" data-t="set/${s[0]}"><span>${s[0]}<small>${s[1]}</small></span></a></li>`).join("");
 $("all").href="https://www.youtube.com/watch_videos?video_ids="+SET.map(s=>s[2]).join(",");
 const calm=matchMedia("(prefers-reduced-motion: reduce)"),two=n=>String(n).padStart(2,"0");
-let shift=0,timer=0,shown={},done={},run=0,glow=0;
+let shift=0,timer=0,shown={},done={};
+/* stars, drones and fireworks: newyear-sky.js */
+const sky=nySky({room:$("room"),stars:$("stars"),front:$("sky"),calm,show:()=>parseInt(getComputedStyle(document.documentElement).getPropertyValue("--show"))});
+const hold=v=>{sky.pause(v);$("hold").textContent=v?"Play the sky":"Pause the sky"};
+$("boom").onclick=()=>{hold(false);sky.party();if(scrollY>120)scrollTo({top:0,behavior:"smooth"})};$("hold").onclick=()=>hold(!sky.paused());
 const now=()=>Date.now()+shift,put=(k,el,h)=>{if(shown[k]!==h){shown[k]=h;el.innerHTML=h}};
 const parts=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60]};
 function clock(k,at,t,msg){const el=$(k).querySelector(".body");if(t>=at){put(k,el,`<p class="in">${msg}</p>`);return}const[d,h,m,s]=parts(at-t);
   put(k,el,`<div class="time${d?" d4":""}" role="timer">${d?`<div><b>${d}</b><i>${d===1?"day":"days"}</i></div>`:""}<div><b>${two(h)}</b><i>hours</i></div><div><b>${two(m)}</b><i>min</i></div><div><b>${two(s)}</b><i>sec</i></div></div>`)}
-/* gold fireworks in front of the page for about 20 seconds: thin trails that fall and fade */
-function fireworks(){const cv=$("sky"),x=cv.getContext("2d"),r=Math.min(devicePixelRatio||1,2),W=innerWidth,H=innerHeight,me=++run;glow=22;cv.width=W*r;cv.height=H*r;x.setTransform(r,0,0,r,0,0);if(calm.matches)return;cv.classList.add("on");
-  const C=["#ffe9b0","#e6c577","#ffffff","#d9b3ff"];let ps=[],t0=performance.now(),last=t0,next=t0;
-  (function draw(t){if(run!==me)return;const dt=Math.min(.05,Math.max(0,(t-last)/1000));last=t;x.clearRect(0,0,W,H);x.globalCompositeOperation="lighter";
-    if(t>=next&&t-t0<18000){next=t+650+Math.random()*650;const px=W*(.12+Math.random()*.76),py=H*(.12+Math.random()*.34),c=C[Math.floor(Math.random()*4)],b=Math.min(W,900)*(.28+Math.random()*.22);for(let i=0;i<110;i++){const a=Math.random()*6.283,v=b*(.35+.65*Math.sqrt(Math.random()));ps.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1.7+Math.random()*1.1,a:0,c})}}
-    ps=ps.filter(p=>(p.a+=dt)<p.l);x.lineCap="round";for(const p of ps){const k=Math.pow(.32,dt);p.vx*=k;p.vy=p.vy*k+70*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;x.globalAlpha=Math.pow(1-p.a/p.l,1.4);x.strokeStyle=p.c;x.lineWidth=1.8;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(p.x-p.vx*.07,p.y-p.vy*.07);x.stroke()}
-    if(t-t0<21500)requestAnimationFrame(draw);else cv.classList.remove("on")})(t0)}
-function midnight(k,at,t){if(done[k]||t<at||t>at+10*MIN)return;done[k]=1;fireworks()} /* up to 10 minutes late still gets them */
+function midnight(k,at,t){if(done[k]||t<at||t>at+10*MIN)return;done[k]=1;sky.finale()} /* up to 10 minutes late still gets them */
 function tick(){clearTimeout(timer);const t=now(),s=t>=SEOUL,m=t>=MINE,big=(k,v)=>put(k,$(k),v);
   $("b").hidden=SAME;$("a").querySelector("h2").textContent=SAME?"Midnight in Seoul, and yours too":"Midnight in Seoul";
   clock("a",SEOUL,t,"It's "+YEAR+" in Seoul");clock("b",MINE,t,"It's "+YEAR+" for you");
@@ -104,14 +103,8 @@ function tick(){clearTimeout(timer);const t=now(),s=t>=SEOUL,m=t>=MINE,big=(k,v)
   const n=[["in Seoul",SEOUL],["for you",MINE]].find(a=>a[1]>t&&a[1]-t<=1e4);$("ten").classList.toggle("on",!!n);if(n)put("t",$("ten"),`<b>${Math.ceil((n[1]-t)/1000)}</b><span>to 2027 ${SAME?"in Seoul and for you":n[0]}</span>`);
   midnight("s",SEOUL,t);if(!SAME)midnight("m",MINE,t);timer=setTimeout(tick,1005-now()%1000)}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick()});
-/* the room: mirror ball and moving light */
-const cv=$("room"),x=cv.getContext("2d");let W=0,last=0;const HH=760;
-function size(){const r=Math.min(devicePixelRatio||1,2);W=document.documentElement.clientWidth;cv.width=W*r;cv.height=HH*r;x.setTransform(r,0,0,r,0,0);paint(performance.now())}
-function paint(n){const t=calm.matches?0:n/1000;x.clearRect(0,0,W,HH);const g=x.createRadialGradient(W/2,180,20,W/2,180,Math.max(W*.6,420));g.addColorStop(0,"#33291a");g.addColorStop(1,"rgba(11,10,13,0)");x.fillStyle=g;x.fillRect(0,0,W,HH);discoLight(x,W/2,184,104,t,W,HH,glow>0?2.4:1.1);x.globalCompositeOperation="destination-out";const f=x.createLinearGradient(0,HH-200,0,HH);f.addColorStop(0,"rgba(0,0,0,0)");f.addColorStop(1,"#000");x.fillStyle=f;x.fillRect(0,HH-200,W,200);x.globalCompositeOperation="source-over";discoBall(x,W/2,184,104,t)}
-function loop(n){if(!calm.matches)requestAnimationFrame(loop);if(document.hidden||n-last<40||scrollY>HH)return;glow-=Math.min(.1,(n-last)/1000);last=n;paint(n)}
-addEventListener("resize",size);size();requestAnimationFrame(loop);
 /* for previews and testing only */
-window.djNewYear={SEOUL,MINE,at(ms){shift=ms-Date.now();done={};run++;glow=0;$("sky").classList.remove("on");tick()}};
+window.djNewYear={sky,SEOUL,MINE,at(ms){shift=ms-Date.now();done={};sky.stop();tick()}};
 tick();
 }
 </script>
