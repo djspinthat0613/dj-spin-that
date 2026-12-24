@@ -56,8 +56,12 @@ button:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
 .status{font-size:14px;color:var(--muted);min-height:1.4em}
 .cta{display:flex;flex-wrap:wrap;gap:10px}
 .cta a{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);text-decoration:none;color:var(--ink);font-weight:600}
-.fine{font-size:13px;color:var(--muted);margin:0}
+.fine{font-size:16px;color:var(--muted);margin:0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pick span{font-size:16px;color:var(--muted);margin-right:4px}
+.pick button{font:600 18px "Geist",sans-serif;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:99px;padding:10px 20px;min-height:48px;cursor:pointer}
+.pick button[aria-pressed="true"]{background:var(--grad);color:#fff;border-color:transparent}
 </style>
 </head>
 <body>
@@ -75,7 +79,13 @@ button:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
 
     <div class="info">
       <h1>Boy With Luv <em>×</em> Babydoll</h1>
-      <p class="lead">The Boy With Luv surprise song from Kaohsiung Day 3, now mixed with new moments from Paris Day 1, cut to the whole of Jamie Miller's "Babydoll." Press play and the song starts with it.</p>
+      <p class="lead" id="lead">The Boy With Luv surprise song from Kaohsiung Day 3, now mixed with new moments from Paris Day 1, cut to the whole of Jamie Miller's "Babydoll." Press play and the song starts with it.</p>
+      <div class="pick" role="group" aria-label="Which version">
+        <span>Watch:</span>
+        <button id="vAll" aria-pressed="true">Original</button>
+        <button id="vDec" aria-pressed="false">December</button>
+        <button id="vBf" aria-pressed="false">Boyfriend · 30 sec</button>
+      </div>
       <div class="controls">
         <button class="btn" id="play">▶ Play with the song</button>
         <button class="btn ghost" id="restart">↺ From the top</button>
@@ -95,7 +105,7 @@ button:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
         <a href="/#tour">Which surprise song did your city get?</a>
         <a href="/">djspinthat.net</a>
       </div>
-      <p class="fine">Fan-made, not affiliated with BTS, HYBE or Jamie Miller. Fancams belong to their amazing original filmers, including @borahae_paris and @m1o.31boo for the new Paris and Jung Kook clips 🫶</p>
+      <p class="fine">Fan-made, not affiliated with BTS, HYBE or Jamie Miller. Fancams belong to their amazing original filmers, including @borahae_paris and @m1o.31boo for the Paris and Jung Kook clips. December and Boyfriend cuts, with thanks: @tokyomoonchild, @vapobangpo, @peupeu_ugh, @armymags, @elowen.jm0613, @shayrocks, @ikathrinaa, @lyyyy.sip, @daeguminz, @dash_of_purple, Boramay (via @minniijm), JJ Fandom (via @sweety_nuna), BeadyBeady (via @yuribiubiubiu), 年華 (via @glarekoo), @thvikaa_, Sasacha Burithat, JJooSG93, @meownrabbit, Sofiarmyy, merciifan, SIYU and more amazing filmers 🫶</p>
     </div>
   </section>
 </div>
@@ -104,7 +114,8 @@ button:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
 {
 const V=document.getElementById('edit'), big=document.getElementById('big'), playB=document.getElementById('play'), restartB=document.getElementById('restart');
 const timeEl=document.getElementById('time'), prog=document.getElementById('prog'), statusEl=document.getElementById('status');
-const END=175.85;
+let END=175.85, OFF=0; // OFF = where this cut starts in the song
+const songT=()=>yt.getCurrentTime()-OFF;
 let yt=null, ytReady=false, want=false, timer=null;
 const fmt=s=>{s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function say(t){statusEl.textContent=t}
@@ -119,7 +130,7 @@ setTimeout(()=>{if(!ytReady) say('Loading the song…')},1500);
 
 function onState(e){
   const S=YT.PlayerState;
-  if(e.data===S.PLAYING){ if(want){ const t=yt.getCurrentTime(); if(t<END){ if(Math.abs(V.currentTime-t)>0.2) V.currentTime=t; V.play().catch(()=>{});} setUI(true); startSync(); } }
+  if(e.data===S.PLAYING){ if(want){ const t=Math.max(0,songT()); if(t<END){ if(Math.abs(V.currentTime-t)>0.2) V.currentTime=t; V.play().catch(()=>{});} setUI(true); startSync(); } }
   else if(e.data===S.BUFFERING){ V.pause(); }
   else if(e.data===S.PAUSED){ V.pause(); if(want){ want=false; setUI(false);} }
   else if(e.data===S.ENDED){ V.pause(); want=false; setUI(false); stopSync(); }
@@ -127,24 +138,45 @@ function onState(e){
 function startSync(){ if(timer) return; timer=setInterval(sync,250); }
 function stopSync(){ clearInterval(timer); timer=null; V.playbackRate=1; }
 function sync(){
-  if(!yt||!ytReady) return; const t=yt.getCurrentTime();
-  if(t>=END){ V.pause(); V.currentTime=END; } else if(want && yt.getPlayerState()===YT.PlayerState.PLAYING){
+  if(!yt||!ytReady) return; const t=Math.max(0,songT());
+  if(t>=END){ V.pause(); V.currentTime=END; if(OFF&&want) pause(); } else if(want && yt.getPlayerState()===YT.PlayerState.PLAYING){
     const d=V.currentTime-t;
     if(Math.abs(d)>0.3){ V.currentTime=t; V.playbackRate=1; }
     else V.playbackRate = d>0.06?0.97:(d<-0.06?1.03:1);
     if(V.paused) V.play().catch(()=>{});
   }
-  timeEl.textContent=fmt(Math.min(t,END))+' / 2:56'; prog.style.width=Math.min(100,t/END*100)+'%';
+  timeEl.textContent=fmt(Math.min(t,END))+' / '+fmt(END+.3); prog.style.width=Math.min(100,t/END*100)+'%';
 }
 function play(){
   if(!ytReady){ say('The song is still loading. Try again in a second.'); return; }
-  want=true; if(yt.getPlayerState()===YT.PlayerState.ENDED||yt.getCurrentTime()>=END){ yt.seekTo(0,true); V.currentTime=0; }
+  want=true; if(yt.getPlayerState()===YT.PlayerState.ENDED||songT()>=END||songT()<-0.5){ yt.seekTo(OFF,true); V.currentTime=0; }
   yt.playVideo(); say('');
 }
 function pause(){ want=false; if(yt) yt.pauseVideo(); V.pause(); setUI(false); }
 function toggle(){ want?pause():play(); }
+const leadEl=document.getElementById('lead');
+const VERS={
+  all:{btn:'vAll',hash:'',src:'babydoll-edit.mp4?v=5',poster:'poster.jpg?v=4',off:0,end:175.85,lead:leadEl.textContent},
+  dec:{btn:'vDec',hash:'#december',src:'babydoll-december.mp4?v=1',poster:'poster-december.jpg?v=1',off:0,end:175.75,lead:'The December cut: the naughty and nice cams for all seven, mixed with Boy With Luv, for the whole of Jamie Miller\'s "Babydoll." Press play and the song starts with it.'},
+  bf:{btn:'vBf',hash:'#boyfriend',src:'babydoll-boyfriend.mp4?v=1',poster:'poster-boyfriend.jpg?v=1',off:35.09,end:29.7,lead:'Thirty seconds of Bangtan being boyfriends: the pointing, the smiles, the look back over the shoulder. It starts right at the chorus of Jamie Miller\'s "Babydoll."'}
+};
+let cur='all';
+function setVer(k){
+  if(k===cur) return;
+  const a=VERS[cur], b=VERS[k], keep=!a.off&&!b.off, t=keep?((yt&&ytReady)?Math.max(0,songT()):V.currentTime):0;
+  cur=k; OFF=b.off; END=b.end; leadEl.textContent=b.lead;
+  for(const x in VERS) document.getElementById(VERS[x].btn).setAttribute('aria-pressed',x===k);
+  V.poster=b.poster; V.src=b.src;
+  V.addEventListener('loadedmetadata',()=>{ if(t>0.1) V.currentTime=Math.min(t,END); if(want) V.play().catch(()=>{}); },{once:true});
+  if(!keep&&want&&ytReady) yt.seekTo(OFF,true);
+  timeEl.textContent=fmt(t)+' / '+fmt(END+.3); prog.style.width=Math.min(100,t/END*100)+'%';
+  try{ history.replaceState(null,'',b.hash||location.pathname); }catch(e){}
+}
+for(const x in VERS) document.getElementById(VERS[x].btn).addEventListener('click',()=>setVer(x));
+function fromHash(){ setVer(location.hash==='#december'?'dec':location.hash==='#boyfriend'?'bf':'all'); }
+fromHash(); addEventListener('hashchange',fromHash);
 playB.addEventListener('click',toggle); big.addEventListener('click',play); V.addEventListener('click',toggle);
-restartB.addEventListener('click',()=>{ if(!ytReady) return; yt.seekTo(0,true); V.currentTime=0; play(); });
+restartB.addEventListener('click',()=>{ if(!ytReady) return; yt.seekTo(OFF,true); V.currentTime=0; play(); });
 document.addEventListener('keydown',e=>{ if(e.code==='Space' && e.target===document.body){ e.preventDefault(); toggle(); } });
 }
 </script>
