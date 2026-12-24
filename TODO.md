@@ -2,6 +2,7 @@
 
 - [ ] **Fan edits:** recut the ARIRANG "Dynamite" edit to the Tropical Remix.
 - [ ] **Fan edits (on hold):** new edit to Jung Kook's "Euphoria". Still to decide: whose footage (SUGA, JK or mix), which clips, and versions (full song for the Fan edits page + silent 1-min and short cuts for Reels/TikTok). Send an audio copy of the song to time cuts to the beat.
+- [x] **After Hours · The Straw Bar:** two more SUGA water breaks (@shellyhsuuuu, @lililylin). Live 2026-12-23.
 - [x] **Fan edits:** Babydoll "December" full cut (naughty and nice cams × Boy With Luv) and a 30-second "Boyfriend" cut, with a version switch and shelf cards. Live 2026-12-23.
 - [x] **Fan edits:** "Love Is Blind" added KL soundcheck, cat shirt, leather vest and water bottle clips; credits updated. Live 2026-12-21.
 - [x] **Fan edits:** "Love Is Blind" new full cut with the new Singapore clips and a new photo, same slow pace; filmer credits updated. Live 2026-12-21.
