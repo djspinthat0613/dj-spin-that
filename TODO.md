@@ -8,6 +8,7 @@
 - [x] **Fan edits:** Babydoll "December" full cut (naughty and nice cams × Boy With Luv) and a 30-second "Boyfriend" cut, with a version switch and shelf cards. Live 2026-12-23.
 - [x] **Fan edits:** "Love Is Blind" added KL soundcheck, cat shirt, leather vest and water bottle clips; credits updated. Live 2026-12-21.
 - [x] **Fan edits:** "Love Is Blind" new full cut with the new Singapore clips and a new photo, same slow pace; filmer credits updated. Live 2026-12-21.
+- [x] **Member Christmas versions:** Standing Next to You, Running Wild, Awake, Winter Ahead (Silent Carol), Santa Claus with Jimin & RM, Perfect Christmas and the Dynamite duos on the tree; three added to the Music tab list. Live 2026-12-24
 - [x] **Christmas week:** Play all 17 on YouTube + ARMY playlists on the tree page; Jingle Bell Rock, Feliz Navidad, Oh Holy Night and Jin's Running Wild (Holiday Remix); DJ Flip It holiday edition (hides after Dec 31). Live 2026-12-21.
 - [x] **Christmas tree:** direct YouTube links for Christmas Love, Snow Flower, White Christmas and Christmas Tree; added Winter Ahead, Winter Bear and Lights (winter solstice pick). Live 2026-12-21.
 - [x] **Fan edits:** "with you? · SUGA Dec" new mix (leather jacket, leather vest and Love Is Blind clips). Live 2026-12-19.

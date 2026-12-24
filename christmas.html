@@ -188,6 +188,9 @@ function newYear(){document.documentElement.classList.add("xm-off")}
 const XM_PLAYLISTS={yt:"auto",sp:"",am:""}; /* "auto" = one YouTube link built from every video id below, in order */
 const XM_ARMY=[{n:"BTS winter/Christmas songs",by:"JmayaK",u:"https://www.youtube.com/playlist?list=PLdEiUSOxm_RM"},{n:"bts christmases",by:"Claud",u:"https://www.youtube.com/playlist?list=PLNiaV4SvMe00"}];
 const XM_SONGS=[
+ {t:"Running Wild (Holiday Remix)",who:"Jin",yr:2024,id:"TQyRdguXdF8",yt:"Jin Running Wild Holiday Remix Visualizer",st:1,note:"Official holiday version"},
+ {t:"Standing Next to You (Holiday Remix)",who:"Jung Kook",yr:2023,id:"1HlGpXaydq8",yt:"Jung Kook Standing Next to You Holiday Remix Visualizer",st:1,note:"Official holiday version"},
+ {t:"Awake (Christmas Ver.)",who:"Jin",yr:2016,sc:"https://soundcloud.com/bangtan/161204jinawake",yt:"Jin Awake Christmas ver",st:0,note:"His birthday gift to ARMY"},
  {t:"Dynamite (Holiday Remix)",who:"OT7",yr:2020,id:"y8pTFwksO7s",yt:"BTS Dynamite Holiday Remix official audio",st:1},
  {t:"Butter (Holiday Remix)",who:"OT7",yr:2021,id:"S50SYJbyXY4",yt:"BTS Butter Holiday Remix official audio",st:1},
  {t:"Christmas Day",who:"Jimin & Jung Kook",yr:2013,id:"TgBI2nkpZss",yt:"BTS Jimin Jung Kook Christmas Day 2013",st:0,note:"Their Korean take on “Mistletoe”"},
@@ -197,6 +200,7 @@ const XM_SONGS=[
  {t:"It's Beginning to Look a Lot Like Christmas",who:"V",yr:2022,id:"QH4mCEanwKI",yt:"V It's Beginning to Look a Lot Like Christmas BANGTANTV",st:0,note:"Cover"},
  {t:"White Christmas",who:"V",yr:2024,id:"r3QP1SxW1_I",yt:"Bing Crosby V White Christmas official",st:1,note:"Duet with Bing Crosby"},
  {t:"Winter Ahead",who:"V",yr:2024,id:"HAWYOuMGkK0",yt:"V Winter Ahead with PARK HYO SHIN Official MV",st:1,note:"with Park Hyo Shin"},
+ {t:"Winter Ahead (Silent Carol Ver.)",who:"V",yr:2024,id:"BUHtNO9GueA",yt:"V Winter Ahead Silent Carol Ver Visualizer",st:1,note:"with Park Hyo Shin"},
  {t:"Winter Bear",who:"V",yr:2019,id:"pk7ESz6vtyA",yt:"Winter Bear by V BANGTANTV",st:1,note:"V directed the video himself"},
  {t:"Lights",who:"OT7",yr:2019,id:"eaUpme4jalE",yt:"BTS Lights Official MV",st:1,note:"Winter solstice pick 🕯️"},
  {t:"The Christmas Song",who:"Jung Kook",yr:2025,id:"fjTvhaDsRDg",yt:"Jung Kook The Christmas Song cover BANGTANTV",st:0,note:"Cover"}];
@@ -204,25 +208,31 @@ const XM_PERF=[{t:"Santa Claus Is Comin' to Town",who:"BTS",yr:2020,id:"KKxWfiI_
  {t:"Jingle Bell Rock",who:"SUGA & V",yr:2019,id:"cEyQ0P7HjVw",yt:"BTS SUGA V Jingle Bell Rock SBS Gayo Daejeon 2019",perf:1,note:"Live · SBS Gayo Daejeon"},
  {t:"Feliz Navidad",who:"Jin & j-hope",yr:2019,id:"vFssH_mN_F0",yt:"BTS Jin j-hope Feliz Navidad SBS Gayo Daejeon 2019",perf:1,note:"Live · SBS Gayo Daejeon"},
  {t:"Oh Holy Night",who:"Jung Kook",yr:2019,id:"ysd8fdImr4Y",yt:"BTS Jung Kook Oh Holy Night SBS Gayo Daejeon 2019",perf:1,note:"Live · SBS Gayo Daejeon"},
- {t:"Running Wild (Holiday Remix)",who:"Jin",yr:2024,id:"TQyRdguXdF8",yt:"Jin Running Wild Holiday Remix Visualizer",perf:1,note:"Official visualizer"}];
+ {t:"Santa Claus Is Coming to Town",who:"Jimin & RM",yr:2019,id:"sLuAYsPUKic",yt:"BTS Jimin RM Santa Claus Is Coming To Town SBS Gayo Daejeon 2019",perf:1,note:"Live · SBS Gayo Daejeon"},
+ {t:"Perfect Christmas",who:"RM & Jung Kook",yr:2013,id:"BR0kpleAD4A",yt:"Perfect Christmas Special Sketch HYBE LABELS",perf:1,note:"with Jo Kwon, Lim Jeong Hee & Joo Hee"},
+ {t:"Dynamite (Holiday Remix): Jin & RM",who:"Jin & RM",yr:2020,id:"dfKFBPhzRr8",yt:"BTS Sing Dynamite with me Holiday Remix Jin RM",perf:1,rep:1,note:"“Sing Dynamite with me” duo video"},
+ {t:"Dynamite (Holiday Remix): j-hope & V",who:"j-hope & V",yr:2020,id:"rKjeyEVOtVQ",yt:"BTS Sing Dynamite with me Holiday Remix j-hope V",perf:1,rep:1,note:"“Sing Dynamite with me” duo video"},
+ {t:"Dynamite (Holiday Remix): Jimin & Jung Kook",who:"Jimin & Jung Kook",yr:2020,id:"4d8B9i0Szq8",yt:"BTS Sing Dynamite with me Holiday Remix Jimin Jung Kook",perf:1,rep:1,note:"“Sing Dynamite with me” duo video"}];
+/* rep:1 = same song again, so it stays out of the Play all list. sc = direct SoundCloud link; no id = not officially on YouTube */
 const OT7_HOL=["Dynamite (Holiday Remix)","Butter (Holiday Remix)"];
 const XM_ORNS=[
  {id:"ot7",star:1,name:"OT7",emo:"⭐",x:50,y:9,songs:[...OT7_HOL,"Lights"],why:"All seven together: the two Holiday Remixes, plus Lights for the winter solstice."},
- {id:"rm",name:"RM",emo:"🐨",x:50,y:30,c:"#ff4d5e",songs:["Christmas Love",...OT7_HOL],why:"RM helped make Jimin's Christmas Love, plus the OT7 Holiday Remixes."},
- {id:"jin",name:"Jin",emo:"🐹",x:37,y:45,c:"#e8c46a",songs:["Running Wild (Holiday Remix)","Feliz Navidad",...OT7_HOL],why:"His own Holiday Remix, a Feliz Navidad duet with j-hope, and the OT7 Holiday Remixes."},
+ {id:"rm",name:"RM",emo:"🐨",x:50,y:30,c:"#ff4d5e",songs:["Santa Claus Is Coming to Town","Perfect Christmas","Dynamite (Holiday Remix): Jin & RM","Christmas Love",...OT7_HOL],why:"Santa Claus Is Coming to Town with Jimin, Perfect Christmas with Jung Kook in 2013, and Dynamite with Jin. He also helped make Jimin's Christmas Love."},
+ {id:"jin",name:"Jin",emo:"🐹",x:37,y:45,c:"#e8c46a",songs:["Running Wild (Holiday Remix)","Awake (Christmas Ver.)","Feliz Navidad","Dynamite (Holiday Remix): Jin & RM",...OT7_HOL],why:"Two Christmas versions of his own songs, Feliz Navidad with j-hope, Dynamite with RM, and the OT7 Holiday Remixes."},
  {id:"suga",name:"SUGA",emo:"🐈‍⬛",x:63,y:45,c:"#3ddc84",songs:["Jingle Bell Rock",...OT7_HOL],why:"Jingle Bell Rock with V on Christmas Day 2019, plus the OT7 Holiday Remixes. (He was a snowman once, too ⛄)"},
- {id:"jhope",name:"j-hope",emo:"🐿️",x:27,y:63,c:"#b48cff",songs:["Feliz Navidad",...OT7_HOL],why:"Feliz Navidad with Jin on Christmas Day 2019, plus the OT7 Holiday Remixes."},
- {id:"jimin",name:"Jimin",emo:"🐥",x:50,y:58,c:"#ff8fc8",songs:["Christmas Love","Christmas Day"],why:"His own Christmas song, and his 2013 duet with Jung Kook."},
- {id:"v",name:"V",emo:"🧸",x:73,y:63,c:"#9fd3ff",songs:["Snow Flower","Christmas Tree","White Christmas","Winter Ahead","Winter Bear","It's Beginning to Look a Lot Like Christmas","Jingle Bell Rock"],why:"Seven of them! Four for Christmas, two for winter, and Jingle Bell Rock with SUGA."},
+ {id:"jhope",name:"j-hope",emo:"🐿️",x:27,y:63,c:"#b48cff",songs:["Feliz Navidad","Dynamite (Holiday Remix): j-hope & V",...OT7_HOL],why:"Feliz Navidad with Jin on Christmas Day 2019, Dynamite with V, plus the OT7 Holiday Remixes."},
+ {id:"jimin",name:"Jimin",emo:"🐥",x:50,y:58,c:"#ff8fc8",songs:["Christmas Love","Christmas Day","Santa Claus Is Coming to Town","Dynamite (Holiday Remix): Jimin & Jung Kook"],why:"His own Christmas song, two duets with Jung Kook, and Santa Claus Is Coming to Town with RM."},
+ {id:"v",name:"V",emo:"🧸",x:73,y:63,c:"#9fd3ff",songs:["Snow Flower","Christmas Tree","White Christmas","Winter Ahead","Winter Ahead (Silent Carol Ver.)","Winter Bear","It's Beginning to Look a Lot Like Christmas","Jingle Bell Rock","Dynamite (Holiday Remix): j-hope & V"],why:"Nine of them! His own winter and Christmas songs, Jingle Bell Rock with SUGA, and Dynamite with j-hope."},
  {id:"santa",hide:1,name:"DJ Santa",emo:"🎅",songs:["Santa Claus Is Comin' to Town"],why:"BTS sang it around a Christmas tree on The Disney Holiday Singalong (2020). Listen for RM's Santa voice: “Ho ho ho!” (SUGA was recovering from shoulder surgery, so it's six of them.)"},
  {id:"snow",hide:1,name:"DJ Snowman",emo:"⛄",songs:["Dynamite (Holiday Remix)"],why:"SUGA was a snowman once ⛄ Spin the Dynamite Holiday Remix!"},
- {id:"jk",name:"Jung Kook",emo:"🐰",x:50,y:76,c:"#e6e6f0",songs:["The Christmas Song","Oh Holy Night","Christmas Day"],why:"His Christmas cover, Oh Holy Night live in 2019, and his 2013 duet with Jimin."}];
+ {id:"jk",name:"Jung Kook",emo:"🐰",x:50,y:76,c:"#e6e6f0",songs:["Standing Next to You (Holiday Remix)","The Christmas Song","Oh Holy Night","Christmas Day","Perfect Christmas","Dynamite (Holiday Remix): Jimin & Jung Kook"],why:"His own Holiday Remix, his Christmas cover, Oh Holy Night live in 2019, two duets with Jimin, and Perfect Christmas with RM."}];
 function xmLinks(s){const q=encodeURIComponent,full=`${s.who==="OT7"?"BTS":s.who} ${s.t}`;
+  if(s.sc&&!s.id)return `<div class="xm-links"><a class="yt" href="${esc(s.sc)}" target="_blank" rel="noopener">▶ SoundCloud</a></div>`;
   let h=`<a class="yt" href="${s.id?"https://www.youtube.com/watch?v="+s.id:"https://www.youtube.com/results?search_query="+q(s.yt)}" target="_blank" rel="noopener">▶ YouTube</a>`;
   if(s.perf)return `<div class="xm-links">${h}</div>`;if(s.st)h+=`<a href="https://open.spotify.com/search/${q(full)}" target="_blank" rel="noopener">Spotify</a><a href="https://music.apple.com/us/search?term=${q(full)}" target="_blank" rel="noopener">Apple Music</a>`;
   else h+=`<a href="https://soundcloud.com/search?q=${q(full)}" target="_blank" rel="noopener">SoundCloud</a>`;
   return `<div class="xm-links">${h}</div>`}
-function xmSongLi(s){return `<li class="xm-song"><span class="t">${esc(s.t)}</span><span class="m">${esc(s.who)} · ${s.yr}${s.note?" · "+esc(s.note):""}${s.st||s.perf?"":` · <em>only on YouTube &amp; SoundCloud</em>`}</span>${xmLinks(s)}</li>`}
+function xmSongLi(s){return `<li class="xm-song"><span class="t">${esc(s.t)}</span><span class="m">${esc(s.who)} · ${s.yr}${s.note?" · "+esc(s.note):""}${s.st||s.perf?"":` · <em>only on ${s.id?"YouTube &amp; ":""}SoundCloud</em>`}</span>${xmLinks(s)}</li>`}
 function holidayLayers(day){const H=document.documentElement;if(day<7)return;
   const xmas=day===24||day===25,santa=day>=14&&day<=25,after=day>=26;
   H.classList.add("xm-tree");if(santa)H.classList.add("xm-santa");if(xmas)H.classList.add("xm-xmas");
@@ -241,15 +251,15 @@ function holidayLayers(day){const H=document.documentElement;if(day<7)return;
   const starSvg=`<svg viewBox="0 0 64 64"><path d="M32 3l8.6 18.6 20.4 2.3-15.1 13.8 4.1 20.1L32 47.6 14 57.8l4.1-20.1L3 23.9l20.4-2.3z" fill="#ffd966" stroke="#fff3c4" stroke-width="2"/></svg>`;
   T.insertAdjacentHTML("beforeend",XM_ORNS.filter(o=>!o.hide).map(o=>`<button type="button" class="xm-orn${o.star?" star":""}" data-orn="${o.id}" aria-pressed="false" aria-label="${esc(o.name)}: their Christmas songs" style="left:${o.x}%;top:${o.y}%;--oc:${o.c||"#ffd966"}">${o.star?starSvg+"<b>OT7</b>":o.emo}</button>`).join(""));
   const byT=Object.fromEntries([...XM_SONGS,...XM_PERF].map(s=>[s.t,s]));
-  const intro=()=>{const only=XM_SONGS.filter(s=>!s.st).length;R.innerHTML=`<h4>${XM_SONGS.length+XM_PERF.length} BTS Christmas &amp; winter picks</h4><p class="xm-why">From 2013 to 2025, all in one place. ${only} of them are only on YouTube and SoundCloud, so the big <b>Play all</b> button uses YouTube.</p><p class="xm-why">Tap a member's ornament to hear theirs. 👆</p>`};
+  const intro=()=>{R.innerHTML=`<h4>${XM_SONGS.length+XM_PERF.length} BTS Christmas &amp; winter picks</h4><p class="xm-why">From 2013 to 2025, all in one place. The big <b>Play all</b> button uses YouTube. Jin's Awake (Christmas Ver.) is on SoundCloud, so find it on his ornament.</p><p class="xm-why">Tap a member's ornament to hear theirs. 👆</p>`};
   intro();
   T.addEventListener("click",e=>{const b=e.target.closest(".xm-orn,.xm-snow,.xm-djsanta");if(!b)return;const was=b.getAttribute("aria-pressed")==="true";
     T.querySelectorAll(".xm-orn,.xm-snow,.xm-djsanta").forEach(x=>x.setAttribute("aria-pressed","false"));if(was){intro();return}
     b.setAttribute("aria-pressed","true");const o=XM_ORNS.find(x=>x.id===b.dataset.orn);
     R.innerHTML=`<h4>${o.star?"⭐":o.emo} ${esc(o.name)}</h4><p class="xm-why">${esc(o.why)}</p><ul class="xm-songs">${o.songs.map(t=>xmSongLi(byT[t])).join("")}</ul>`;
     if(innerWidth<=700)R.scrollIntoView({behavior:"smooth",block:"nearest"});try{track("holiday/ornament/"+o.id)}catch(_){}});
-  const P=document.getElementById("xmPl"),L=Object.assign({},XM_PLAYLISTS),every=[...XM_SONGS,...XM_PERF];if(L.yt==="auto")L.yt="https://www.youtube.com/watch_videos?video_ids="+every.map(s=>s.id).filter(Boolean).join(",");
-  P.innerHTML=(L.yt?`<a class="yt" href="${esc(L.yt)}" target="_blank" rel="noopener">▶ Play all ${every.length} on YouTube</a>`:"")+(L.sp?`<a href="${esc(L.sp)}" target="_blank" rel="noopener">Spotify playlist</a>`:"")+(L.am?`<a href="${esc(L.am)}" target="_blank" rel="noopener">Apple Music playlist</a>`:"")
+  const P=document.getElementById("xmPl"),L=Object.assign({},XM_PLAYLISTS),every=[...XM_SONGS,...XM_PERF],play=every.filter(s=>s.id&&!s.rep);if(L.yt==="auto")L.yt="https://www.youtube.com/watch_videos?video_ids="+play.map(s=>s.id).join(",");
+  P.innerHTML=(L.yt?`<a class="yt" href="${esc(L.yt)}" target="_blank" rel="noopener">▶ Play all ${play.length} on YouTube</a>`:"")+(L.sp?`<a href="${esc(L.sp)}" target="_blank" rel="noopener">Spotify playlist</a>`:"")+(L.am?`<a href="${esc(L.am)}" target="_blank" rel="noopener">Apple Music playlist</a>`:"")
     +(!L.yt&&!L.sp&&!L.am?`<p class="xm-wait">🎁 Playlist buttons for YouTube, Spotify and Apple Music go here once the playlists are made.</p>`:"");
   P.insertAdjacentHTML("afterend",`<div class="xm-army"><h4>💜 Playlists made by ARMY</h4>${XM_ARMY.map(p=>`<a href="${esc(p.u)}" target="_blank" rel="noopener"><b>${esc(p.n)}</b><span>by ${esc(p.by)} on YouTube ↗</span></a>`).join("")}</div>`);
   document.getElementById("xmAllSum").textContent=`All ${every.length} songs and performances, with where to play each one`;
