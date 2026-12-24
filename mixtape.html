@@ -55,6 +55,7 @@ ol.list button{width:52px;height:52px;border-radius:12px;border:2px solid var(--
 #deck strong{display:block;font:700 clamp(28px,7vw,38px)/1.15 var(--big);letter-spacing:-.02em;min-height:2.3em;display:grid;place-content:center;overflow-wrap:anywhere}
 #deck em{display:block;font-style:normal;color:var(--soft);min-height:30px;margin:4px 0 14px}
 #spin{width:100%;min-height:76px;font:700 26px/1.1 var(--big);background:#c8102e;border-color:#c8102e}
+#done{display:grid;gap:12px}#done .btn{width:100%;min-height:68px;font-size:23px}#done p{margin:0;color:var(--gold);font-weight:700}#done p:empty{display:none}
 .found{display:grid;gap:8px;margin:10px 0 0}
 .found button{display:grid;gap:2px;width:100%;min-height:60px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:#050506;color:#fff;font:700 20px/1.2 var(--sans);text-align:left;cursor:pointer}.found small{font-weight:500;font-size:17px;color:var(--soft)}.found p{margin:0}
 .wish{border-top:2px solid var(--line);margin-top:24px;padding-top:20px}#wishNow{display:flex;gap:12px;align-items:center;justify-content:space-between;border:2px solid var(--gold);border-radius:12px;padding:12px 14px;font-weight:700;font-size:21px;margin-bottom:10px}#wishNow button{min-height:50px;border-radius:10px;border:2px solid var(--line);background:none;color:#fff;font:700 18px var(--sans);padding:0 14px;cursor:pointer}
@@ -69,7 +70,7 @@ ol.list button{width:52px;height:52px;border-radius:12px;border:2px solid var(--
 </style>
 </head>
 <body>
-<div class="top"><a href="newyear.html">← New Year</a><button type="button" class="btn" id="shTop">Share</button></div>
+<div class="top"><a href="./">← DJ Spin That</a><button type="button" class="btn" id="shTop">Share</button></div>
 <main>
 <header class="h"><h1>My 2026 Mixtape</h1><p class="lead">Record 7 songs with the DJ, then fill the liner notes with your year. Your photos and clips stay on your phone.</p></header>
 <div class="view"><canvas id="cv" role="img" aria-label="Your mixtape. Tap to turn it over."></canvas><button type="button" class="btn" id="flip">See the track list</button></div>
@@ -78,7 +79,8 @@ ol.list button{width:52px;height:52px;border-radius:12px;border:2px solid var(--
 <section class="step"><h2>Record 7 songs</h2>
 <div id="deck"><strong id="now">Press the button</strong><em id="from">Every song was a surprise song on the ARIRANG tour</em>
 <button type="button" class="btn" id="spin">DJ, spin that!</button>
-<div class="row" id="ask" hidden><button type="button" class="btn go" id="yes">Record it</button><button type="button" class="btn" id="no">Rewind</button></div></div>
+<div class="row" id="ask" hidden><button type="button" class="btn go" id="yes">Record it</button><button type="button" class="btn" id="no">Rewind</button></div>
+<div id="done" hidden><button type="button" class="btn go" id="shNow">Share it now</button><button type="button" class="btn" id="toNotes">Add my moments</button><p id="doneSay" role="status"></p></div></div>
 <label class="l" for="q1">Or pick any BTS song</label><input type="text" id="q1" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type a song name"><label class="l" for="al1">Or look through an album</label><select id="al1"><option value="">Choose an album</option></select><div class="found" id="f1" role="status"></div>
 <h3 style="margin:22px 0 10px;font-size:22px" id="count"></h3><ol id="tracks" class="list"></ol>
 <div class="row"><button type="button" class="btn" id="fill">DJ, finish my tape</button><button type="button" class="btn" id="wipe">Start over</button></div>
@@ -95,8 +97,8 @@ ol.list button{width:52px;height:52px;border-radius:12px;border:2px solid var(--
 <label class="l" for="shows">ARIRANG shows you saw (if you want)</label><select id="shows"><option value="">Leave it off</option><option value="home">Watched from home</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8+</option></select>
 <h3 style="margin:20px 0 10px;font-size:20px">Tape color</h3><div class="pick" id="theme"></div>
 <button type="button" class="btn go next" style="width:100%;margin-top:18px">Next: save it</button></section>
-<section class="step" hidden><h2>Save and share</h2><div class="pick" id="size"><button type="button" data-v="story">Story size</button><button type="button" data-v="feed">Threads and feed</button></div>
-<button type="button" class="btn go" id="shMine" style="width:100%;margin-top:14px;min-height:68px;font-size:23px">Share my mixtape</button><p style="margin:10px 0 0">Sends your tape, track list and liner notes together, or your song list if your browser can't send pictures.</p>
+<section class="step" hidden><h2>Save and share</h2><div class="pick" id="size"><button type="button" data-v="feed">Threads and feed</button><button type="button" data-v="story">Story size</button></div>
+<button type="button" class="btn go" id="shMine" style="width:100%;margin-top:14px;min-height:68px;font-size:23px">Share my mixtape</button><p style="margin:10px 0 0">Sends your tape, track list and liner notes (if you filled them in) together, or your song list if your browser can't send pictures.</p>
 <div class="row" style="margin-top:14px"><button type="button" class="btn" id="sV">Make the video</button><button type="button" class="btn" data-pic="0">Save the tape</button><button type="button" class="btn" data-pic="1">Save the track list</button><button type="button" class="btn" data-pic="2">Save the liner notes</button><button type="button" class="btn" id="cap">Copy a caption</button></div>
 <p id="say" role="status"></p><div id="out"></div></section>
 <section class="step more" hidden><h2>Listen to it</h2><div class="pick" id="app"><button type="button" data-v="sp" aria-pressed="true">Spotify</button><button type="button" data-v="am" aria-pressed="false">Apple Music</button></div><div class="found" id="links"></div>
@@ -115,8 +117,9 @@ const SETLIST={"Run BTS":2022,"FAKE LOVE":2018,"Not Today":2017,"MIC Drop":2017,
 const IDEAS=["The March 20 comeback","All 7 live on New Year's Eve","Hearing ARIRANG for the first time","The SWIM MV","Opening night in Goyang","My first ARIRANG show","My surprise songs","Jimin's hip rolls","Yoongi & Hobi open MIC Drop","JK sings Arirang","The Butter trio","Dynamite dance break","Into the Sun ad libs","Jin's birthday in Bangkok","Christmas Butter in Singapore","The ARMY Bomb ocean"];
 /* name, dark, mid, accent, shell top, shell bottom */
 const THEMES={gold:["Gold mic","#0c0a08","#2e2416","#e6c577","#6a5633","#1b150c"],red:["ARIRANG Red","#0d0506","#3d0e16","#ff7d8d","#8a2030","#25070c"],purple:["Borahae purple","#0a0714","#2b1d55","#c2aeff","#4c3a92","#140d2e"],silver:["Silver mic","#08090b","#252a31","#e2e6eb","#747b86","#1b1f25"]};
-const S={t:[],m:Array(7).fill(""),rew:3,name:"",bias:"",shows:"",who:"",theme:"purple",title:"BTS",top:"ball",wish:"",wishBy:"",size:"story"};
+const S={t:[],m:Array(7).fill(""),rew:3,name:"",bias:"",shows:"",who:"",theme:"purple",title:"BTS",top:"ball",wish:"",wishBy:"",size:"feed"};
 const KEY="dj-mixtape-2026b";try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&Array.isArray(o.t)&&Array.isArray(o.m)&&o.m.length===7)for(const k in S)if(typeof o[k]===typeof S[k])S[k]=o[k]}catch(e){}
+try{if(!localStorage.getItem(KEY+"-feed")){S.size="feed";localStorage.setItem(KEY+"-feed","1")}}catch(e){}
 if(!THEMES[S.theme])S.theme="purple";if(!["BTS","ARIRANG"].includes(S.title))S.title="BTS";if(!["ball","dipper","fire"].includes(S.top))S.top="ball";S.t=S.t.filter(q=>q&&typeof q.s==="string").slice(0,7);
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let media=[],view=0,pos=0,busy=false,whir=0,reel=0,party=0,pool=[],spun=null;
@@ -136,10 +139,10 @@ function cassette(x,X,Y,w,h,rot){const q=T(),done=S.t.length/7;
   for(const[a,b,k]of[[40,40,.4],[w-40,40,1.1],[40,h-40,.9],[w-40,h-40,.2],[w/2,h-40,.6]]){const u=X+a,v=Y+b;x.fillStyle=grad(x,u-14,v-14,u+14,v+14,[[0,"#5e5e66"],[.5,"#c9c9d0"],[1,"#55555c"]]);x.beginPath();x.arc(u,v,13,0,7);x.fill();x.save();x.translate(u,v);x.rotate(k);x.fillStyle="#1c1c20";x.fillRect(-9,-1.8,18,3.6);x.fillRect(-1.8,-9,3.6,18);x.restore()}
   /* paper label */
   const lx=X+66,ly=Y+58,lw=w-132,lh=h-206;x.save();x.shadowColor="rgba(0,0,0,.5)";x.shadowBlur=8;x.shadowOffsetY=3;x.fillStyle=grad(x,lx,ly,lx+lw,ly+lh,[[0,"#f8f5ee"],[1,"#e4dfd4"]]);box(x,lx,ly,lw,lh,10);x.fill();x.restore();
-  x.fillStyle=INK;x.font=`800 64px ${G}`;x.fillText("A",lx+26,ly+78);x.font=`600 24px ${G}`;x.textAlign="right";x.fillText("DJ Spin That",lx+lw-26,ly+lh-24);x.textAlign="left";x.font=`800 38px ${G}`;x.fillText("OT7",lx+26,ly+lh-19);
-  const D=[[0,8],[30,0],[56,14],[84,27],[92,56],[134,60],[140,26]],dx=lx+lw/2-70,dy=ly+lh-54;x.save();x.translate(dx,dy);x.scale(1,.72);x.strokeStyle="rgba(20,18,22,.55)";x.lineWidth=2;x.beginPath();D.forEach((d,i)=>i?x.lineTo(...d):x.moveTo(...d));x.lineTo(...D[3]);x.stroke();x.restore();x.fillStyle=INK;for(const d of D){x.beginPath();x.arc(dx+d[0],dy+d[1]*.72,5.5,0,7);x.fill()}
+  x.fillStyle=INK;x.font=`800 64px ${G}`;x.fillText("A",lx+26,ly+78);x.font=`600 24px ${G}`;x.textAlign="right";x.fillText("DJ Spin That",lx+lw-26,ly+lh-33);x.textAlign="left";x.font=`800 38px ${G}`;x.fillText("OT7",lx+26,ly+lh-28);
+  const D=[[0,8],[30,0],[56,14],[84,27],[92,56],[134,60],[140,26]],z=1,dx=lx+lw/2-70*z,dy=ly+lh-42-30*z;x.save();x.translate(dx,dy);x.scale(z,z);x.strokeStyle="rgba(20,18,22,.6)";x.lineWidth=2.8;x.beginPath();D.forEach((d,i)=>i?x.lineTo(...d):x.moveTo(...d));x.lineTo(...D[3]);x.stroke();x.restore();x.fillStyle=INK;for(const d of D){x.beginPath();x.arc(dx+d[0]*z,dy+d[1]*z,5.5,0,7);x.fill()}
   const nm=fit(x,S.name.trim()||"2026 in 7 songs",`400 $px ${P}`,98,lw-190,40);x.fillStyle="#1d2a6b";x.textAlign="center";x.fillText(nm,lx+lw/2,ly+80);x.textAlign="left";x.strokeStyle="rgba(20,18,22,.45)";x.lineWidth=2;x.beginPath();x.moveTo(lx+92,ly+98);x.lineTo(lx+lw-92,ly+98);x.stroke();
-  x.fillStyle=q[3];x.fillRect(lx,ly+lh-66,lw,8);
+  x.fillStyle=q[3];x.fillRect(lx,ly+lh-92,lw,8);
   /* window: the tape winds from left to right as songs get recorded */
   const ww=610,wh=168,wx=X+w/2-ww/2,wy=ly+118,L=X+w/2-192,Q=X+w/2+192,cy=wy+wh/2;x.fillStyle=grad(x,0,wy,0,wy+wh,[[0,"#050506"],[1,"#1d1b20"]]);box(x,wx,wy,ww,wh,22);x.fill();x.save();box(x,wx,wy,ww,wh,22);x.clip();
   for(const[c,k]of[[L,1-done],[Q,done]]){const o=64+k*122,g=x.createRadialGradient(c,cy,50,c,cy,o);g.addColorStop(0,"#1f1411");g.addColorStop(.7,"#3a2620");g.addColorStop(1,"#241713");x.fillStyle=g;x.beginPath();x.arc(c,cy,o,0,7);x.fill();x.strokeStyle="rgba(255,235,220,.07)";x.lineWidth=1.5;for(let e=70;e<o;e+=7){x.beginPath();x.arc(c,cy,e,0,7);x.stroke()}
@@ -213,17 +216,17 @@ document.querySelectorAll(".next").forEach((b,i)=>b.onclick=()=>step(i+1,1));
 const has=s=>S.t.some(q=>q.s===s);
 function tracks(){const n=S.t.length;$("count").textContent=n===7?"Tape full! That's your 2026":`${n} of 7 recorded`;
   $("tracks").innerHTML=[0,1,2,3,4,5,6].map(i=>{const q=S.t[i];return q?`<li><b>${i+1}</b><span>${esc(q.s)}<small>${q.at?"DJ spun it · "+esc(q.at):"My pick"}</small></span>${i?`<button type="button" data-up="${i}" aria-label="Move ${esc(q.s)} up">↑</button>`:"<i></i>"}<button type="button" data-x="${i}" aria-label="Erase ${esc(q.s)}">×</button></li>`:`<li class="empty"><b>${i+1}</b><span style="font-weight:500">Empty</span></li>`}).join("");
-  $("spin").disabled=$("q1").disabled=$("al1").disabled=$("fill").disabled=n===7;if(n===7)$("f1").replaceChildren();$("no").textContent=S.rew?`Rewind (${S.rew} left)`:"No rewinds left";$("no").disabled=!S.rew}
-function record(q){if(S.t.length>=7||has(q.s))return;S.t.push(q);keep();tracks();if(S.t.length===7){party=6;show(0);$("now").textContent="Tape full!";$("from").textContent="Turn it over to see your track list";track("full")}else{$("now").textContent="Recorded!";$("from").textContent=`${7-S.t.length} to go`}}
+  $("spin").disabled=$("q1").disabled=$("al1").disabled=$("fill").disabled=n===7;if(n===7)$("f1").replaceChildren();$("no").textContent=S.rew?`Rewind (${S.rew} left)`:"No rewinds left";$("no").disabled=!S.rew;$("done").hidden=n!==7;$("spin").hidden=n===7||!$("ask").hidden;if(n!==7)$("doneSay").textContent="";else if(!$("deck").dataset.f){$("now").textContent="Tape full!";$("from").textContent="Share it like this, or add your moments and photos first"}$("deck").dataset.f=n===7?"1":""}
+function record(q){if(S.t.length>=7||has(q.s))return;S.t.push(q);keep();tracks();if(S.t.length===7){party=6;show(0);$("now").textContent="Tape full!";$("from").textContent="Share it like this, or add your moments and photos first";$("deck").scrollIntoView({behavior:"smooth",block:"center"});track("full")}else{$("now").textContent="Recorded!";$("from").textContent=`${7-S.t.length} to go`}}
 const pick=()=>{const l=pool.filter(q=>!has(q.s)&&(!spun||q.s!==spun.s));return l[Math.floor(Math.random()*l.length)]};
-function ask(on){$("ask").hidden=!on;$("spin").hidden=on}
+function ask(on){$("ask").hidden=!on;$("spin").hidden=on||S.t.length===7}
 function spin(){if(whir)return;const end=pick();if(!end){$("from").textContent="The songs didn't load. Check your connection and reload, or pick your own below.";return}
   whir=1;ask(false);$("spin").disabled=true;$("from").textContent="Spinning…";show(0);let n=0;const go=()=>{if(++n<(calm.matches?1:16)){$("now").textContent=pool[Math.floor(Math.random()*pool.length)].s;setTimeout(go,60+n*n*.9)}else{whir=0;spun=end;$("now").textContent=end.s;$("from").textContent=`${end.at} · from ${end.y}`;$("spin").disabled=false;ask(true);tracks();$("yes").focus({preventScroll:true})}};go();track("spin")}
 $("spin").onclick=spin;$("yes").onclick=()=>{ask(false);if(spun)record(spun);spun=null};
 $("no").onclick=()=>{if(S.rew){S.rew--;keep();spin()}};
 $("fill").onclick=()=>{ask(false);spun=null;while(S.t.length<7){const q=pick();if(!q)break;record(q)}};
 $("wipe").onclick=()=>{S.t=[];S.rew=3;spun=null;party=0;ask(false);$("now").textContent="Press the button";$("from").textContent="Every song was a surprise song on the ARIRANG tour";keep();tracks();show(0)};
-$("tracks").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.x)S.t.splice(+b.dataset.x,1);else{const i=+b.dataset.up;[S.t[i-1],S.t[i]]=[S.t[i],S.t[i-1]]}keep();tracks()};
+$("tracks").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.x){if(S.t.length===7){$("now").textContent="Press the button";$("from").textContent="One spot is open again"}S.t.splice(+b.dataset.x,1)}else{const i=+b.dataset.up;[S.t[i-1],S.t[i]]=[S.t[i],S.t[i-1]]}keep();tracks()};
 /* every song on the site's checklist (songs.json), found by typing or by album */
 const nk=t=>t.toLowerCase().normalize("NFD").replace(/[^a-z0-9\u1100-\u11ff]/g,"");
 let albums=[],played=new Set();
@@ -260,7 +263,7 @@ const press=(el,v)=>[...el.children].forEach(b=>b.setAttribute("aria-pressed",b.
 $("theme").innerHTML=Object.entries(THEMES).map(([k,v])=>`<button type="button" data-v="${k}">${v[0]}</button>`).join("");
 for(const k of["theme","size","title","top"]){press($(k),S[k]);$(k).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S[k]=b.dataset.v;press($(k),S[k]);show(0);size();keep();if(k==="top")track("top/"+S.top)})}
 /* ---- saving ---- */
-const say=m=>{$("say").textContent=m},NAMES=["tape","track-list","liner-notes"];
+const say=m=>{$("say").textContent=m;$("doneSay").textContent=m},NAMES=["tape","track-list","liner-notes"];
 const touch=()=>matchMedia("(hover:none) and (pointer:coarse)").matches;
 async function give(blob,name,kind){const u=URL.createObjectURL(blob),el=document.createElement(kind);if(kind==="video"){el.controls=el.loop=el.muted=el.playsInline=true;el.src=u}else{el.alt="Your mixtape card";el.src=u}$("out").replaceChildren(el);
   const f=new File([blob],name,{type:blob.type});let can=false;try{can=touch()&&navigator.canShare&&navigator.canShare({files:[f]})}catch(e){}
@@ -287,8 +290,10 @@ $("cap").onclick=()=>copyCap();
 const LINK="https://djspinthat.net/mixtape.html";
 $("shTop").onclick=()=>{track("share/page");const b=$("shTop"),done=t=>{b.textContent=t;setTimeout(()=>b.textContent="Share",2500)},copy=()=>(navigator.clipboard?navigator.clipboard.writeText(LINK):Promise.reject()).then(()=>done("Link copied")).catch(()=>{step(3,1);copyCap("Caption and link copied.")});
   if(navigator.share)navigator.share({title:"My 2026 Mixtape",text:"Let the DJ spin your 2026 BTS mixtape 📼💜",url:LINK}).catch(e=>{if(!e||e.name!=="AbortError")copy()});else copy()};
+$("toNotes").onclick=()=>step(1,1);
+$("shNow").onclick=()=>{track("share/now");if(!(touch()&&navigator.share))step(3,1);$("shMine").onclick()};
 $("shMine").onclick=async()=>{const b=$("shMine");if(b.disabled||busy)return;if(!S.t.length&&!S.m.some(v=>v.trim())){say("Record a song or add a moment first, then share.");return}
-  b.disabled=true;say("Getting your cards ready…");track("share/mine/"+S.size);try{const bl=await Promise.all([0,1,2].map(still)),files=bl.map((q,i)=>new File([q],`my-2026-mixtape-${i+1}-${NAMES[i]}.png`,{type:"image/png"}));
+  b.disabled=true;say("Getting your cards ready…");track("share/mine/"+S.size);try{const ns=[0];if(S.t.length||S.wish)ns.push(1);if(media.length||S.m.some(v=>v.trim()))ns.push(2);const bl=await Promise.all(ns.map(still)),files=bl.map((q,i)=>new File([q],`my-2026-mixtape-${i+1}-${NAMES[ns[i]]}.png`,{type:"image/png"}));
     let can=false;try{can=touch()&&navigator.canShare&&navigator.canShare({files})}catch(e){}
     if(can){await navigator.share({files,text:caption()});say("Shared! Thank you for making a tape.")}
     else if(navigator.share&&touch()){await navigator.share({text:caption()});say("Shared!")}
