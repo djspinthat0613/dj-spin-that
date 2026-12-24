@@ -138,13 +138,22 @@ a.pst .tx{min-height:128px;padding:12px 12px 14px}
 .bar7 .rail{margin-top:14px}
 #pick h2 small{display:block;font:600 18px/1.35 "Geist",sans-serif;color:#d3d8e6;margin-top:4px}
 
-/* Phones: smaller pictures on the cam cards, smaller member sign, same size words. */
+.ph{display:none}
+/* Phones: little squares, three across, each with its icon. Swipe for more. */
 @media (max-width:760px){
-.rail li,.pgrid li{padding-top:34px}.rail li::before,.pgrid li::before{width:min(64%,140px)}
-a.pst .art{aspect-ratio:auto!important;height:84px!important;min-height:0!important}a.pst .art svg.pic{inset:0;margin:auto;width:auto;height:52px}
-a.pst .art .pl{width:38px!important;height:38px!important;font-size:15px!important}
-.rail .mo,.pgrid .mo{top:36px;right:2px}
-.rrow .sign{width:34px;height:34px}
+.rail{grid-auto-columns:calc((100vw - 52px)/3);gap:10px;padding-top:4px}.bar7 .rail{grid-auto-columns:calc((100vw - 88px)/3)}
+.pgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px}
+.rail li,.pgrid li{padding-top:0!important;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}.rail li::before,.pgrid li::before{display:none!important}
+a.trk.pst{display:block;padding:0;height:auto;min-height:0;box-shadow:none!important;border:0!important;background:none!important}
+a.pst .art{aspect-ratio:1!important;height:auto!important;min-height:0!important;border-radius:14px!important;border:1px solid rgba(255,255,255,.22)}a.pst .art::after{display:none!important}
+a.pst .art svg.pic{inset:0;margin:auto;width:52px;height:52px}
+a.pst .art .pl{left:6px!important;bottom:6px!important;width:26px!important;height:26px!important;font-size:10px!important;padding-left:2px;box-shadow:0 1px 6px #000}
+a.pst .tx{padding:7px 1px 0!important;min-height:0!important;background:none!important;border:0!important}
+a.pst b{font-size:17px;line-height:1.15;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+a.pst .m{font-size:15px;line-height:1.25;margin-top:3px}a.pst .m.by,a.pst .by{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ph{display:block}.wd{display:none}
+.rail .mo,.pgrid .mo{top:0;right:0;width:40px;height:40px;min-height:40px;padding:0;background:none!important;box-shadow:none;font-size:18px;text-shadow:0 1px 4px #000}
+.rail .mop,.pgrid .mop{padding:6px 0 0}.mop .vote,.mop .vote>div{display:grid!important;grid-template-columns:1fr!important;gap:8px}.mop .vote button{width:100%;min-width:0;padding:8px 6px;font-size:17px;min-height:46px}.mop .rep{font-size:16px}
 }
 </style>
 </head>
@@ -444,8 +453,124 @@ const repHref=(c,r)=>"mailto:djspinthat0613@gmail.com?subject="+encodeURICompone
 const VK="ah-votes";let V={};try{V=JSON.parse(localStorage.getItem(VK))||{}}catch(e){}
 const pid=u=>{const m=String(u).match(/(?:reel|post|shorts|youtu\.be)\/([\w-]+)|[?&]v=([\w-]+)/);return m?(m[1]||m[2]):""};
 const vote=c=>{if(actOf(c)!=="x"||!pid(c.url))return"";const id=pid(c.url);return `<div class="vote" data-m="${esc(c.member)}" data-id="${esc(id)}">${V[id]?`<p class="vmsg">Thanks! You said Act ${esc(V[id])}.</p>`:`<button type="button" data-ask aria-expanded="false">Which act is this?</button>`}</div>`};
+// Phones: titles in 1 to 3 words and short site names. A new long title is cut at its first comma or dot until it gets a line here.
+const SHORT={"All she wants for Christmas": "Christmas wish",
+ "All white in green lights": "All white",
+ "Black jacket, side profile": "Side profile",
+ "Black leather in the spotlight": "Black leather",
+ "Black sleeveless, stage stroll": "Black sleeveless",
+ "Black tank and jeans": "Tank and jeans",
+ "Black vest, arms up": "Black vest",
+ "Blue lights and shadow dancers": "Blue lights",
+ "Caught on the 360 stage": "360 stage",
+ "Close enough to share breakfast": "So close",
+ "Crouches down and locks eyes": "Locks eyes",
+ "Dance break in orange lights": "Dance break",
+ "Daytime to show time edit": "Show time",
+ "First look at the haircut": "New haircut",
+ "Fixing his outfit on stage": "Outfit fix",
+ "Glove and long sleeves in teal lights": "Glove, teal lights",
+ "Glowing out of the dark": "Glowing",
+ "Goodbye to the long hair": "Long hair goodbye",
+ "Hands up in teal lights": "Hands up",
+ "Happy Hobi up close": "Happy Hobi",
+ "He turned right to us": "Turned to us",
+ "Hip shake, then the shy smile": "Hip shake",
+ "His kind of adrenaline": "Adrenaline",
+ "Hobi at the last show of the year": "Last show",
+ "Hobi driving everyone crazy": "Crazy Hobi",
+ "Hobi never switches off": "Hobi, always on",
+ "Hot and cute with the haircut": "Hot haircut",
+ "In-ears out to hear the crowd": "In-ears out",
+ "J-Hope focus · the filmer's 2nd best ever": "J-Hope focus",
+ "Jersey in blue lights": "Jersey, blue lights",
+ "Jimin focus on the last Singapore night": "Jimin focus",
+ "Jimin focus, up close": "Jimin up close",
+ "Jimin on the run": "Jimin running",
+ "Jimin with the perm": "Jimin's perm",
+ "Jin, Jimin & Jung Kook": "Jin, Jimin, JK",
+ "Jumping Joonie, dimples and all": "Jumping Joonie",
+ "Jung Kook & Jin": "JK & Jin",
+ "Jung Kook in the rain": "JK in rain",
+ "Jung Kook up close": "JK up close",
+ "Looking straight into the lens": "Eyes on us",
+ "Namjoon focus, best part": "Namjoon focus",
+ "Namjoon is huge (with V)": "Huge Namjoon",
+ "Number 04 jersey, with Jung Kook": "04 jersey",
+ "Off come the Santa pants": "Santa pants off",
+ "One for the single ladies": "Single ladies",
+ "One more look at him": "One more look",
+ "Pink hair, all black": "Pink hair",
+ "RM & Jung Kook, the strap snap": "Strap snap",
+ "RM comes over to their side": "RM comes over",
+ "RM reads a fan's sign": "Reads a sign",
+ "Rapping in a black jacket": "Rapping",
+ "Right before the shoulders came out": "Before the shoulders",
+ "Sleeveless black, pointing up": "Sleeveless black",
+ "So handsome with the haircut": "Handsome haircut",
+ "So many dance moves": "Dance moves",
+ "Soaked by Yoongi's water spray": "Water spray",
+ "Stay on this side a little longer": "Stay longer",
+ "Striped top in red lights": "Striped top",
+ "Suga & J-Hope in one frame": "SOPE",
+ "Suga comes down close": "Suga up close",
+ "Suga focus on the last Singapore night": "Suga focus",
+ "Suga in the rain": "Rainy Suga",
+ "Suga looks huge up close": "Huge Suga",
+ "Suga with the mic": "Suga, mic",
+ "Suga, Jung Kook & V triple shot": "Suga, JK, V",
+ "Tae in leopard print": "Leopard print",
+ "Tattoo through the sheer top": "Sheer top",
+ "That dreamy last look": "Dreamy look",
+ "That outfit is dangerous": "Dangerous outfit",
+ "The Day 4 outfit": "Day 4 outfit",
+ "The Min Yoongi effect": "Yoongi effect",
+ "The Night 1 fit": "Night 1 fit",
+ "The Single Ladies moment": "Single Ladies",
+ "The abs, up close": "The abs",
+ "The bicep flex she almost missed": "Bicep flex",
+ "The choreo you can't stop replaying": "That choreo",
+ "The cold stare at the end": "Cold stare",
+ "The glasses win again": "The glasses",
+ "The jacket comes off": "Jacket off",
+ "The look of betrayal": "Betrayed look",
+ "The pink hair debut": "Pink hair",
+ "The shot they waited for": "The shot",
+ "The view from the back of the stage": "Back view",
+ "Too hot for her main account": "Too hot",
+ "Too hot in Singapore": "Too hot",
+ "Too hot to handle": "Too hot",
+ "Up close in purple lights": "Purple lights",
+ "V & Jung Kook": "V & JK",
+ "V & Jung Kook · the neck grab": "Neck grab",
+ "V focus on the last night": "V focus",
+ "Vocals under the fireworks": "Fireworks vocals",
+ "Water and ice cool-down": "Water and ice",
+ "Water and the jacket comes off": "Jacket off",
+ "Water break behind the camera": "Water break",
+ "Water break by the stage lift": "Water break",
+ "Water break in reindeer ears": "Reindeer ears",
+ "Water break in the elf outfit": "Elf water break",
+ "Water break while V is talking": "Water break",
+ "Water break · All 7": "Water break",
+ "Water break · Jimin & Jin": "Jimin & Jin",
+ "Water break · Jin & Jung Kook": "Jin & JK",
+ "Water break · RM & Jung Kook": "RM & JK",
+ "Water break · V & RM": "V & RM",
+ "Weak in the knees": "Weak knees",
+ "White graphic tee, arms wide": "Arms wide",
+ "White hood, before he performs": "White hood",
+ "White jacket on the big screen": "White jacket",
+ "White tee and glasses": "Tee and glasses",
+ "White tee, hands on hips": "Hands on hips",
+ "Wiping off the sweat": "Wiping sweat",
+ "Yoongi turns into Agust D": "Agust D mode",
+ "You know what comes next": "You know…"};
+const shorty=s=>SHORT[s]||(s.split(/\s+/).length>3?s.split(/ · |, /)[0]:s);
+const siteOf=s=>s.replace(/ on Instagram$/," ·\u00a0IG").replace(/ on TikTok$/," ·\u00a0TT").replace(/ on YouTube$/," ·\u00a0YT").replace(/ on Threads$/," ·\u00a0Threads");
+const phoneTx=(c,r,t,foc,inNight,who,bar)=>{const m=bar?(c.member==="ot7"?(c.what.split(" · ")[1]||r.name).replace("Jung Kook","JK"):r.name):[who?r.name:"",inNight?"":where(c)].filter(Boolean).join(" · ");return `<span class="ph"><b>${c.check?'<span class="off new">NEW</span>':""}${esc(foc&&!bar?shorty(t):t)}</b>${m?`<span class="m">${esc(m)}</span>`:""}<span class="m by"><span class="sr">Filmed by </span>${esc(siteOf(c.credit))}</span></span>`};
 // One cam = one tap: title, night, filmer. "Which act" and "Report" sit behind the ... button.
-const trk=(c,i,inNight,who,bar)=>{const r=R.find(x=>x.id===c.member)||{},foc=c.song==="Focus cam",s=SH[c.show],t=bar?(s?night(s):c.place||"ARIRANG tour"):foc?c.what:c.song,sub=(bar?[c.member==="ot7"?c.what.split(" · ")[1]||r.name:r.name,s?fmt(s.date):""]:[who?r.name:"",foc||/ focus$/.test(c.what)?"":c.what,inNight?"":where(c)]).filter(Boolean).join(" · ");return `<li style="--mc:${r.id?col(r):"#b48cff"}"><a class="trk pst" href="${esc(c.url)}" target="_blank" rel="noopener" data-tr="${esc(c.member)}">${art(c,r,'<span class="pl" aria-hidden="true">▶</span>')}<span class="tx"><b>${c.check?'<span class="off new">NEW · TO REVIEW</span>':""}${c.official?'<span class="off">OFFICIAL</span>':""}${esc(t)}</b>${sub?`<span class="m">${esc(sub)}</span>`:""}<span class="m by"><span class="sr">Filmed by </span>${esc(c.credit)}</span></span></a><button type="button" class="mo" data-mo aria-expanded="false" aria-label="More about ${esc(t)}">⋯</button><div class="mop" hidden>${vote(c)}<a class="rep" href="${esc(repHref(c,r))}">Report this cam</a></div></li>`};
+const trk=(c,i,inNight,who,bar)=>{const r=R.find(x=>x.id===c.member)||{},foc=c.song==="Focus cam",s=SH[c.show],t=bar?(s?night(s):c.place||"ARIRANG tour"):foc?c.what:c.song,sub=(bar?[c.member==="ot7"?c.what.split(" · ")[1]||r.name:r.name,s?fmt(s.date):""]:[who?r.name:"",foc||/ focus$/.test(c.what)?"":c.what,inNight?"":where(c)]).filter(Boolean).join(" · ");return `<li style="--mc:${r.id?col(r):"#b48cff"}"><a class="trk pst" href="${esc(c.url)}" target="_blank" rel="noopener" data-tr="${esc(c.member)}">${art(c,r,'<span class="pl" aria-hidden="true">▶</span>')}<span class="tx">${phoneTx(c,r,t,foc,inNight,who,bar)}<span class="wd"><b>${c.check?'<span class="off new">NEW · TO REVIEW</span>':""}${c.official?'<span class="off">OFFICIAL</span>':""}${esc(t)}</b>${sub?`<span class="m">${esc(sub)}</span>`:""}<span class="m by"><span class="sr">Filmed by </span>${esc(c.credit)}</span></span></span></a><button type="button" class="mo" data-mo aria-expanded="false" aria-label="More about ${esc(t)}">⋯</button><div class="mop" hidden>${vote(c)}<a class="rep" href="${esc(repHref(c,r))}">Report this cam</a></div></li>`};
 // Poster pictures: a neon drawing per song, or the member's own sign. The lights move a little from poster to poster.
 const PIC={
  fire:'<path d="M50 8c4 15 21 21 21 41a21 21 0 0 1-42 0c0-10 6-15 8-23 5 3 7 7 8 12 5-8 7-18 5-30z"/><path d="M50 66c-8 0-11-6-9-13 2-5 7-8 9-14 3 6 9 9 9 16 0 6-3 11-9 11z"/>',
