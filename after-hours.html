@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>After Hours · DJ Spin That Journal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;800&family=Outfit:wght@600;800&family=JetBrains+Mono:wght@600;700&family=Black+Han+Sans&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#07080D;--panel:#0E111A;--rim:#2D374D;--ink:#F4EFFF;--muted:#B8BFD3;--red:#FF2A4B;--vio:#A855F7;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--head:Outfit,"Geist",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Geist",system-ui,sans-serif;overflow-x:clip;background-image:radial-gradient(120% 60% at 50% -10%,rgba(255,42,75,.16),transparent 60%),radial-gradient(80% 50% at 100% 10%,rgba(168,85,247,.12),transparent 60%);background-attachment:fixed}
+a{color:inherit}
+[hidden]{display:none!important}
+button,.btn{font:700 18px/1.2 var(--head);min-height:52px;padding:12px 20px;border-radius:12px;border:1px solid var(--rim);background:#141824;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;touch-action:manipulation}
+button:hover,.btn:hover{border-color:#4a5878}
+button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.go{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 0 22px rgba(255,42,75,.45)}
+.go:hover{background:#ff4a65;border-color:#ff4a65}
+.lab{font:700 16px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.rig{background:linear-gradient(180deg,#232938 0%,#141824 2%,var(--panel) 100%);border:1px solid var(--rim);border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06)}
+.onair{display:inline-flex;align-items:center;gap:8px;font:700 14px/1 var(--mono);letter-spacing:.14em;color:#ff8a98;border:1px solid rgba(255,42,75,.5);border-radius:999px;padding:8px 12px;background:rgba(255,42,75,.08);white-space:nowrap}
+.onair i{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red);animation:blink 1.4s steps(1) infinite}
+.tc{font:700 15px/1 var(--mono);color:#d9c2ff;background:#05060a;border:1px solid var(--rim);border-radius:8px;padding:8px 10px;letter-spacing:.06em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mic{flex:none}
+@keyframes blink{50%{opacity:.25}}
+@keyframes eq{0%{height:16%}100%{height:92%}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>#inside{outline:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tl li{grid-template-columns:minmax(0,1fr) 52px;align-items:center;border-bottom:1px solid var(--rim)}
+.tl a.trk{display:flex;gap:14px;border:0;border-radius:0;background:none;padding:14px 0}
+.tl a.trk .play{flex:none;display:grid;place-items:center;width:52px;height:52px;padding:0 0 0 3px;border-radius:50%;border:2px solid var(--mc);background:none;color:var(--mc);font-size:19px}
+.tl a.trk:hover .play{background:var(--mc);color:#07080d}
+.tl a.trk .by{color:#fff;font-weight:600;overflow-wrap:anywhere}
+.mo{padding:0;min-height:52px;border:0;background:none;font-size:28px;color:var(--muted)}
+.mop{grid-column:1/-1;padding:0 0 12px}.mop .rep{font-size:18px}
+.star{flex:none;width:52px;padding:0;font-size:26px;border:0;background:none;color:#ffd166}
+#inside .acts{grid-template-columns:repeat(4,minmax(0,1fr))}
+#inside .acts button{min-height:60px;padding:6px 4px;font-size:19px}#inside .acts button small{font-size:16px}
+#lock{border:0;background:none;text-decoration:underline;text-underline-offset:4px;color:var(--muted)}
+.rl b{color:#fff}</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 16px;background:rgba(7,8,13,.88);border-bottom:1px solid var(--rim);backdrop-filter:blur(8px)}
+.logo{font:400 22px "Black Han Sans",sans-serif;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+.logo .r{color:var(--red)}.logo .p{color:#b48cff}
+.logo em{font:700 13px/1 var(--mono);font-style:normal;letter-spacing:.12em;padding:5px 7px;border-radius:5px;background:var(--vio);color:var(--bg)}
+@media (max-width:520px){.top{flex-wrap:nowrap;padding:6px 14px}.logo{font-size:21px}.logo em{display:none}}
+.top a.back{white-space:nowrap;font:700 18px var(--head);color:var(--muted);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+</style>
+<header class="top"><a class="logo" href="https://djspinthat.net/" aria-label="DJ Spin That home">DJ <span class="r">Spin</span> <span class="p">That</span><em>AFTER HOURS</em></a><a class="back" href="https://djspinthat.net/moments.html">← Journal</a></header>
+
+<style>
+.door{min-height:78vh;display:grid;place-items:center;padding:28px 16px}
+.dpanel{width:min(600px,100%);padding:16px;display:grid;gap:18px}
+.drow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.dbody{padding:8px 8px 4px}
+.dtitle{font:800 clamp(44px,10vw,72px)/.95 var(--head);letter-spacing:-.01em;margin:6px 0 12px;color:#fff;text-shadow:0 0 18px rgba(255,42,75,.55),0 0 46px rgba(255,42,75,.3)}
+.dtitle small{display:block;font:700 15px/1 var(--mono);letter-spacing:.2em;color:#ff8a98;text-shadow:none;margin-bottom:12px}
+.dbody p{color:var(--muted);margin:0 0 20px;max-width:46ch}
+.col{display:grid;gap:12px}
+.specs{display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid var(--rim);padding-top:14px}
+.specs span{font:700 16px/1.25 var(--mono);letter-spacing:.03em;color:#dfe3ee;padding:8px 10px;border:1px solid var(--rim);border-radius:6px;background:#05060a}
+.door input{font:700 22px var(--mono);letter-spacing:.08em;min-height:60px;padding:12px 16px;border-radius:12px;border:2px solid var(--rim);background:#05060a;color:#fff;text-align:center;width:100%}
+.door input:focus{border-color:var(--red)}
+.err{color:#ffd166;font-weight:700;min-height:28px}
+</style>
+<style>
+.club{display:grid;justify-items:center;align-content:start;gap:14px;padding:18px 16px 32px;max-width:640px;margin:0 auto;text-align:center}
+.club .dtitle{margin:0;font-size:clamp(50px,14vw,84px)}
+.club>p{margin:0;font-size:20px;color:#dfe3ee}
+.scene{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;border-radius:18px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.scene:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.scene svg{display:block;width:100%;height:auto;max-height:52vh;border-radius:18px}
+.leaf{transition:transform .9s .45s cubic-bezier(.6,0,.3,1)}
+.leaf.l{transform-origin:190px 0}.leaf.r{transform-origin:410px 0}
+.spill{opacity:.28;transition:opacity .9s .45s}
+.open .leaf{transform:scaleX(.16)}.open .spill{opacity:1}
+.club .col{width:100%}.club .go{font-size:22px;min-height:64px}
+.club>p b{color:#fff}
+.what{width:100%;text-align:left;border-top:1px solid var(--rim)}
+.what summary{cursor:pointer;font:700 20px/1.3 var(--head);color:#fff;padding:16px 4px;min-height:56px}
+.what p{margin:0 0 12px;padding:0 4px;font-size:19px;color:#dfe3ee}
+.quiet{justify-self:center;display:inline-flex;align-items:center;min-height:48px;font-size:19px;color:#dfe3ee;text-underline-offset:4px}
+</style>
+<section class="club" id="age">
+ <h1 class="dtitle">After Hours</h1>
+ <p>Stage cams of all 7, sorted by member and night.</p>
+ <button class="scene" id="rope" type="button" aria-label="I'm 18 or older. Unhook the rope and come in.">
+  <svg viewBox="0 0 600 440" aria-hidden="true">
+   <defs>
+    <linearGradient id="gBrass" x1="0" x2="1"><stop offset="0" stop-color="#7a5313"/><stop offset=".35" stop-color="#ffe6a0"/><stop offset=".6" stop-color="#d79a34"/><stop offset="1" stop-color="#6b450d"/></linearGradient>
+    <linearGradient id="gLight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b45cff"/><stop offset=".55" stop-color="#ff4f7d"/><stop offset="1" stop-color="#ffd0a0"/></linearGradient>
+    <linearGradient id="gSpill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a95" stop-opacity=".75"/><stop offset="1" stop-color="#ff7a95" stop-opacity="0"/></linearGradient>
+    <linearGradient id="gDoor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1626"/><stop offset="1" stop-color="#160c18"/></linearGradient>
+    <pattern id="brick" width="60" height="32" patternUnits="userSpaceOnUse"><rect width="60" height="32" fill="#120e1a"/><path d="M0 .5H60M0 16.5H60M15 0V16M45 16V32" stroke="#241c33" stroke-width="2"/></pattern>
+   </defs>
+   <rect width="600" height="330" fill="url(#brick)"/>
+   <rect y="330" width="600" height="110" fill="#0b0910"/>
+   <path d="M206 330H394L500 440H100z" fill="#8d1029"/><path d="M206 330H394L500 440H100z" fill="none" stroke="#d79a34" stroke-width="3"/>
+   <path class="spill" d="M190 330H410L540 440H60z" fill="url(#gSpill)"/>
+   <rect x="176" y="46" width="248" height="284" fill="#d79a34"/><rect x="186" y="56" width="228" height="274" fill="#07080d"/>
+   <rect x="190" y="60" width="220" height="270" fill="url(#gLight)"/>
+   <g fill="#1a0a20" opacity=".85"><circle cx="300" cy="118" r="26"/><path d="M299 60h2v34h-2zM190 330v-44c14-16 28-16 40 0 12-22 30-22 42 0 12-16 32-16 44 0 12-24 30-22 42 0 14-16 34-14 52 2v42z"/></g>
+   <g stroke="#ffb3e6" stroke-width="2" opacity=".7"><path d="M276 110h48M275 124h50M290 94v48M311 94v48"/></g>
+   <g class="leaf l"><rect x="190" y="60" width="110" height="270" fill="url(#gDoor)"/><rect x="206" y="78" width="78" height="96" rx="4" fill="none" stroke="#6d3a55" stroke-width="3"/><rect x="206" y="192" width="78" height="120" rx="4" fill="none" stroke="#6d3a55" stroke-width="3"/><rect x="285" y="172" width="7" height="52" rx="3.5" fill="url(#gBrass)"/></g>
+   <g class="leaf r"><rect x="300" y="60" width="110" height="270" fill="url(#gDoor)"/><rect x="316" y="78" width="78" height="96" rx="4" fill="none" stroke="#6d3a55" stroke-width="3"/><rect x="316" y="192" width="78" height="120" rx="4" fill="none" stroke="#6d3a55" stroke-width="3"/><rect x="308" y="172" width="7" height="52" rx="3.5" fill="url(#gBrass)"/></g>
+   <g fill="none" stroke-linecap="round"><path d="M160 334V34H440V334" stroke="#ff2a4b" stroke-width="16" opacity=".22"/><path d="M160 334V34H440V334" stroke="#ff5a74" stroke-width="5"/></g>
+   <g id="posts"><g id="post"><ellipse cx="110" cy="418" rx="40" ry="10" fill="url(#gBrass)"/><rect x="103" y="222" width="14" height="194" fill="url(#gBrass)"/><rect x="95" y="232" width="30" height="16" rx="5" fill="url(#gBrass)"/><circle cx="110" cy="210" r="17" fill="url(#gBrass)"/><circle cx="105" cy="204" r="5" fill="#fff6d8"/></g><use href="#post" x="380"/></g>
+   <g fill="none" stroke-linecap="round"><path class="rp" stroke="#5c0618" stroke-width="30"/><path class="rp" stroke="#c4123a" stroke-width="22"/><path class="rp" stroke="#ff6a86" stroke-width="5" opacity=".6" transform="translate(0 -5)"/></g>
+   <circle cx="116" cy="242" r="13" fill="url(#gBrass)"/><circle id="hook" r="13" fill="url(#gBrass)"/>
+   <g id="tag"><rect x="-62" y="-2" width="124" height="66" rx="12" fill="#0b0910" stroke="#ffd98a" stroke-width="4"/><text y="46" text-anchor="middle" font-family="Outfit,system-ui,sans-serif" font-weight="800" font-size="42" fill="#fff">18+</text></g>
+  </svg>
+ </button>
+ <div class="col">
+  <button class="go" id="yes18" type="button">I'm 18 or older · Let me in</button>
+  <a class="quiet" href="https://djspinthat.net/moments.html">Back to the Journal</a>
+ </div>
+ <details class="what"><summary>What is After Hours?</summary>
+  <p>Focus cams of each member on stage: the dancing, the outfits, the looks that ruin your whole week. Nothing explicit, and no AI.</p>
+  <p>Every cam names the fan who filmed it and opens on their own post. Is one yours and you want it down? DM <a href="https://www.instagram.com/djspinthat0613/" target="_blank" rel="noopener">@djspinthat0613</a>.</p>
+  <p>Love all 7. Keep it respectful.</p>
+ </details>
+</section>
+
+<style>
+.wrap{max-width:1040px;margin:0 auto;padding:18px 16px 50px}
+.deck{padding:14px;display:grid;gap:14px}
+.deck .drow h1{font:800 clamp(30px,6vw,44px)/1 var(--head);margin:0}
+.meter{display:flex;align-items:flex-end;gap:4px;height:28px}
+.meter i{width:6px;height:40%;border-radius:2px;background:linear-gradient(0deg,var(--red),#ff8a98);animation:eq 1s ease-in-out infinite alternate}
+.meter i:nth-child(2){animation-delay:-.4s}.meter i:nth-child(3){animation-delay:-.2s}.meter i:nth-child(4){animation-delay:-.7s}.meter i:nth-child(5){animation-delay:-.1s}
+.np{display:flex;align-items:center;gap:12px}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#05060a;border:1px solid var(--rim);border-radius:14px;padding:6px}
+.sw button{border:0;background:transparent;color:var(--muted);min-height:50px}
+.sw button[aria-pressed=true]{background:#1b2030;color:#fff;box-shadow:inset 0 0 0 1px #4a5878,0 0 0 1px rgba(0,0,0,.4)}
+.sw button[aria-pressed=true]::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red)}
+.hint{color:#dfe3ee;margin:0}
+.sw button{white-space:nowrap;padding:10px 8px}
+@media (max-width:760px){.wrap{padding-top:10px}.deck{padding:12px;gap:10px}.deck .np,.deck .tc{display:none}.deck .drow:first-child{display:none}.deck .hint{display:none}}
+#inside.inroom .deck,#inside.inroom #pick{display:none}
+#inside.finding #vMember,#inside.finding #vShow{display:none}
+.find{position:relative;margin-top:12px}
+.find input{width:100%;box-sizing:border-box;font:600 20px "Geist",sans-serif;min-height:60px;padding:10px 64px 10px 16px;border-radius:14px;border:2px solid #4a5878;background:#05060a;color:#fff;-webkit-appearance:none;appearance:none}
+.find input::placeholder{color:#b9c1d6;opacity:1}.find input::-webkit-search-cancel-button{display:none}
+.find input:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+.find button{position:absolute;right:6px;top:6px;width:48px;min-height:48px;padding:0;border:0;background:transparent;color:#fff;font-size:24px}
+#vFind h2{font:800 clamp(24px,5vw,32px)/1.15 var(--head);margin:18px 0 12px}#vFind .sub{font-size:19px}
+.who{color:var(--mc)!important;font-weight:800;font-size:18px}
+.rem{display:flex;align-items:center;gap:14px;min-height:60px;cursor:pointer;font:700 20px/1.25 var(--head);color:#fff}
+.rem input{flex:none;width:32px;height:32px;min-height:0;margin:0;accent-color:#ff2d4f}.rem small{display:block;font:500 17px/1.3 "Geist",sans-serif;color:#b9c1d6}
+</style>
+<main class="wrap" id="inside" hidden>
+ <div class="deck rig">
+  <div class="drow">
+   <div class="np"><div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><span class="lab">Now playing</span></div>
+   <span class="tc" data-clock aria-hidden="true">00:00:00</span>
+  </div>
+  <div class="drow"><h1>After Hours</h1><span class="lab" id="count"></span></div>
+  <p class="hint">Love your bias, respect all seven.</p>
+  <div class="sw" role="group" aria-label="View">
+   <button type="button" id="tMember" aria-pressed="true">By member</button>
+   <button type="button" id="tShow" aria-pressed="false">By night</button>
+  </div>
+  <div class="find" role="search"><input id="q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search the cams" placeholder="Search song, city, night…"><button type="button" id="qx" aria-label="Clear search" hidden>✕</button></div>
+ </div>
+
+<style>
+#pick h2{font:800 clamp(26px,5vw,34px)/1.1 var(--head);margin:18px 0 12px}
+.chs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.chs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#pick h2{margin:14px 0 10px}}
+/* Each member is a neon sign on a lit stage: own color, own sign, own name. */
+.ch{all:unset;box-sizing:border-box;cursor:pointer;position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:184px;padding:12px 14px;border-radius:18px;border:2px solid color-mix(in srgb,var(--mc) 55%,#0b0d14);background:
+ radial-gradient(70% 46% at 50% 104%,color-mix(in srgb,var(--mc) 62%,transparent),transparent 72%),
+ conic-gradient(from 158deg at 22% -12%,transparent 0 6deg,color-mix(in srgb,var(--mc) 30%,transparent) 14deg,transparent 24deg),
+ conic-gradient(from 178deg at 82% -12%,transparent 0 4deg,color-mix(in srgb,var(--mc) 26%,transparent) 14deg,transparent 26deg),#07080d;-webkit-tap-highlight-color:transparent;transition:transform .18s,box-shadow .18s}
+.ch::after{content:"";position:absolute;inset:auto 0 0 0;height:34px;z-index:-1;background:radial-gradient(circle,var(--mc) 0 1.6px,transparent 2.4px) 0 0/17px 12px,radial-gradient(circle,#fff 0 1px,transparent 1.8px) 8px 6px/23px 15px;opacity:.55;-webkit-mask:linear-gradient(transparent,#000);mask:linear-gradient(transparent,#000)}
+.ch:hover{transform:translateY(-3px);box-shadow:0 10px 34px color-mix(in srgb,var(--mc) 38%,transparent)}
+.ch:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.sign{display:block;flex:none;color:var(--mc);filter:drop-shadow(0 0 5px var(--mc)) drop-shadow(0 0 14px color-mix(in srgb,var(--mc) 70%,transparent))}
+.sign *{vector-effect:non-scaling-stroke}
+.ch .sign{width:84px;height:84px;margin:0 auto auto}
+.ch .nm{font:800 32px/1.02 var(--head);color:#fff;text-shadow:0 0 12px color-mix(in srgb,var(--mc) 85%,transparent),0 2px 8px #000;margin-top:8px}
+.ch .nm.lg{font-size:27px}
+.ch .meta{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:5px;font:700 18px/1.2 "Geist",sans-serif;color:#fff;text-shadow:0 1px 5px #000,0 0 3px #000}
+.ch .meta span:last-child{display:flex}
+@media (max-width:760px){.ch{min-height:134px;padding:10px 12px}.ch .sign{position:absolute;right:8px;top:8px;width:58px;height:58px;margin:0}.ch .nm{font-size:29px}.ch .nm.lg{font-size:24px}.ch .ko{position:absolute;left:12px;top:12px}}
+.ch .ko{font:700 18px/1 "Geist",system-ui,sans-serif;color:#fff;opacity:.92;text-shadow:0 1px 4px #000}
+/* My bias shortcut */
+.mine{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:14px;margin-top:14px;padding:12px 16px;min-height:88px;border-radius:18px;border:3px solid var(--mc);background:radial-gradient(80% 160% at 0 50%,color-mix(in srgb,var(--mc) 40%,transparent),transparent 75%),#0a0c13;box-shadow:0 0 24px color-mix(in srgb,var(--mc) 35%,transparent)}
+.mine:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.mine .sign{width:58px;height:58px}.mine b{display:block;font:800 28px/1.1 var(--head);color:#fff}.mine small{font:600 18px/1.3 "Geist",sans-serif;color:#fff}.mine i{margin-left:auto;font:800 30px var(--head);font-style:normal}
+/* Inside a member's page: always see who, always one tap to switch */
+.rbar{position:sticky;top:var(--hh,66px);z-index:4;margin:0 -16px;padding:8px 16px;background:#07080d;border-bottom:3px solid var(--mc)}
+.rrow{display:flex;align-items:center;gap:10px}.rrow .sign{width:44px;height:44px}
+.rrow h2{font:800 clamp(24px,6.5vw,36px)/1.05 var(--head);margin:0;flex:1}
+.rrow button{min-height:52px;padding:8px 14px;font-size:18px}
+.swp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:10px 0 4px;max-height:70vh;overflow:auto}
+@media (max-width:760px){.swp{grid-template-columns:1fr 1fr}}
+.swp button{justify-content:flex-start;gap:8px;min-height:62px;padding:6px 10px;font-size:19px;text-align:left;border:2px solid color-mix(in srgb,var(--mc) 60%,#0b0d14)}
+.swp .sign{width:36px;height:36px}.swp button[aria-current]{background:color-mix(in srgb,var(--mc) 32%,#0a0c13);border-color:#fff}
+.fav[aria-pressed=true]{background:color-mix(in srgb,var(--mc) 30%,#0a0c13);border-color:var(--mc)}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.two2 button{padding:10px 6px;font-size:18px;min-height:60px}
+.showall{width:100%;min-height:60px;font-size:20px;border:2px solid #4a5878;margin-top:4px}
+.backall{margin-top:14px}
+</style>
+ <section id="vFind" hidden><h2 id="fN" role="status"></h2><div id="fOut"></div></section>
+ <section id="vMember">
+  <div id="pick"><div id="mybias"></div><h2>Who's your bias?</h2><div class="chs" id="chs"></div></div>
+  <div id="room"></div>
+ </section>
+ <section id="vShow" hidden></section>
+
+<style>
+.set{margin-top:18px;padding:16px;display:grid;gap:12px}
+.set h2{font:800 clamp(28px,6vw,40px)/1.05 var(--head);margin:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sub{color:var(--muted);margin:0}
+.tl{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.trk{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:14px;border-radius:12px;background:#05060a;border:1px solid var(--rim);text-decoration:none;min-height:64px;border-left:4px solid var(--mc,var(--red))}
+.trk:hover{border-color:#4a5878;border-left-color:var(--mc,var(--red));background:#0a0c13}
+.trk .n{font:700 16px var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.trk b{display:block;font:700 21px/1.3 var(--head);color:#fff}
+.trk .m{display:block;color:#d3d8e6;font-size:17px;margin-top:2px}
+.trk .who{display:inline-flex;align-items:center;gap:6px;color:#fff;font-weight:700}
+.trk .play{font:700 17px var(--mono);letter-spacing:.04em;color:#fff;padding:10px 12px;border-radius:8px;border:1px solid var(--rim);background:#141824;white-space:nowrap}
+.trk:hover .play{background:var(--red);border-color:var(--red)}
+.off{font:700 12px/1 var(--mono);letter-spacing:.1em;color:#07080D;background:#ffd166;border-radius:4px;padding:3px 6px;margin-right:6px;vertical-align:2px}
+@media (max-width:520px){.trk{grid-template-columns:minmax(0,1fr) auto;gap:10px}.trk .n{display:none}.trk .play{padding:10px}}
+.nlab{font:700 20px var(--head)}
+#nPick{width:100%;min-height:64px;font:700 21px var(--head);background:#05060a;color:#fff;border:2px solid #4a5878;border-radius:12px;padding:10px 12px}
+.nnav{display:grid;grid-template-columns:1fr 1fr;gap:10px}.nnav button{min-height:60px;font-size:20px}.nnav button:disabled{opacity:.4;cursor:default}
+#nBody{display:grid;gap:10px;margin-top:8px}.nsub{font-size:19px}
+.nm1{border:1px solid var(--rim);border-radius:14px;background:#141824}
+.nm1 summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:72px;padding:12px 14px;border-radius:14px}
+.nm1 .sign{width:40px;height:40px}
+.nm1 summary::-webkit-details-marker{display:none}
+.nm1 summary:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.nm1 summary b{font:800 23px var(--head);flex:1}.nm1 summary span{font-size:18px;color:#dfe3ee;white-space:nowrap}
+.nm1 summary::after{content:"+";font:700 28px var(--mono);width:22px;text-align:center}.nm1[open] summary::after{content:"–"}
+.nm1 .tl{padding:0 10px 10px}
+.night h3{font:800 clamp(24px,5vw,32px)/1.05 var(--head);margin:0;text-transform:uppercase;letter-spacing:.02em}
+.rep{justify-self:end;display:inline-flex;align-items:center;min-height:44px;padding:4px 6px;font:600 16px "Geist",sans-serif;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.rep:hover{color:#ff8a98}
+.tl li{display:grid}
+.more{display:flex;flex-wrap:wrap;gap:10px}
+.vote{margin:4px 0 6px;display:grid;gap:8px}
+.vote>button{width:100%;min-height:60px;font-size:20px;border:2px solid #4a5878}
+.vopts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.vopts button{min-height:68px;font-size:21px;padding:8px 4px;color:#fff;background:var(--ac);border-color:var(--ac)}
+.vmsg{margin:0;font-size:19px;font-weight:700;color:#fff}
+.acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:560px){.acts{grid-template-columns:1fr 1fr}}
+.acts button{flex-direction:column;gap:3px;font-size:20px;min-height:68px;padding:10px 8px}
+.acts button small{font:700 17px/1.2 "Geist",sans-serif;color:#dfe3ee}
+.acts button[aria-pressed=true]{background:var(--ac,#3a4560);border-color:#fff;box-shadow:0 0 0 2px #fff;color:#fff}
+.acts button[aria-pressed=true] small{color:#fff}
+.acth{margin:18px 0 4px;padding:12px 14px;border-radius:12px;background:var(--ac);color:#fff}
+.dayh{margin:20px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--mc,#4a5878)}.dayh h3{font:800 26px/1.15 var(--head);color:#fff;margin:0}.dayh p{margin:3px 0 0;font-size:19px;color:#d3d8e6}
+.acth h3{font:800 26px/1.1 var(--head);margin:0}
+.acth p{margin:4px 0 0;font-size:18px;color:#fff}
+</style>
+
+<style>
+.sendp{margin-top:28px}
+.sendp summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px;min-height:64px}
+.sendp summary::-webkit-details-marker{display:none}
+.sendp summary b{font:800 22px var(--head)}
+.sendp summary::after{content:"+";font:700 26px var(--mono);color:var(--muted)}
+.sendp[open] summary::after{content:"–"}
+.sform{padding:0 18px 18px;display:grid;gap:6px}
+.sform p{color:var(--muted);margin:0 0 6px}
+.sform label{font:700 18px var(--head);color:var(--muted);margin-top:10px}
+.sform input,.sform select{width:100%;font:17px "Geist",sans-serif;min-height:52px;padding:10px 12px;border-radius:10px;border:1px solid var(--rim);background:#05060a;color:var(--ink)}
+.ok{color:#4ade80;font-weight:700;min-height:26px}
+.sform p,.sform ul{font-size:18px;color:#dfe3ee}.sform ul{margin:0 0 10px;padding-left:24px}.sform .rl{margin-top:8px}.sform input,.sform select{font-size:20px;min-height:60px}.sform .ok{font-size:20px}.sform .ok.bad{color:#ffd166}.sform a{text-underline-offset:3px}
+.sform code{font:700 16px var(--mono);color:#ffd166;word-break:break-all}
+footer{text-align:center;color:var(--muted);font-size:15px;padding:24px 16px 40px;border-top:1px solid var(--rim)}
+</style>
+ <details class="sendp rig" id="send">
+  <summary><b>Suggest a video</b></summary>
+  <form class="sform" id="sForm" novalidate>
+   <label for="sUrl">Link to the video</label><input id="sUrl" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Paste the link here">
+   <p>From Instagram, Threads, TikTok or YouTube.</p>
+   <label for="sMem">Who's in it?</label><select id="sMem"></select>
+   <label for="sWhere">Which night? (if you know)</label><input id="sWhere" type="text" maxlength="60" placeholder="Singapore Night 2">
+   <button class="go" type="submit" style="margin-top:16px;min-height:64px;font-size:22px">Send it</button>
+   <div class="ok" id="sOk" role="status"></div>
+   <p class="rl"><b>We check every video first.</b> Please keep it:</p>
+   <ul class="rl"><li><b>Real:</b> from the stage or soundcheck, no AI or AI edits</li><li><b>Respectful:</b> nothing explicit, no member hate</li><li><b>Not private:</b> no airport or hotel clips</li><li><b>Credited:</b> the filmer's own post</li></ul>
+   <p>Rather message us? DM <a href="https://www.instagram.com/djspinthat0613/" target="_blank" rel="noopener">@djspinthat0613 on Instagram</a> or <a href="https://www.threads.com/@djspinthat0613" target="_blank" rel="noopener">Threads</a>, or email djspinthat0613@gmail.com.</p>
+  </form>
+ </details>
+ <div class="more" style="margin-top:22px">
+  <button type="button" id="lock">Close the rope behind me</button>
+ </div>
+</main>
+<footer><p style="margin:0 0 14px;font-size:18px;color:#dfe3ee">DJ Spin That is free and fan-made. <a href="https://djspinthat.net/" style="color:#fff;font-weight:700" id="tip">Support the site →</a></p>18+ · OT7 · Fan-made · not affiliated with BTS, HYBE or BIGHIT MUSIC. Clips belong to the fans who filmed them: we only link to their posts.</footer>
+
+<script>
+(()=>{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const get=k=>{try{return sessionStorage.getItem(k)}catch(e){return null}};
+const set=(k,v)=>{try{v==null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){}};
+const tr=p=>{try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:String(p).slice(0,200),title:String(p),event:true})}catch(e){}};
+const load=u=>fetch(u,{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()});
+const light=c=>c==="#2a2a33"?"#c9ced8":c;
+const MIC=(c,s)=>`<svg class="mic" viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="11" rx="3.5" fill="${c}" stroke="${c==="#2a2a33"?"#c9ced8":"rgba(0,0,0,.35)"}" stroke-width="1"/><path d="M9.5 6h5M9.5 9h5" stroke="rgba(0,0,0,.35)" stroke-width="1"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" fill="none" stroke="${light(c)}" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+// Neon signs, drawn for this site. Color and sign are our own picks; the little mics keep each member's real mic color.
+const LOOK={
+ rm:["#6b9bff","tree",'<path d="M50 88V52M50 66l-15-11M50 60l16-12M36 88h28"/><path d="M27 55c-10-1-13-13-4-18 0-11 13-15 19-8 5-10 21-9 24 1 11-2 17 10 9 17 3 8-8 13-15 8"/>'],
+ jin:["#ff8fc8","moon",'<path d="M62 15a37 37 0 1 0 23 55A31 31 0 0 1 62 15z"/><path d="M78 20v16M70 28h16M88 46v8M84 50h8"/>'],
+ suga:["#e6f1ff","piano keys",'<rect x="12" y="24" width="76" height="54" rx="6"/><path d="M31 78V55M50 78V55M69 78V55"/><path d="M25 24v31h12V24M44 24v31h12V24M63 24v31h12V24"/>'],
+ jhope:["#ff8f3a","sun",'<circle cx="50" cy="50" r="18"/><path d="M50 12v12M50 76v12M12 50h12M76 50h12M23 23l9 9M68 68l9 9M77 23l-9 9M32 68l-9 9"/>'],
+ jimin:["#3fe0e6","butterfly",'<path d="M50 34v40"/><path d="M50 34c-2-8-7-14-13-17M50 34c2-8 7-14 13-17"/><path d="M50 50C40 26 12 20 11 34c-1 14 16 23 39 18"/><path d="M50 50c10-24 38-30 39-16 1 14-16 23-39 18"/><path d="M50 54c-18 1-29 11-24 22 6 12 22 2 24-14"/><path d="M50 54c18 1 29 11 24 22-6 12-22 2-24-14"/>'],
+ v:["#45e58c","tiger paw",'<path d="M50 47c-13 0-25 15-25 26 0 9 8 12 14 9 7-3 15-3 22 0 6 3 14 0 14-9 0-11-12-26-25-26z"/><ellipse cx="20" cy="45" rx="7" ry="10" transform="rotate(-22 20 45)"/><ellipse cx="38" cy="27" rx="8" ry="11" transform="rotate(-8 38 27)"/><ellipse cx="62" cy="27" rx="8" ry="11" transform="rotate(8 62 27)"/><ellipse cx="80" cy="45" rx="7" ry="10" transform="rotate(22 80 45)"/>'],
+ jk:["#ffd24a","gold record",'<circle cx="50" cy="50" r="38"/><circle cx="50" cy="50" r="13"/><circle cx="50" cy="50" r="3"/><path d="M50 21a29 29 0 0 1 29 29M50 79a29 29 0 0 1-29-29"/>'],
+ ot7:["#b98cff","heart",'<path d="M50 86C10 58 10 40 14 30c7-15 28-14 36 3 8-17 29-18 36-3 4 10 4 28-36 56z"/><path d="M30 44h40M36 56h28"/>']};
+const col=r=>(LOOK[r.id]||LOOK.ot7)[0];
+const SIGN=r=>`<svg class="sign" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${(LOOK[r.id]||LOOK.ot7)[2]}</svg>`;
+const BK="ah-bias";const bias=()=>{try{return localStorage.getItem(BK)||""}catch(e){return""}};
+const MICS=(r,s)=>(r.mic||["#b48cff"]).map(c=>MIC(c,s)).join("");
+const pad=n=>String(n).padStart(2,"0");
+const tick=()=>{const d=new Date(),t=`${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;document.querySelectorAll("[data-clock]").forEach(e=>e.textContent=t)};tick();setInterval(tick,1000);
+const show=w=>{$("age").hidden=w!=="age";$("inside").hidden=w!=="in";window.scrollTo(0,0)};
+
+let R=[],C=[],SH={},ORD={},built=false;
+const fmt=d=>{if(!d)return"";const[y,m,dd]=d.split("-").map(Number);return new Date(y,m-1,dd).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})};
+const night=s=>`${s.city} ${String(s.night||"").replace(" (FESTA)","")}`;
+const where=c=>{const s=SH[c.show];return s?`${night(s)} · ${fmt(s.date)}`:(c.place||"")};
+const host=u=>{try{const h=new URL(u).hostname.replace(/^www\./,"");return h.includes("youtu")?"YouTube":h.includes("instagram")?"Instagram":h.includes("threads")?"Threads":h.includes("tiktok")?"TikTok":h}catch(e){return"link"}};
+const repHref=(c,r)=>"mailto:djspinthat0613@gmail.com?subject="+encodeURIComponent("After Hours: report a cam")+"&body="+encodeURIComponent(`Cam: ${r.name||""} · ${c.song} · ${c.what}\nWhere: ${where(c)}\nLink: ${c.url}\nWhat's wrong (inappropriate, member hate, sasaeng, AI or AI edit, wrong credit, taken down, other):\n`);
+// Fans help sort: one tap sends a small count to the site's stats (path act-vote/<act>/<member>/<post id>). Nothing about the fan is sent.
+const VK="ah-votes";let V={};try{V=JSON.parse(localStorage.getItem(VK))||{}}catch(e){}
+const pid=u=>{const m=String(u).match(/(?:reel|post|shorts|youtu\.be)\/([\w-]+)|[?&]v=([\w-]+)/);return m?(m[1]||m[2]):""};
+const vote=c=>{if(actOf(c)!=="x"||!pid(c.url))return"";const id=pid(c.url);return `<div class="vote" data-m="${esc(c.member)}" data-id="${esc(id)}">${V[id]?`<p class="vmsg">Thanks! You said Act ${esc(V[id])}.</p>`:`<button type="button" data-ask aria-expanded="false">Which act is this?</button>`}</div>`};
+// One cam = one tap: title, night, filmer. "Which act" and "Report" sit behind the ... button.
+const trk=(c,i,inNight,who)=>{const r=R.find(x=>x.id===c.member)||{},foc=c.song==="Focus cam",t=foc?c.what:c.song,sub=[who?r.name:"",foc||/ focus$/.test(c.what)?"":c.what,inNight?"":where(c)].filter(Boolean).join(" · ");return `<li><a class="trk" href="${esc(c.url)}" target="_blank" rel="noopener" style="--mc:${r.id?col(r):"#b48cff"}" data-tr="${esc(c.member)}"><span class="play" aria-hidden="true">▶</span><span><b>${c.official?'<span class="off">OFFICIAL</span>':""}${esc(t)}</b>${sub?`<span class="m">${esc(sub)}</span>`:""}<span class="m by"><span class="sr">Filmed by </span>${esc(c.credit)}</span></span></a><button type="button" class="mo" data-mo aria-expanded="false" aria-label="More about ${esc(t)}">⋯</button><div class="mop" hidden>${vote(c)}<a class="rep" href="${esc(repHref(c,r))}">Report this cam</a></div></li>`};
+
+// Same three acts as the Journal. A cam's act comes from its song; "act" on a cam (1, 2, 3) wins, for clips with no song named.
+const ACTS=[["1","Act 1","BTS · deep emotion","#b3202f"],["2","Act 2","KOREA · joy","#b02a69"],["3","Act 3","ARIRANG · love, and the surprise songs","#6a3fc4"],["sc","Soundcheck","Before the show","#3a4560"],["cb","Comeback Live","Gwanghwamun, Seoul · before the tour","#3a4560"],["x","More focus cams","Know the act? Tap “Which act is this?” to help","#3a4560"]];
+const SONGS={"1":["hooligan","aliens","run bts","they don't know 'bout us","like animals","fake love","swim","merry go round"],"2":["2.0","normal","not today","mic drop","fya","fire","body to body","idol"],"3":["come over","butter","dynamite","surprise","please","into the sun"]};
+const songOf=c=>String(c.song||"").split(/ · | \+ /)[0].replace(/\s*\(.*?\)/g,"").trim().toLowerCase();
+const actOf=c=>{if(/^Comeback Live/.test(c.place||""))return"cb";if(c.act)return String(c.act);const s=songOf(c);if(s==="soundcheck")return"sc";if(s==="focus cam"||!s)return"x";for(const k in SONGS)if(SONGS[k].includes(s))return k;return"3"};
+const songPos=c=>{const l=SONGS[actOf(c)]||[],i=l.indexOf(songOf(c));return i<0?(actOf(c)==="3"?l.indexOf("surprise"):99):i};
+let act="all";
+let cur="",more={};
+const heads=()=>{document.documentElement.style.setProperty("--hh",document.querySelector(".top").offsetHeight+"px")};
+addEventListener("resize",heads);
+function drawPick(){
+ const n=r=>C.filter(c=>c.member===r.id).length,b=R.find(r=>r.id===bias());
+ $("mybias").innerHTML=b?`<button class="mine" type="button" data-id="${esc(b.id)}" style="--mc:${col(b)}">${SIGN(b)}<span><small>Your bias</small><b>${esc(b.name)}</b><small>${nCams(n(b))}</small></span><i aria-hidden="true">▶</i></button>`:"";
+ $("chs").innerHTML=R.map(r=>`<button class="ch" type="button" data-id="${esc(r.id)}" style="--mc:${col(r)}">${SIGN(r)}<span class="ko" lang="ko" aria-hidden="true">${esc(r.ko)}</span><span class="nm${r.name.length>6?" lg":""}">${esc(r.name)}</span><span class="meta"><span>${nCams(n(r))}</span><span>${MICS(r,24)}</span></span></button>`).join("");
+}
+function goHome(){cur="";$("inside").classList.remove("inroom");$("room").innerHTML="";drawPick();window.scrollTo(0,0)}
+// Picking a member opens their own page, so the name is always at the top and Back works.
+function goRoom(id,push){act="all";more={};openRoom(id);if(push)try{history.pushState(null,"","#"+id)}catch(e){}window.scrollTo(0,0);const h=$("room").querySelector("h2");if(h)h.focus({preventScroll:true})}
+function openRoom(id){
+ const r=R.find(x=>x.id===id);if(!r)return goHome();cur=id;
+ $("inside").classList.add("inroom");heads();
+ const mine=C.filter(c=>c.member===r.id);
+ const fav=bias()===r.id;
+ $("room").style.setProperty("--mc",col(r));
+ $("room").innerHTML=`<div class="rbar"><div class="rrow">${SIGN(r)}<h2 tabindex="-1" style="outline:0">${esc(r.name)}</h2><button type="button" class="star" id="fav" aria-pressed="${fav}" aria-label="${esc(r.name)} is my bias">${fav?"★":"☆"}</button><button type="button" id="swb" aria-expanded="false" aria-controls="swp">Switch ▾</button></div><div class="swp" id="swp" hidden>${R.map(x=>`<button type="button" data-go="${esc(x.id)}" style="--mc:${col(x)}"${x.id===r.id?' aria-current="true"':""}>${SIGN(x)}${esc(x.name)}</button>`).join("")}</div></div>
+ <div class="set rig">`+
+  (mine.length?actList(mine,r):`<p class="sub">No cams yet. Suggest one below.</p>`)+
+  `<div class="more"><button type="button" id="allm">◀ All members</button><a class="btn" href="https://www.youtube.com/results?search_query=${encodeURIComponent("BTS ARIRANG "+(r.id==="ot7"?"":r.name)+" focus fancam")}" target="_blank" rel="noopener">Find more on YouTube ↗</a></div></div>`;
+}
+// Newest night first. A clip with only a city sits just under that city's nights; before-the-tour and unknown clips go last.
+const nightRank=c=>{if(SH[c.show])return ORD[c.show];const p=c.place||"";if(/^Comeback Live/.test(p))return-1;const o=Object.values(SH).filter(s=>s.city&&p.startsWith(s.city)&&C.some(x=>x.show===s.id)).map(s=>ORD[s.id]);const a=o.length?o:Object.values(SH).filter(s=>s.city&&p.startsWith(s.city)&&s.date<=new Date().toISOString().slice(0,10)).map(s=>ORD[s.id]);return a.length?Math.min(...a)-.5:-2};
+const newest=l=>l.map((c,i)=>[c,nightRank(c),i]).sort((a,b)=>b[1]-a[1]||b[2]-a[2]).map(x=>x[0]);
+const dateList=l=>{let k=null,h="";l.forEach((c,i)=>{const n=c.show||c.place||"";if(n!==k){const s=SH[c.show];h+=(k===null?"":"</ol>")+`<div class="dayh"><h3>${esc(s?night(s):n==="ARIRANG tour"||!n?"Show not known yet":n.split(" · ")[0])}</h3><p>${esc(s?fmt(s.date):/^Comeback Live/.test(n)?"Before the tour":/\(all /.test(n)?"More than one night":n==="ARIRANG tour"||!n?"":"Night not known yet")}</p></div><ol class="tl">`;k=n}h+=trk(c,i,true)});return h+(k===null?"":"</ol>")};
+function actList(mine,r){
+ const by=k=>mine.filter(c=>actOf(c)===k);
+ const btn=(k,l,n,col)=>`<button type="button" data-act="${k}" aria-pressed="${act===k}" style="--ac:${col}">${l}<small>${n} cam${n===1?"":"s"}</small></button>`;
+ const l=newest(act==="all"?mine:by(act)),a=ACTS.find(x=>x[0]===act);
+ return `<div class="acts" role="group" aria-label="Pick an act">${btn("all","All",mine.length,"#3a4560")}${ACTS.slice(0,3).map(a=>btn(a[0],a[1],by(a[0]).length,a[3])).join("")}</div>`+
+  (a?`<div class="acth" style="--ac:${a[3]}"><h3>${a[1]}</h3><p>${a[2]}</p></div>`:"")+
+  (l.length?dateList(more[act]?l:l.slice(0,LIM()))+(!more[act]&&l.length>LIM()?`<button type="button" class="showall" data-more="${act}">Show all ${l.length}</button>`:""):`<p class="sub">No ${a?a[1]:""} cams for ${esc(r.name)} yet. Suggest one below.</p>`)}
+// Short list first, then Show all.
+const LIM=()=>12;
+// By night: one night at a time, then one row per member that opens on tap.
+let NG={},NK=[],ni=0;
+const nName=k=>SH[k]?night(SH[k]):k.slice(6);
+const nWhy=k=>k.startsWith("place:Comeback Live")?"The comeback show, before the tour":/\(all /.test(k)?"Clips from more than one night":k==="place:ARIRANG tour"?"Show not known yet":"Night not known yet";
+const nCams=n=>`${n} cam${n===1?"":"s"}`;
+function drawNights(){
+ NG={};C.forEach(c=>{const k=c.show||("place:"+c.place);(NG[k]=NG[k]||[]).push(c)});
+ const rk=k=>SH[k]?ORD[k]:k.startsWith("place:Comeback Live")?-1:/\(all /.test(k)?-2:-3;
+ NK=Object.keys(NG).sort((a,b)=>rk(b)-rk(a)||a.localeCompare(b));
+ ni=Math.max(0,NK.indexOf(get("ah-night")));
+ const opt=k=>`<option value="${NK.indexOf(k)}">${esc(nName(k))} (${NG[k].length})</option>`;
+ const isCb=k=>k.startsWith("place:Comeback Live"),many=k=>/\(all /.test(k);
+ const grp=(l,f)=>{const x=NK.filter(k=>!SH[k]&&f(k));return x.length?`<optgroup label="${l}">${x.map(opt).join("")}</optgroup>`:""};
+ $("vShow").innerHTML=`<div class="set rig night"><label class="nlab" for="nPick">Pick a night</label><select id="nPick">${NK.filter(k=>SH[k]).map(opt).join("")}${grp("Before the tour",isCb)}${grp("More than one night",many)}${grp("Night not known yet",k=>!isCb(k)&&!many(k))}</select><div class="nnav"><button type="button" id="nNew">◀ Newer</button><button type="button" id="nOld">Older ▶</button></div><div id="nBody" aria-live="polite"></div></div>`;
+ $("nPick").addEventListener("change",e=>openNight(+e.target.value));
+ $("nNew").addEventListener("click",()=>openNight(ni-1));
+ $("nOld").addEventListener("click",()=>openNight(ni+1));
+ openNight(ni);
+}
+function openNight(i){
+ ni=Math.min(NK.length-1,Math.max(0,i));const k=NK[ni],s=SH[k],l=NG[k];if(!l)return;
+ set("ah-night",k);$("nPick").value=String(ni);$("nNew").disabled=ni===0;$("nOld").disabled=ni===NK.length-1;
+ const who=R.map(r=>[r,l.filter(c=>c.member===r.id).sort((a,b)=>ACTS.findIndex(x=>x[0]===actOf(a))-ACTS.findIndex(x=>x[0]===actOf(b))||songPos(a)-songPos(b))]).filter(x=>x[1].length);
+ $("nBody").innerHTML=`<h3>${esc(nName(k))}</h3><p class="sub nsub">${s?esc(fmt(s.date)):nWhy(k)} · ${nCams(l.length)}. Tap a member to see theirs.</p>`+
+  who.map(([r,m])=>`<details class="nm1"${who.length===1?" open":""}><summary style="--mc:${col(r)}">${SIGN(r)}<b>${esc(r.name)}</b><span>${nCams(m.length)}</span></summary><ol class="tl">${m.map((c,j)=>trk(c,j,true)).join("")}</ol></details>`).join("");
+}
+function view(v){noFind();const m=v!=="show";if(!m){cur="";$("inside").classList.remove("inroom");$("room").innerHTML=""}$("tMember").setAttribute("aria-pressed",String(m));$("tShow").setAttribute("aria-pressed",String(!m));$("vMember").hidden=!m;$("vShow").hidden=m;set("ah-view",v)}
+async function build(){
+ if(built)return;
+ try{const[a,s]=await Promise.all([load("afterhours.json"),load("shows.json")]);
+  R=a.rooms||[];C=(a.cams||[]).filter(c=>c&&c.url&&!c.check);
+  (s.shows||[]).forEach(x=>{SH[x.id]=x;ORD[x.id]=x.order||0});
+ }catch(e){$("chs").innerHTML='<p class="sub">After Hours couldn\'t load. Reload the page to try again.</p>';return}
+ built=true;
+ $("count").textContent=`${C.length} cams`;
+ drawPick();
+ $("sMem").innerHTML=R.map(r=>`<option value="${esc(r.id)}">${esc(r.name)}</option>`).join("");
+ drawNights();
+ const h=(location.hash||"").slice(1);
+ heads();
+ if(R.some(r=>r.id===h)){view("member");goRoom(h)}else view(h==="by-night"?"show":"member");
+}
+// Search: every word typed must match the start of a word on the cam (member and nicknames, song, act, city, night, date, filmer).
+const NICK={rm:"rm namjoon joon joonie leader",jin:"jin seokjin worldwide handsome",suga:"suga yoongi agust d min pd",jhope:"jhope hope hobi hoseok",jimin:"jimin jiminie chim mochi",v:"v taehyung tae taetae tiger",jk:"jk jungkook jeon kook kookie golden maknae",ot7:"ot7 bts bangtan group"};
+const norm=t=>String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").normalize("NFC").replace(/\b2\.0\b/g,"twopointoh").replace(/[\u2019'.]/g,"").replace(/\bj[\s-]?hope\b/g,"jhope").replace(/\bsound check\b/g,"soundcheck").replace(/\bb2b\b/g,"body to body").replace(/\bbst\b/g,"blood sweat tears").replace(/\b(?:night|day|n|d)\s?(\d)\b/g,"night$1").replace(/\bact\s?([123])\b/g,"act$1").replace(/[^\p{L}\p{N}]+/gu," ").trim();
+const hay=c=>c._h||(c._h=(()=>{const s=SH[c.show],r=R.find(x=>x.id===c.member)||{},a=ACTS.find(x=>x[0]===actOf(c));return norm([NICK[c.member],r.name,r.ko,c.song,c.what,where(c),s&&s.city,s&&String(s.night||"").replace(/\D+/g," "),a&&a[0]!=="x"?a[1]:"",c.credit].join(" | ")).split(" ")})());
+const hit=(c,w)=>w.every(t=>hay(c).some(h=>/^\d+$/.test(t)||t.length===1?h===t:h.startsWith(t)||(/[가-힣]/.test(t)&&h.includes(t))));
+let qAll=false;
+function find(keep){
+ const raw=$("q").value,w=norm(raw).split(" ").filter(x=>x&&x!=="and"),on=w.length>0;if(!keep)qAll=false;
+ $("qx").hidden=!raw;$("vFind").hidden=!on;$("inside").classList.toggle("finding",on);if(!on){$("fOut").innerHTML="";$("fN").textContent="";return}
+ const own=c=>w.some(t=>norm(NICK[c.member]).split(" ").some(h=>t.length>1?h.startsWith(t):h===t))?1:0;
+ const l=C.filter(c=>hit(c,w)).sort((a,b)=>own(b)-own(a)||(SH[b.show]?ORD[b.show]:-1)-(SH[a.show]?ORD[a.show]:-1));
+ $("fN").textContent=l.length?nCams(l.length)+" found":"No cams found";
+ $("fOut").innerHTML=l.length?`<ol class="tl">${(qAll?l:l.slice(0,12)).map((c,i)=>trk(c,i,false,true)).join("")}</ol>${!qAll&&l.length>12?`<button type="button" class="showall" id="fAll">Show all ${l.length}</button>`:""}`:`<p class="sub">Try a name, a song or a city, like “Hobi Singapore” or “Fake Love”.</p>`;
+}
+const noFind=()=>{if($("q").value){$("q").value="";find()}};
+$("q").addEventListener("input",()=>find());
+$("q").addEventListener("keydown",e=>{if(e.key==="Enter")$("q").blur()});
+$("qx").addEventListener("click",()=>{noFind();$("q").focus()});
+$("vFind").addEventListener("click",e=>{if(e.target.id!=="fAll")return;const y=scrollY;qAll=true;find(true);scrollTo(0,y);const f=$("fOut").querySelectorAll("a.trk")[12];if(f)f.focus({preventScroll:true})});
+$("pick").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b){goRoom(b.dataset.id,true);tr("after-hours/room/"+b.dataset.id)}});
+addEventListener("popstate",()=>{if(!built)return;const h=(location.hash||"").slice(1);if(R.some(r=>r.id===h)){view("member");goRoom(h)}else{goHome();view(h==="by-night"?"show":"member")}});
+$("room").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.id==="swb"){const p=$("swp");p.hidden=!p.hidden;b.setAttribute("aria-expanded",String(!p.hidden))}
+ else if(b.dataset.go){goRoom(b.dataset.go,true);tr("after-hours/room/"+b.dataset.go)}
+ else if(b.id==="sgo"){$("sMem").value=cur;$("send").open=true;say("");$("send").scrollIntoView({block:"start"});scrollBy(0,-document.querySelector(".top").offsetHeight-8);$("sUrl").focus({preventScroll:true})}
+ else if(b.id==="allm"){goHome();try{history.pushState(null,"",location.pathname+location.search)}catch(x){}}
+ else if(b.id==="fav"){const on=bias()===cur;try{on?localStorage.removeItem(BK):localStorage.setItem(BK,cur)}catch(x){}openRoom(cur);$("fav").focus({preventScroll:true})}
+ else if(b.dataset.more){const n=$("room").querySelectorAll("a.trk").length;more[b.dataset.more]=1;const y=scrollY;openRoom(cur);scrollTo(0,y);const f=$("room").querySelectorAll("a.trk")[n];if(f)f.focus({preventScroll:true})}});
+$("inside").addEventListener("click",e=>{const b=e.target.closest(".vote button");if(!b)return;const w=b.closest(".vote"),id=w.dataset.id;
+ if("ask"in b.dataset){const o=w.querySelector(".vopts");if(o){o.remove();b.setAttribute("aria-expanded","false");return}
+  b.setAttribute("aria-expanded","true");w.insertAdjacentHTML("beforeend",`<div class="vopts" role="group" aria-label="Which act is this?">${ACTS.slice(0,3).map(a=>`<button type="button" data-v="${a[0]}" style="--ac:${a[3]}">${a[1]}</button>`).join("")}</div>`);return}
+ const v=b.dataset.v,can=!!(window.goatcounter&&window.goatcounter.count);
+ if(can)tr(`act-vote/${v}/${w.dataset.m}/${id}`);
+ if(can){V[id]=v;try{localStorage.setItem(VK,JSON.stringify(V))}catch(x){}}
+ w.innerHTML=`<p class="vmsg" role="status" tabindex="-1">${can?`Thanks! You said Act ${v}.`:"That didn't send. An ad blocker may be stopping it."}</p>`;w.firstChild.focus({preventScroll:true})});
+$("room").addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;act=b.dataset.act;more={};openRoom(cur);const n=$("room").querySelector(`[data-act="${act}"]`);if(n)n.focus({preventScroll:true});tr("after-hours/act/"+act)});
+$("inside").addEventListener("click",e=>{const b=e.target.closest("[data-mo]");if(!b)return;const p=b.nextElementSibling;p.hidden=!p.hidden;b.setAttribute("aria-expanded",String(!p.hidden))});
+$("inside").addEventListener("click",e=>{const a=e.target.closest("a.trk");if(a)tr("after-hours/watch/"+a.dataset.tr)});
+$("tMember").addEventListener("click",()=>{view("member");try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}});
+$("tShow").addEventListener("click",()=>{view("show");try{history.replaceState(null,"","#by-night")}catch(e){}});
+// The velvet rope: one tap says "18 or older", the rope unhooks, the doors open.
+const RS=[[152,330],[448,330],[484,242]],RE=[[128,300],[138,350],[134,396]];let going=false;
+const rope=t=>{const p=RS.map((a,i)=>[a[0]+(RE[i][0]-a[0])*t,a[1]+(RE[i][1]-a[1])*t+(i===2?46*Math.sin(Math.PI*Math.min(t,1)):0)]),S=[116,242];
+ document.querySelectorAll(".rp").forEach(e=>e.setAttribute("d",`M${S} C${p[0]} ${p[1]} ${p[2]}`));
+ $("hook").setAttribute("cx",p[2][0]);$("hook").setAttribute("cy",p[2][1]);
+ const m=k=>(S[k]+3*p[0][k]+3*p[1][k]+p[2][k])/8;$("tag").setAttribute("transform",`translate(${m(0)} ${m(1)+8})`);$("tag").style.opacity=Math.max(0,1-t*3)};
+const shut=()=>{going=false;$("rope").classList.remove("open");rope(0)};
+const come=()=>{if(going)return;going=true;const inside=()=>{set("ah-in","1");show("in");build();shut();$("inside").tabIndex=-1;$("inside").focus({preventScroll:true});tr("after-hours/in")};
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches)return inside();
+ $("rope").classList.add("open");const t0=performance.now();
+ const step=n=>{const x=Math.min(1,(n-t0)/900);rope(x>=1?1:1-Math.cos(x*8)*Math.pow(1-x,2));if(x<1)requestAnimationFrame(step)};requestAnimationFrame(step);setTimeout(inside,1500)};
+rope(0);$("rope").addEventListener("click",come);$("yes18").addEventListener("click",come);
+$("lock").addEventListener("click",()=>{set("ah-in",null);show("age")});
+// Suggest a video: goes to the site's private stats as cam-suggest/<member>/<link> · <night>. No name or email is asked for.
+const cleanUrl=s=>{s=String(s).trim();const m=s.match(/https?:\/\/\S+/i);s=m?m[0]:s;if(!/^https?:/i.test(s))s="https://"+s;let u;try{u=new URL(s)}catch(e){return""}
+ const h=u.hostname.toLowerCase().replace(/^(www|m)\./,"");if(!/^((?:[a-z]+\.)?tiktok\.com|instagram\.com|threads\.(?:com|net)|youtube\.com|youtu\.be)$/.test(h)||u.pathname.length<4)return"";
+ const v=u.searchParams.get("v");return ("https://"+h+u.pathname+(h==="youtube.com"&&v?"?v="+v:"")).slice(0,300)};
+const say=(m,bad)=>{const o=$("sOk");o.textContent=m;o.classList.toggle("bad",!!bad)};
+$("sForm").addEventListener("submit",e=>{e.preventDefault();
+ const u=cleanUrl($("sUrl").value);if(!u){say("Paste the video's link from Instagram, Threads, TikTok or YouTube.",1);$("sUrl").focus();return}
+ const key=x=>x.replace(/^https:\/\//,"").replace(/[?].*$/,"").replace(/\/$/,"");
+ const same=c=>{const k=cleanUrl(c.url);return k===u||(!/youtube|youtu\.be/.test(u)&&key(k)===key(u))||(pid(u)&&pid(u)===pid(c.url))};
+ if(C.some(same)){say("Good taste! That one is already in After Hours.");return}
+ const g=window.goatcounter; if(!(g&&g.count)){say("That didn't send. An ad blocker may be stopping it. You can DM us instead.",1);return}
+ const n=$("sWhere").value.trim().replace(/[\r\n]+/g," ").slice(0,60);
+ try{g.count({path:`cam-suggest/${$("sMem").value}/${u}${n?" · "+n:""}`,title:"cam-suggest",event:true})}catch(x){say("That didn't send. You can DM us instead.",1);return}
+ $("sUrl").value="";$("sWhere").value="";say("Thank you! 💜 We'll check it soon. Send another?")});
+const authed=get("ah-in")==="1";
+show(authed?"in":"age");
+if(authed)build();
+})();
+</script>
+<script data-goatcounter="https://djspinthat.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

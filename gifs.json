@@ -1,0 +1,250 @@
+{
+  "favorites": [
+    {
+      "file": "social/dj-spin-that.gif",
+      "title": "DJ Spin That · the original loop"
+    },
+    {
+      "file": "social/dj-spin-that-square.gif",
+      "title": "DJ Spin That · square"
+    }
+  ],
+  "army": [],
+  "giphy": [
+    {
+      "id": "AZPiPZThCcf6lwvQIR",
+      "url": "https://giphy.com/gifs/bts-sorry-for-my-fault-AZPiPZThCcf6lwvQIR",
+      "title": "Sorry for my fault · the original",
+      "source": "Bon Voyage",
+      "members": [
+        "Jung Kook",
+        "OT7"
+      ],
+      "meme": "Sorry for my fault",
+      "n": 1
+    },
+    {
+      "id": "OUSPq0WJk7c7w4oFzy",
+      "url": "https://giphy.com/gifs/bts-sorry-for-my-fault-OUSPq0WJk7c7w4oFzy",
+      "title": "RM · Sorry for my fault",
+      "source": "Run BTS ep. 74",
+      "members": [
+        "RM",
+        "OT7"
+      ],
+      "meme": "Sorry for my fault",
+      "n": 2
+    },
+    {
+      "id": "YWrjhEypPnWCyxOcqG",
+      "url": "https://giphy.com/gifs/bts-sorry-for-my-fault-YWrjhEypPnWCyxOcqG",
+      "title": "Jung Kook · Sorry for my fault",
+      "source": "Run BTS ep. 67",
+      "members": [
+        "Jung Kook",
+        "j-hope",
+        "Jimin"
+      ],
+      "meme": "Sorry for my fault",
+      "n": 3
+    },
+    {
+      "id": "DYVffwyCYT22rgYSPn",
+      "url": "https://giphy.com/gifs/bts-sorry-for-my-fault-DYVffwyCYT22rgYSPn",
+      "title": "Jin & j-hope · Sorry for my fault",
+      "source": "Run BTS ep. 136",
+      "members": [
+        "Jin",
+        "j-hope"
+      ],
+      "meme": "Sorry for my fault",
+      "n": 4
+    },
+    {
+      "id": "teUCLxqhJ5hXA2frfU",
+      "url": "https://giphy.com/gifs/bts-sorry-for-my-fault-teUCLxqhJ5hXA2frfU",
+      "title": "SUGA, V & j-hope · Sorry for my fault",
+      "source": "Weverse Live",
+      "members": [
+        "SUGA",
+        "V",
+        "j-hope"
+      ],
+      "meme": "Sorry for my fault",
+      "n": 5
+    },
+    {
+      "id": "i9m8TkMRh7LiSq4lme",
+      "url": "https://giphy.com/gifs/i9m8TkMRh7LiSq4lme",
+      "title": "Jung Kook · Sorry for my fault",
+      "source": "Run BTS ep. 153",
+      "members": [
+        "Jung Kook"
+      ],
+      "meme": "Sorry for my fault",
+      "n": 6
+    },
+    {
+      "id": "kdW2cnSeEzFWQypsTB",
+      "url": "https://giphy.com/gifs/kdW2cnSeEzFWQypsTB",
+      "title": "Can I get more Ice Cream",
+      "source": "Hot Ones",
+      "members": [
+        "RM",
+        "Jin",
+        "SUGA",
+        "j-hope"
+      ],
+      "meme": "BTS on Hot Ones",
+      "n": 101
+    },
+    {
+      "id": "mMY1TMD43UoYhuWPHX",
+      "url": "https://giphy.com/gifs/mMY1TMD43UoYhuWPHX",
+      "title": "This is illegal, should be prohibited by law",
+      "source": "Hot Ones",
+      "members": [
+        "RM",
+        "SUGA",
+        "V"
+      ],
+      "meme": "BTS on Hot Ones",
+      "n": 102
+    },
+    {
+      "id": "h5jreZLKRtm3F6aQnU",
+      "url": "https://giphy.com/gifs/h5jreZLKRtm3F6aQnU",
+      "title": "Come on Wing",
+      "source": "Hot Ones",
+      "members": [
+        "RM",
+        "Jimin",
+        "Jung Kook"
+      ],
+      "meme": "BTS on Hot Ones",
+      "n": 103
+    },
+    {
+      "id": "PDPYqXNsUyHRiuuZ61",
+      "url": "https://giphy.com/gifs/PDPYqXNsUyHRiuuZ61",
+      "title": "Shut up Shut up",
+      "source": "Hot Ones",
+      "members": [
+        "Jimin",
+        "Jung Kook"
+      ],
+      "meme": "BTS on Hot Ones",
+      "n": 104
+    },
+    {
+      "id": "ujiVPqvliUX1s8BVXC",
+      "url": "https://giphy.com/gifs/ujiVPqvliUX1s8BVXC",
+      "title": "Oh delicious",
+      "source": "Hot Ones",
+      "members": [
+        "Jin",
+        "SUGA",
+        "j-hope"
+      ],
+      "meme": "BTS on Hot Ones",
+      "n": 105
+    },
+    {
+      "id": "omN6vxeEFUfPsmiRBI",
+      "url": "https://giphy.com/gifs/omN6vxeEFUfPsmiRBI",
+      "title": "Repill",
+      "source": "Hot Ones",
+      "members": [
+        "RM",
+        "V"
+      ],
+      "meme": "BTS on Hot Ones",
+      "n": 106
+    },
+    {
+      "id": "6bhIYFKP1GKBGcdoQa",
+      "url": "https://giphy.com/gifs/6bhIYFKP1GKBGcdoQa",
+      "title": "Man never cry",
+      "source": "Hot Ones",
+      "members": [
+        "Jin",
+        "SUGA",
+        "j-hope"
+      ],
+      "meme": "BTS on Hot Ones",
+      "n": 107
+    },
+    {
+      "id": "ohXzM9UBlKDArtMGdo",
+      "url": "https://giphy.com/gifs/ohXzM9UBlKDArtMGdo",
+      "title": "Namjoon Body Cry",
+      "source": "Hot Ones",
+      "members": [
+        "RM",
+        "Jimin",
+        "V",
+        "Jung Kook"
+      ],
+      "meme": "BTS on Hot Ones",
+      "n": 108
+    },
+    {
+      "id": "7paE4QiqYuXBMxsDM2",
+      "url": "https://giphy.com/gifs/7paE4QiqYuXBMxsDM2",
+      "title": "LALALALA",
+      "source": "Hot Ones",
+      "members": [
+        "Jin",
+        "SUGA",
+        "j-hope"
+      ],
+      "meme": "BTS on Hot Ones",
+      "n": 109
+    },
+    {
+      "id": "0x385xcppTyPjaUoBH",
+      "url": "https://giphy.com/gifs/0x385xcppTyPjaUoBH",
+      "title": "Sorry sorry AHHH",
+      "source": "Hot Ones",
+      "members": [
+        "Jin"
+      ],
+      "meme": "BTS on Hot Ones",
+      "n": 110
+    },
+    {
+      "id": "Ww9JmtM7iknQOP46dS",
+      "url": "https://giphy.com/gifs/Ww9JmtM7iknQOP46dS",
+      "title": "Come on Wing",
+      "source": "Hot Ones",
+      "members": [
+        "Jimin",
+        "Jung Kook"
+      ],
+      "meme": "BTS on Hot Ones",
+      "n": 111
+    }
+  ],
+  "collections": [
+    {
+      "meme": "Sorry for my fault",
+      "label": "Sorry for my fault",
+      "url": "https://giphy.com/channel/DJSpinThat/sorry-for-my-fault"
+    },
+    {
+      "meme": "BTS on Hot Ones",
+      "label": "BTS on Hot Ones",
+      "url": "https://giphy.com/channel/DJSpinThat/bts-hot-ones"
+    },
+    {
+      "meme": "Jin is the spy",
+      "label": "Jin is the spy",
+      "url": "https://giphy.com/channel/DJSpinThat/jin-is-the-spy"
+    },
+    {
+      "meme": "Calm down my daughter",
+      "label": "Calm down my daughter",
+      "url": "https://giphy.com/channel/DJSpinThat/calm-down-my-daughter"
+    }
+  ]
+}

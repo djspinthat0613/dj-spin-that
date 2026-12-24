@@ -1,0 +1,2858 @@
+{
+ "updated": "2026-12-23",
+ "about": "Moments to watch for at every ARIRANG show, in concert order (live moments and all-night ones last). Moments with top: true show on every show; the rest sit under More moments. Moments with special: true (fireworks) only show in a show's Only at this show card, when that show has a clip for them. Add a clip to clips: show = the show id from shows.json, moment = a moment id below, url = link to the fan's own post, credit = their handle, first = true if it happened for the first time at that show. check = true marks a new find the owner hasn't looked at yet.",
+ "moments": [
+  {
+   "id": "opening-film",
+   "label": "Opening film",
+   "song": "Before Hooligan",
+   "note": "The film on the big screens before BTS come out",
+   "q": "opening intro",
+   "act": "Act 1"
+  },
+  {
+   "id": "hooligan-outfits",
+   "label": "Act 1 outfits",
+   "song": "Hooligan",
+   "note": "Their new outfits for the city, at the start of Act 1 · BTS",
+   "q": "Hooligan",
+   "act": "Act 1"
+  },
+  {
+   "id": "run-bts-choreo",
+   "label": "Run BTS choreo",
+   "song": "Run BTS (remix)",
+   "note": "The classic Run BTS dance, all seven together",
+   "q": "Run BTS",
+   "act": "Act 1"
+  },
+  {
+   "id": "swim-wave",
+   "label": "The SWIM wave",
+   "song": "SWIM into Merry Go Round",
+   "note": "Dancers’ cloth wave turns from ocean blue to pink and purple. V swam the stage in Goyang",
+   "q": "SWIM Merry Go Round",
+   "act": "Act 1",
+   "top": true
+  },
+  {
+   "id": "act2-outfits",
+   "label": "Act 2 outfits",
+   "song": "Start of Act 2 · 2.0",
+   "note": "The outfit change for Act 2 · KOREA",
+   "q": "outfits 2.0",
+   "act": "Act 2"
+  },
+  {
+   "id": "jimin-hip-rolls",
+   "label": "Jimin's hip rolls",
+   "song": "2.0",
+   "q": "2.0",
+   "act": "Act 2",
+   "top": true
+  },
+  {
+   "id": "hobi-mic-drop-intro",
+   "label": "Yoongi & Hobi open MIC Drop",
+   "song": "Start of MIC Drop",
+   "q": "MIC Drop",
+   "act": "Act 2",
+   "top": true,
+   "note": "Our bias 🐱 and Hobi kick it off"
+  },
+  {
+   "id": "rm-born-in-seoul",
+   "label": "RM: “Born in Seoul”",
+   "song": "MIC Drop, right before Jin sings",
+   "q": "MIC Drop",
+   "act": "Act 2"
+  },
+  {
+   "id": "ot7-camera-fya",
+   "label": "OT7 camera look",
+   "song": "Start of FYA",
+   "q": "FYA",
+   "act": "Act 2"
+  },
+  {
+   "id": "jk-rm-fya-dance",
+   "label": "JK & RM dance",
+   "song": "FYA",
+   "q": "FYA",
+   "act": "Act 2"
+  },
+  {
+   "id": "fire-monitor-spin",
+   "label": "The monitor spin",
+   "song": "Start of Fire",
+   "note": "FYA flips straight into Fire, with pyro",
+   "q": "Fire",
+   "act": "Act 2"
+  },
+  {
+   "id": "jk-sings-arirang",
+   "label": "JK sings Arirang",
+   "song": "End of Body to Body",
+   "note": "Then the whole stadium sings Arirang",
+   "q": "Body to Body",
+   "act": "Act 2",
+   "top": true
+  },
+  {
+   "id": "idol-walk",
+   "label": "The Idol walk",
+   "song": "IDOL",
+   "q": "IDOL",
+   "act": "Act 2"
+  },
+  {
+   "id": "act3-outfits",
+   "label": "Act 3 outfits",
+   "song": "Start of Act 3 · Come Over",
+   "note": "The encore look for Act 3 · ARIRANG",
+   "q": "encore outfits Come Over",
+   "act": "Encore"
+  },
+  {
+   "id": "yoongi-jk-come-over",
+   "label": "Yoongi & JK enter",
+   "song": "Come Over",
+   "q": "Come Over",
+   "act": "Encore"
+  },
+  {
+   "id": "butter-trio",
+   "label": "Butter trio",
+   "song": "Butter · V, JK & Jin",
+   "q": "Butter",
+   "act": "Encore",
+   "top": true
+  },
+  {
+   "id": "dynamite-dance-break",
+   "label": "Dynamite dance break",
+   "song": "Dynamite · Jimin, JK, Jin & V",
+   "q": "Dynamite",
+   "act": "Encore",
+   "top": true
+  },
+  {
+   "id": "who-says-dj-spin-that",
+   "label": "Who says “DJ Spin That”",
+   "song": "Each surprise song",
+   "q": "",
+   "act": "Encore",
+   "top": true
+  },
+  {
+   "id": "into-the-sun-adlibs",
+   "label": "Into the Sun ad libs",
+   "song": "End of Into the Sun · Jin & vocal line",
+   "q": "Into the Sun",
+   "act": "Encore",
+   "top": true
+  },
+  {
+   "id": "fireworks-finale",
+   "label": "Fireworks finale",
+   "song": "Last notes of Into the Sun",
+   "note": "Open-air stadiums only: the fireworks that close the show",
+   "q": "Into the Sun fireworks",
+   "act": "Encore",
+   "special": true,
+   "emoji": "🎆"
+  },
+  {
+   "id": "yoongi-mianhae-eomma",
+   "label": "Yoongi: Mianhae Eomma",
+   "song": "Live moment",
+   "q": "Suga ment",
+   "act": "Anytime"
+  },
+  {
+   "id": "jk-modeo-ttweo",
+   "label": "JK: “Modeo Ttweo”",
+   "song": "Live moment",
+   "q": "Jungkook ment",
+   "act": "Anytime"
+  },
+  {
+   "id": "army-bomb-ocean",
+   "label": "ARMY Bomb ocean",
+   "song": "All night",
+   "note": "The whole stadium lit up",
+   "q": "army bomb",
+   "act": "Anytime"
+  },
+  {
+   "id": "fan-chants",
+   "label": "Fan chants",
+   "song": "All night",
+   "q": "fanchant",
+   "act": "Anytime"
+  },
+  {
+   "id": "cute-funny",
+   "label": "Cute & funny",
+   "song": "All night",
+   "note": "The silly, sweet moments",
+   "q": "funny",
+   "act": "Anytime",
+   "special": true,
+   "emoji": "🤭"
+  }
+ ],
+ "clips": [
+  {
+   "show": "2026-0080-tampa-n3",
+   "moment": "ot7-camera-fya",
+   "url": "https://www.youtube.com/watch?v=YQDX0HQAAvA",
+   "credit": "@powdrrrpuff on YouTube · FYA + Fire",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0080-tampa-n3",
+   "moment": "jk-rm-fya-dance",
+   "url": "https://www.youtube.com/watch?v=YQDX0HQAAvA",
+   "credit": "@powdrrrpuff on YouTube · FYA + Fire",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0080-tampa-n3",
+   "moment": "fire-monitor-spin",
+   "url": "https://www.youtube.com/watch?v=YQDX0HQAAvA",
+   "credit": "@powdrrrpuff on YouTube · FYA + Fire",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0280-paris-n1",
+   "moment": "into-the-sun-adlibs",
+   "url": "https://www.youtube.com/watch?v=LRdlODPThhw",
+   "credit": "@blckvlvtx on YouTube · Please + Into the Sun",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0280-paris-n1",
+   "moment": "fireworks-finale",
+   "url": "https://www.youtube.com/watch?v=LRdlODPThhw",
+   "credit": "@blckvlvtx on YouTube · Please + Into the Sun",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0210-madrid-n2",
+   "moment": "into-the-sun-adlibs",
+   "url": "https://www.youtube.com/watch?v=oW-Nr-NPJJY",
+   "credit": "@kunnies_ on YouTube · Please + Into the Sun",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0210-madrid-n2",
+   "moment": "fireworks-finale",
+   "url": "https://www.youtube.com/watch?v=oW-Nr-NPJJY",
+   "credit": "@kunnies_ on YouTube · Please + Into the Sun",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0270-brussels-n2",
+   "moment": "into-the-sun-adlibs",
+   "url": "https://www.youtube.com/watch?v=413ZuGUTSVU",
+   "credit": "@lovelyvendy on YouTube · Into the Sun",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0270-brussels-n2",
+   "moment": "fireworks-finale",
+   "url": "https://www.youtube.com/watch?v=413ZuGUTSVU",
+   "credit": "@lovelyvendy on YouTube · Into the Sun",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0010-goyang-n1",
+   "moment": "into-the-sun-adlibs",
+   "url": "https://www.youtube.com/watch?v=NXf-dKO_7SI",
+   "credit": "@Anisian on YouTube · Please + Into the Sun",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0010-goyang-n1",
+   "moment": "fireworks-finale",
+   "url": "https://www.youtube.com/watch?v=NXf-dKO_7SI",
+   "credit": "@Anisian on YouTube · Please + Into the Sun",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0175-las-vegas-n3",
+   "moment": "into-the-sun-adlibs",
+   "url": "https://www.youtube.com/watch?v=hLLHRvKZefA",
+   "credit": "@powdrrrpuff on YouTube · Into the Sun",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0175-las-vegas-n3",
+   "moment": "fireworks-finale",
+   "url": "https://www.youtube.com/watch?v=hLLHRvKZefA",
+   "credit": "@powdrrrpuff on YouTube · Into the Sun",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0030-goyang-n3",
+   "moment": "hooligan-outfits",
+   "url": "https://www.youtube.com/watch?v=FwC3euHXrJs",
+   "credit": "@powdrrrpuff on YouTube · Hooligan",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0060-tampa-n1",
+   "moment": "hooligan-outfits",
+   "url": "https://www.youtube.com/watch?v=ZLYZbL2m2e0",
+   "credit": "@KPopLive-TV on YouTube · Hooligan",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0150-stanford-n2",
+   "moment": "hooligan-outfits",
+   "url": "https://www.youtube.com/watch?v=dwREMmuqb2k",
+   "credit": "@AdonisHoseok on YouTube · Hooligan (j-hope focus)",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0010-goyang-n1",
+   "moment": "jimin-hip-rolls",
+   "url": "https://www.youtube.com/watch?v=kardYHosBK0",
+   "credit": "@powdrrrpuff on YouTube · 2.0",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0030-goyang-n3",
+   "moment": "yoongi-jk-come-over",
+   "url": "https://www.youtube.com/watch?v=3ozwLPCFc7s",
+   "credit": "@MrVIRUSAlexx on YouTube · Come Over",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0010-goyang-n1",
+   "moment": "swim-wave",
+   "url": "https://www.youtube.com/watch?v=DnnM87SZc3o",
+   "credit": "@Anisian on YouTube · SWIM + Merry Go Round",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0030-goyang-n3",
+   "moment": "jk-sings-arirang",
+   "url": "https://www.youtube.com/watch?v=UTQdFnuovFg",
+   "credit": "@Anisian on YouTube · Body to Body + IDOL",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0030-goyang-n3",
+   "moment": "idol-walk",
+   "url": "https://www.youtube.com/watch?v=UTQdFnuovFg",
+   "credit": "@Anisian on YouTube · Body to Body + IDOL",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0080-tampa-n3",
+   "moment": "jimin-hip-rolls",
+   "url": "https://www.youtube.com/watch?v=eVJvThbApg4",
+   "credit": "@powdrrrpuff on YouTube · 2.0",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0060-tampa-n1",
+   "moment": "jimin-hip-rolls",
+   "url": "https://www.youtube.com/watch?v=38ZZfdycnUo",
+   "credit": "@powdrrrpuff on YouTube · 2.0",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0070-tampa-n2",
+   "moment": "jk-sings-arirang",
+   "url": "https://www.youtube.com/watch?v=pE-SgPBn-ww",
+   "credit": "@powdrrrpuff on YouTube · Body to Body",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0100-el-paso-n2",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=UmuB2gkWQZc",
+   "credit": "@JoseOchoaTV on YouTube · Surprise song: Best of Me",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0100-el-paso-n2",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=qOQ08-Sh92g",
+   "credit": "@JoseOchoaTV on YouTube · Surprise song: Dionysus",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0090-el-paso-n1",
+   "moment": "butter-trio",
+   "url": "https://www.youtube.com/watch?v=GIAVHeDK_K4",
+   "credit": "@elleskpopchannel on YouTube · Butter",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0140-stanford-n1",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=n8VWczwyDbo",
+   "credit": "@Anisian on YouTube · Surprise songs: N.O + Anpanman",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0176-las-vegas-n4",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=3yKxJwfsvRY",
+   "credit": "@jtotheimin on YouTube · Surprise songs: Boyz With Fun + Danger",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0176-las-vegas-n4",
+   "moment": "into-the-sun-adlibs",
+   "url": "https://www.youtube.com/watch?v=_z1yPNHUTfA",
+   "credit": "@jtotheimin on YouTube · Into the Sun",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0176-las-vegas-n4",
+   "moment": "fireworks-finale",
+   "url": "https://www.youtube.com/watch?v=_z1yPNHUTfA",
+   "credit": "@jtotheimin on YouTube · Into the Sun",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0175-las-vegas-n3",
+   "moment": "dynamite-dance-break",
+   "url": "https://www.youtube.com/watch?v=MyeocecTiIo",
+   "credit": "@powdrrrpuff on YouTube · Dynamite",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0190-busan-n2",
+   "moment": "into-the-sun-adlibs",
+   "url": "https://www.youtube.com/watch?v=sN0I3L1GaTE",
+   "credit": "@a613rmy on YouTube · Into the Sun",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0190-busan-n2",
+   "moment": "fireworks-finale",
+   "url": "https://www.youtube.com/watch?v=sN0I3L1GaTE",
+   "credit": "@a613rmy on YouTube · Into the Sun",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0180-busan-n1",
+   "moment": "dynamite-dance-break",
+   "url": "https://www.youtube.com/watch?v=qkp7JwJV6bU",
+   "credit": "@StillBloomFilms on YouTube · Dynamite",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0210-madrid-n2",
+   "moment": "jk-sings-arirang",
+   "url": "https://www.youtube.com/watch?v=TQfOTEu8Suc",
+   "credit": "@kunnies_ on YouTube · Body to Body",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0210-madrid-n2",
+   "moment": "jimin-hip-rolls",
+   "url": "https://www.youtube.com/watch?v=zQxv2DLDpy8",
+   "credit": "@kunnies_ on YouTube · 2.0",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0210-madrid-n2",
+   "moment": "yoongi-jk-come-over",
+   "url": "https://www.youtube.com/watch?v=YhOFHj5v8O4",
+   "credit": "@kunnies_ on YouTube · Come Over",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0210-madrid-n2",
+   "moment": "hobi-mic-drop-intro",
+   "url": "https://www.youtube.com/watch?v=gCR08asWsh8",
+   "credit": "@kunnies_ on YouTube · MIC Drop",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0210-madrid-n2",
+   "moment": "rm-born-in-seoul",
+   "url": "https://www.youtube.com/watch?v=gCR08asWsh8",
+   "credit": "@kunnies_ on YouTube · MIC Drop",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0220-london-n1",
+   "moment": "ot7-camera-fya",
+   "url": "https://www.youtube.com/watch?v=efsnNpxhNhM",
+   "credit": "@ShiningMoonlight140 on YouTube · FYA + Fire",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0220-london-n1",
+   "moment": "jk-rm-fya-dance",
+   "url": "https://www.youtube.com/watch?v=efsnNpxhNhM",
+   "credit": "@ShiningMoonlight140 on YouTube · FYA + Fire",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0220-london-n1",
+   "moment": "fire-monitor-spin",
+   "url": "https://www.youtube.com/watch?v=efsnNpxhNhM",
+   "credit": "@ShiningMoonlight140 on YouTube · FYA + Fire",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0220-london-n1",
+   "moment": "jimin-hip-rolls",
+   "url": "https://www.youtube.com/watch?v=iPXbERmmQXg",
+   "credit": "@StageScreenBuzz on YouTube · 2.0",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0292-east-rutherford-n1",
+   "moment": "swim-wave",
+   "url": "https://www.youtube.com/watch?v=729FoqbajFE",
+   "credit": "@FancamCentral-c4z on YouTube · SWIM",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0296-foxborough-n1",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=x72toYXAdo0",
+   "credit": "@thelifeofv97 on YouTube · Surprise song: No More Dream",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0300-baltimore-n1",
+   "moment": "jimin-hip-rolls",
+   "url": "https://www.youtube.com/watch?v=c9KSsArqf2E",
+   "credit": "@annchuwan on YouTube · 2.0",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0330-toronto-n1",
+   "moment": "jimin-hip-rolls",
+   "url": "https://www.youtube.com/watch?v=FmNPN6i8MtE",
+   "credit": "@ShakyShorty on YouTube · 2.0",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0330-toronto-n1",
+   "moment": "butter-trio",
+   "url": "https://www.youtube.com/watch?v=r8-SuBe-Mbc",
+   "credit": "@ShakyShorty on YouTube · Butter + Dynamite",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0330-toronto-n1",
+   "moment": "dynamite-dance-break",
+   "url": "https://www.youtube.com/watch?v=r8-SuBe-Mbc",
+   "credit": "@ShakyShorty on YouTube · Butter + Dynamite",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0330-toronto-n1",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=OIFATyPCxxo",
+   "credit": "@ShakyShorty on YouTube · Surprise song: Dope",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0340-chicago-n1",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=vZax-ZOzuq4",
+   "credit": "@MoneyAnd on YouTube · Surprise song: Mikrokosmos",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0340-chicago-n1",
+   "moment": "idol-walk",
+   "url": "https://www.youtube.com/watch?v=mhhTPorC65U",
+   "credit": "@SixFtRosesBloom on YouTube · IDOL",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0360-los-angeles-n2",
+   "moment": "into-the-sun-adlibs",
+   "url": "https://www.youtube.com/watch?v=VOICjAJkOGQ",
+   "credit": "@elleskpopchannel on YouTube · Into the Sun",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0360-los-angeles-n2",
+   "moment": "fireworks-finale",
+   "url": "https://www.youtube.com/watch?v=VOICjAJkOGQ",
+   "credit": "@elleskpopchannel on YouTube · Into the Sun",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0370-los-angeles-n3",
+   "moment": "into-the-sun-adlibs",
+   "url": "https://www.youtube.com/watch?v=8s11Nhhd90s",
+   "credit": "@elleskpopchannel on YouTube · Into the Sun",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0370-los-angeles-n3",
+   "moment": "fireworks-finale",
+   "url": "https://www.youtube.com/watch?v=8s11Nhhd90s",
+   "credit": "@elleskpopchannel on YouTube · Into the Sun",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0360-los-angeles-n2",
+   "moment": "jk-sings-arirang",
+   "url": "https://www.youtube.com/watch?v=DsDh5FoX41U",
+   "credit": "@elleskpopchannel on YouTube · Body to Body",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0380-los-angeles-n4",
+   "moment": "butter-trio",
+   "url": "https://www.youtube.com/watch?v=StjumTaYcqM",
+   "credit": "@CindyNguyen on YouTube · Butter",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0380-los-angeles-n4",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=UCeV5u4hmQY",
+   "credit": "@powdrrrpuff on YouTube · Surprise song: Spring Day",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0370-los-angeles-n3",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=sBq4A0bXV-Q",
+   "credit": "@powdrrrpuff on YouTube · Surprise song: HOME",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0250-munich-n2",
+   "moment": "jk-sings-arirang",
+   "url": "https://www.youtube.com/watch?v=lVcJpJjavzE",
+   "credit": "@TheSedighisConcerts on YouTube · Body to Body",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0240-munich-n1",
+   "moment": "jimin-hip-rolls",
+   "url": "https://www.youtube.com/watch?v=_Hk_yt8Aeg8",
+   "credit": "@TheSedighisConcerts on YouTube · 2.0",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0240-munich-n1",
+   "moment": "swim-wave",
+   "url": "https://www.youtube.com/watch?v=pSqaDuQ9jDY",
+   "credit": "@TheSedighisConcerts on YouTube · SWIM",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0250-munich-n2",
+   "moment": "hooligan-outfits",
+   "url": "https://www.youtube.com/watch?v=b5s7Tbwp6OU",
+   "credit": "@TheSedighisConcerts on YouTube · Hooligan",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0010-goyang-n1",
+   "moment": "hobi-mic-drop-intro",
+   "url": "https://www.youtube.com/watch?v=gGRaC3bZn9U",
+   "credit": "@Anisian on YouTube · MIC Drop + FYA + Fire",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0010-goyang-n1",
+   "moment": "rm-born-in-seoul",
+   "url": "https://www.youtube.com/watch?v=gGRaC3bZn9U",
+   "credit": "@Anisian on YouTube · MIC Drop + FYA + Fire",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0010-goyang-n1",
+   "moment": "ot7-camera-fya",
+   "url": "https://www.youtube.com/watch?v=gGRaC3bZn9U",
+   "credit": "@Anisian on YouTube · MIC Drop + FYA + Fire",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0010-goyang-n1",
+   "moment": "jk-rm-fya-dance",
+   "url": "https://www.youtube.com/watch?v=gGRaC3bZn9U",
+   "credit": "@Anisian on YouTube · MIC Drop + FYA + Fire",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0010-goyang-n1",
+   "moment": "fire-monitor-spin",
+   "url": "https://www.youtube.com/watch?v=gGRaC3bZn9U",
+   "credit": "@Anisian on YouTube · MIC Drop + FYA + Fire",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0030-goyang-n3",
+   "moment": "hobi-mic-drop-intro",
+   "url": "https://www.youtube.com/watch?v=0NjvSsJ4XQs",
+   "credit": "@Anisian on YouTube · MIC Drop + FYA + Fire",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0030-goyang-n3",
+   "moment": "rm-born-in-seoul",
+   "url": "https://www.youtube.com/watch?v=0NjvSsJ4XQs",
+   "credit": "@Anisian on YouTube · MIC Drop + FYA + Fire",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0030-goyang-n3",
+   "moment": "ot7-camera-fya",
+   "url": "https://www.youtube.com/watch?v=0NjvSsJ4XQs",
+   "credit": "@Anisian on YouTube · MIC Drop + FYA + Fire",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0030-goyang-n3",
+   "moment": "jk-rm-fya-dance",
+   "url": "https://www.youtube.com/watch?v=0NjvSsJ4XQs",
+   "credit": "@Anisian on YouTube · MIC Drop + FYA + Fire",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0030-goyang-n3",
+   "moment": "fire-monitor-spin",
+   "url": "https://www.youtube.com/watch?v=0NjvSsJ4XQs",
+   "credit": "@Anisian on YouTube · MIC Drop + FYA + Fire",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0140-stanford-n1",
+   "moment": "hobi-mic-drop-intro",
+   "url": "https://www.youtube.com/watch?v=zTupT5QmExM",
+   "credit": "@powdrrrpuff on YouTube · MIC Drop",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0140-stanford-n1",
+   "moment": "rm-born-in-seoul",
+   "url": "https://www.youtube.com/watch?v=zTupT5QmExM",
+   "credit": "@powdrrrpuff on YouTube · MIC Drop",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0175-las-vegas-n3",
+   "moment": "hobi-mic-drop-intro",
+   "url": "https://www.youtube.com/watch?v=U1h9ERikxqQ",
+   "credit": "@powdrrrpuff on YouTube · MIC Drop",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0175-las-vegas-n3",
+   "moment": "rm-born-in-seoul",
+   "url": "https://www.youtube.com/watch?v=U1h9ERikxqQ",
+   "credit": "@powdrrrpuff on YouTube · MIC Drop",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0176-las-vegas-n4",
+   "moment": "hobi-mic-drop-intro",
+   "url": "https://www.youtube.com/watch?v=1nKQD2-hhms",
+   "credit": "@itsreyandrob on YouTube · MIC Drop",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0176-las-vegas-n4",
+   "moment": "rm-born-in-seoul",
+   "url": "https://www.youtube.com/watch?v=1nKQD2-hhms",
+   "credit": "@itsreyandrob on YouTube · MIC Drop",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0176-las-vegas-n4",
+   "moment": "jimin-hip-rolls",
+   "url": "https://www.youtube.com/watch?v=RHNHQmt0ook",
+   "credit": "@itsreyandrob on YouTube · 2.0",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0160-las-vegas-n1",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=XH3loCiQUS8",
+   "credit": "@KpopBiasHunter on YouTube · Surprise song: Go Go",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0060-tampa-n1",
+   "moment": "idol-walk",
+   "url": "https://www.youtube.com/watch?v=7rgmH-NWJd8",
+   "credit": "@TouchyReactions on YouTube · IDOL",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0020-goyang-n2",
+   "moment": "yoongi-jk-come-over",
+   "url": "https://www.youtube.com/watch?v=QJ0-jFxsd8U",
+   "credit": "@powdrrrpuff on YouTube · Come Over",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0030-goyang-n3",
+   "moment": "yoongi-jk-come-over",
+   "url": "https://www.youtube.com/watch?v=SdcNyj5WyD4",
+   "credit": "@powdrrrpuff on YouTube · Come Over",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0176-las-vegas-n4",
+   "moment": "butter-trio",
+   "url": "https://www.youtube.com/watch?v=Yi1SbJfSMUM",
+   "credit": "@powdrrrpuff on YouTube · Butter",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0030-goyang-n3",
+   "moment": "butter-trio",
+   "url": "https://www.youtube.com/watch?v=WsES5bMOnIU",
+   "credit": "@powdrrrpuff on YouTube · Butter",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0175-las-vegas-n3",
+   "moment": "butter-trio",
+   "url": "https://www.youtube.com/watch?v=1zjdf-wooUg",
+   "credit": "@powdrrrpuff on YouTube · Butter",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0176-las-vegas-n4",
+   "moment": "dynamite-dance-break",
+   "url": "https://www.youtube.com/watch?v=VOT6o3mztf8",
+   "credit": "@powdrrrpuff on YouTube · Dynamite",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0298-foxborough-n2",
+   "moment": "butter-trio",
+   "url": "https://www.youtube.com/watch?v=2sbMadawMZM",
+   "credit": "@bangtanwave-p3c on YouTube · Butter + Dynamite",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0298-foxborough-n2",
+   "moment": "dynamite-dance-break",
+   "url": "https://www.youtube.com/watch?v=2sbMadawMZM",
+   "credit": "@bangtanwave-p3c on YouTube · Butter + Dynamite",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0060-tampa-n1",
+   "moment": "swim-wave",
+   "url": "https://www.youtube.com/watch?v=PmMnoaDwmzI",
+   "credit": "@TouchyReactions on YouTube · SWIM + Merry Go Round",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0060-tampa-n1",
+   "moment": "swim-wave",
+   "url": "https://www.youtube.com/watch?v=qNaGI68pK60",
+   "credit": "@powdrrrpuff on YouTube · Merry Go Round",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0020-goyang-n2",
+   "moment": "swim-wave",
+   "url": "https://www.youtube.com/watch?v=BJ0cM6fwogE",
+   "credit": "@powdrrrpuff on YouTube · Merry Go Round",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0335-chicago-n1",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=md4T9bc8C0g",
+   "credit": "@jtotheimin on YouTube · Surprise songs: Tomorrow + Hip Hop Phile",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0310-arlington-n1",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=eXl2q-cDCFU",
+   "credit": "@Bangtanworld1437-e2s on YouTube · Surprise song: Go Go",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0340-chicago-n1",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=v3F_uJMKfM8",
+   "credit": "@magcon8474 on YouTube · Surprise song: 134340",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0300-baltimore-n1",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=nyxi4fIWqik",
+   "credit": "@illcutyoureyebrows on YouTube · Surprise song: Telepathy",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0330-toronto-n1",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=Rw39rLUzsKk",
+   "credit": "@ShakyShorty on YouTube · Surprise song: Outro: Wings",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0320-arlington-n2",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=R7gXVhEf-3I",
+   "credit": "@Trisa_93 on YouTube · Surprise song: DNA",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0530-kaohsiung-n1",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=Dn6_e8WQPmU",
+   "credit": "@BangtanMagictales on YouTube · Surprise song (DNA / Answer: Love Myself)",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0530-kaohsiung-n1",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=ZMpDVIwiN3A",
+   "credit": "@BangtanMagictales on YouTube · Surprise song (DNA / Answer: Love Myself)",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0450-santiago-n2",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=hd_ebND9V7U",
+   "credit": "@BangtanMagictales on YouTube · Surprise songs: Telepathy + Heartbeat",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0450-santiago-n2",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=7rkiJVR7Mjs",
+   "credit": "@MamtaPrajapati-w4p on YouTube · Surprise song: Heartbeat",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0450-santiago-n2",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=lculwxw0dEA",
+   "credit": "@BangtanMagictales on YouTube · Surprise song: Telepathy",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0460-santiago-n3",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=zXJqaLSe9RM",
+   "credit": "@BangtanHealing on YouTube · Surprise song: Jump",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0460-santiago-n3",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=QLQddR3U1Sg",
+   "credit": "@jeon_miky22 on YouTube · Surprise song: Jump",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0440-santiago-n1",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=NJxVEUOuYEU",
+   "credit": "@BangtanHealing on YouTube · Surprise song: Save Me",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0440-santiago-n1",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=CTb3dU8GrdI",
+   "credit": "@BangtanMagictales on YouTube · Surprise song: RUN",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0440-santiago-n1",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.tiktok.com/@arianakorni/video/7696693147933445398",
+   "credit": "@arianakorni on TikTok · Surprise song: RUN",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0430-lima-n3",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=I4PVKTQm66g",
+   "credit": "@kookieskyy on YouTube · Surprise songs: House of Cards + UGH!",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0430-lima-n3",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=TFzNpi31W2g",
+   "credit": "@jeonjungkook729 on YouTube · Surprise songs: House of Cards + UGH!",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0430-lima-n3",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=6trHyN51D7o",
+   "credit": "@BangtanHealing on YouTube · Surprise song: House of Cards",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0420-lima-n2",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.tiktok.com/@josselin.kelly/video/7694937467450920213",
+   "credit": "@josselin.kelly on TikTok · Surprise song: We Are Bulletproof: The Eternal",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0500-sao-paulo-n1",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=FV2PgO-GNCU",
+   "credit": "@illcutyoureyebrows on YouTube · Surprise song: Black Swan",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0500-sao-paulo-n1",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=VMGZPredr1w",
+   "credit": "@illcutyoureyebrows on YouTube · Surprise song: Baepsae",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0520-sao-paulo-n3",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=pTiz4D6neQI",
+   "credit": "@illcutyoureyebrows on YouTube · Surprise song: DDAENG",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0390-bogota-n1",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=Gyw9Qfd2r8Y",
+   "credit": "@KPopLive-TV on YouTube · Surprise song: I'm Fine",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0390-bogota-n1",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=SAZItle5FBk",
+   "credit": "@dollisiann on YouTube · Surprise song: I'm Fine",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0400-bogota-n2",
+   "moment": "into-the-sun-adlibs",
+   "url": "https://www.youtube.com/watch?v=66_dH4nb5gs",
+   "credit": "@CULVIDEOS on YouTube · Into the Sun",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0400-bogota-n2",
+   "moment": "fireworks-finale",
+   "url": "https://www.youtube.com/watch?v=66_dH4nb5gs",
+   "credit": "@CULVIDEOS on YouTube · Into the Sun",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0360-los-angeles-n2",
+   "moment": "jk-sings-arirang",
+   "url": "https://www.threads.com/@78paton/video/Dc1MRITkuzn",
+   "credit": "@78paton on Threads · Body to Body",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0370-los-angeles-n3",
+   "moment": "into-the-sun-adlibs",
+   "url": "https://www.threads.com/@no.soy_danya/video/Dc9sMmWEv9m",
+   "credit": "@no.soy_danya on Threads · Into the Sun",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0370-los-angeles-n3",
+   "moment": "fireworks-finale",
+   "url": "https://www.threads.com/@no.soy_danya/video/Dc9sMmWEv9m",
+   "credit": "@no.soy_danya on Threads · Into the Sun",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0320-arlington-n2",
+   "moment": "fan-chants",
+   "url": "https://www.threads.com/@lizzietruong/video/DcMR3mYoPY4",
+   "credit": "@lizzietruong on Threads · Fan chants: ARMY screaming for RM",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0020-goyang-n2",
+   "moment": "swim-wave",
+   "url": "https://www.threads.com/@seoltang.613/video/DXAcQkGkhkG",
+   "credit": "@seoltang.613 on Threads · SWIM",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0380-los-angeles-n4",
+   "moment": "butter-trio",
+   "url": "https://www.threads.com/@dannyphantastic/video/Dc-SS6QjhDB",
+   "credit": "@dannyphantastic on Threads · Butter",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0440-santiago-n1",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.threads.com/@chayoongi25/video/DegHMvCjSBp",
+   "credit": "@chayoongi25 on Threads · Surprise song: RUN",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0500-sao-paulo-n1",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.threads.com/@carmen.anghel40/post/DfDzBHTF0nY",
+   "credit": "@carmen.anghel40 on Threads · Surprise song: Baepsae",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0470-buenos-aires-n1",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.threads.com/@carmen.anghel40/post/DexxI9yAI4S",
+   "credit": "@carmen.anghel40 on Threads · Surprise song: Hold Me Tight",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0490-buenos-aires-n3",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.threads.com/@epiphany_bangtan_/video/De5kxw5jFqb",
+   "credit": "@epiphany_bangtan_ on Threads · Surprise song (first of the night)",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0520-sao-paulo-n3",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.threads.com/@taekook.bestfriend/post/DfMdSp_D7zm",
+   "credit": "@taekook.bestfriend on Threads · Surprise song: DDAENG",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0120-mexico-city-n2",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.threads.com/@escuadron_arirang_by_bts/video/DYOS8FkDTs1",
+   "credit": "@escuadron_arirang_by_bts on Threads · Surprise song: We Are Bulletproof Pt.2 (SUGA focus)",
+   "found": "2026-11-21"
+  },
+  {
+   "show": "2026-0550-kaohsiung-n3",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.tiktok.com/t/ZTPXEF2eB/",
+   "credit": "@armystreamfinder on TikTok · Surprise songs (Blanket Kick / Boy With Luv)",
+   "found": "2026-11-22"
+  },
+  {
+   "show": "2026-0350-los-angeles-n1",
+   "moment": "bday-jungkook",
+   "url": "https://www.youtube.com/watch?v=J4uX-6i1LHk",
+   "credit": "@SyntheticFilms on YouTube · Happy Birthday Jung Kook",
+   "found": "2026-12-04"
+  },
+  {
+   "show": "2026-0440-santiago-n1",
+   "moment": "bday-jimin",
+   "url": "https://x.com/PamelaVilches8/status/2110911834534617466",
+   "credit": "@PamelaVilches8 on X · Save Me + birthday",
+   "found": "2026-12-04"
+  },
+  {
+   "show": "2026-0560-bangkok-n1",
+   "moment": "butter-trio",
+   "url": "https://www.youtube.com/shorts/PfLP8LSfpos",
+   "credit": "@btssweemeow on YouTube · Butter",
+   "found": "2026-12-04"
+  },
+  {
+   "show": "2026-0540-kaohsiung-n2",
+   "moment": "first-sea",
+   "url": "https://www.youtube.com/shorts/rclyx05X0To",
+   "credit": "@DestinedFics on YouTube · Sea",
+   "found": "2026-12-04"
+  },
+  {
+   "show": "2026-0540-kaohsiung-n2",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/shorts/rclyx05X0To",
+   "credit": "@DestinedFics on YouTube · Surprise song: Sea",
+   "found": "2026-12-04"
+  },
+  {
+   "show": "2026-0550-kaohsiung-n3",
+   "moment": "dynamite-dance-break",
+   "url": "https://www.youtube.com/watch?v=tJ2dWUkc810",
+   "credit": "@Btsonlyhk on YouTube · Dynamite (4K)",
+   "found": "2026-12-04"
+  },
+  {
+   "show": "2026-0550-kaohsiung-n3",
+   "moment": "into-the-sun-adlibs",
+   "url": "https://www.youtube.com/watch?v=Tg8L6G03GBo",
+   "credit": "@Btsonlyhk on YouTube · Into the Sun (4K)",
+   "found": "2026-12-04"
+  },
+  {
+   "show": "2026-0380-los-angeles-n4",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=zep_asK1h6s",
+   "credit": "@powdrrrpuff on YouTube · Surprise song: Whalien 52",
+   "found": "2026-12-04"
+  },
+  {
+   "show": "2026-0550-kaohsiung-n3",
+   "moment": "butter-trio",
+   "url": "https://www.youtube.com/watch?v=Kun9DV3C00s",
+   "credit": "@Btsonlyhk on YouTube · Butter (4K)",
+   "found": "2026-12-04"
+  },
+  {
+   "show": "2026-0490-buenos-aires-n3",
+   "moment": "dynamite-dance-break",
+   "url": "https://www.youtube.com/watch?v=SbPq0JWClbo",
+   "credit": "@AnshKhan0079 on YouTube · Dynamite & Body to Body",
+   "found": "2026-12-04"
+  },
+  {
+   "show": "2026-0560-bangkok-n1",
+   "moment": "fireworks-finale",
+   "url": "https://www.instagram.com/reel/DgjrmcCzE8q/",
+   "credit": "@lifebraryjourney on Instagram · Fireworks",
+   "found": "2026-12-05"
+  },
+  {
+   "show": "2026-0570-bangkok-n2",
+   "moment": "run-bts-choreo",
+   "url": "https://www.threads.com/@kookssquatleader/post/DgkeggOlXHm",
+   "credit": "@kookssquatleader on Threads · Run BTS",
+   "found": "2026-12-05"
+  },
+  {
+   "show": "2026-0570-bangkok-n2",
+   "moment": "bonus-anpanman",
+   "url": "https://x.com/903sugahigh/status/2129219598205796607",
+   "credit": "@903sugahigh on X · Yoongi announces 3 surprise songs + Pied Piper",
+   "found": "2026-12-05"
+  },
+  {
+   "show": "2026-0570-bangkok-n2",
+   "moment": "bonus-anpanman",
+   "url": "https://x.com/nookkerclashh/status/2129218499604320572",
+   "credit": "@nookkerclashh on X · Pied Piper",
+   "found": "2026-12-05"
+  },
+  {
+   "show": "2026-0480-buenos-aires-n2",
+   "moment": "hobi-mic-drop-intro",
+   "url": "https://www.youtube.com/shorts/03E_vhbju9Q",
+   "credit": "@AnshKhan0079 on YouTube · MIC Drop",
+   "found": "2026-12-05"
+  },
+  {
+   "show": "2026-0470-buenos-aires-n1",
+   "moment": "dynamite-dance-break",
+   "url": "https://www.youtube.com/watch?v=UijQ_w9m4Wg",
+   "credit": "@DigitalDiaries70 on YouTube · Dynamite dance break",
+   "found": "2026-12-05"
+  },
+  {
+   "show": "2026-0460-santiago-n3",
+   "moment": "butter-trio",
+   "url": "https://www.youtube.com/shorts/rox7Ma_ifbA",
+   "credit": "@PinkiPinki-1121 on YouTube · Butter",
+   "found": "2026-12-05"
+  },
+  {
+   "show": "2026-0560-bangkok-n1",
+   "moment": "bday-jin",
+   "url": "https://www.youtube.com/shorts/K9dDUohoGMc",
+   "credit": "@btsonbeat on YouTube · Jin's birthday celebration",
+   "found": "2026-12-05"
+  },
+  {
+   "show": "2026-0450-santiago-n2",
+   "moment": "dynamite-dance-break",
+   "url": "https://www.youtube.com/watch?v=DZgD6GBepck",
+   "credit": "@Ellie.Williams. on YouTube · Dynamite",
+   "found": "2026-12-05"
+  },
+  {
+   "show": "2026-0440-santiago-n1",
+   "moment": "bday-jimin",
+   "url": "https://www.youtube.com/watch?v=fvd6UoO1kVw",
+   "credit": "@ParkNormin on YouTube · Jimin's birthday celebration",
+   "found": "2026-12-05"
+  },
+  {
+   "show": "2026-0570-bangkok-n2",
+   "moment": "bonus-anpanman",
+   "url": "https://www.youtube.com/shorts/WOU_E4SM-1M",
+   "credit": "@btssweemeow on YouTube · Jungkook apologizes for the screen error",
+   "found": "2026-12-07"
+  },
+  {
+   "show": "2026-0430-lima-n3",
+   "moment": "first-house-of-cards",
+   "url": "https://www.youtube.com/watch?v=TFzNpi31W2g",
+   "credit": "@jeonjungkook729 on YouTube · House of Cards (+ UGH!)",
+   "found": "2026-12-07"
+  },
+  {
+   "show": "2026-0430-lima-n3",
+   "moment": "dynamite-dance-break",
+   "url": "https://www.youtube.com/watch?v=VUsnhDV8HSY",
+   "credit": "@RoseAnella on YouTube · Dynamite",
+   "found": "2026-12-07"
+  },
+  {
+   "show": "2026-0420-lima-n2",
+   "moment": "butter-trio",
+   "url": "https://www.youtube.com/watch?v=nSJxKZf3fRQ",
+   "credit": "@evolvingmoth on YouTube · Butter",
+   "found": "2026-12-07"
+  },
+  {
+   "show": "2026-0480-buenos-aires-n2",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=e9LxmxN0cmU",
+   "credit": "@illcutyoureyebrows on YouTube · Surprise song: Epilogue: Young Forever",
+   "found": "2026-12-07"
+  },
+  {
+   "show": "2026-0450-santiago-n2",
+   "moment": "first-heartbeat",
+   "url": "https://www.youtube.com/watch?v=GgI2LtmRi4M",
+   "credit": "@priscilla8020 on YouTube · Heartbeat live debut",
+   "found": "2026-12-07"
+  },
+  {
+   "show": "2026-0580-bangkok-n3",
+   "moment": "hobi-mic-drop-intro",
+   "url": "https://www.youtube.com/watch?v=H_qSEsl3kZ0",
+   "credit": "@btsonbeat on YouTube · MIC Drop",
+   "found": "2026-12-09"
+  },
+  {
+   "show": "2026-0410-lima-n1",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=HL4bMw6b8hI",
+   "credit": "@utokkie on YouTube · Surprise songs: HOME + Outro: Wings",
+   "found": "2026-12-09"
+  },
+  {
+   "show": "2026-0410-lima-n1",
+   "moment": "hobi-mic-drop-intro",
+   "url": "https://www.youtube.com/watch?v=bO3Q7VWGe3I",
+   "credit": "@LINATORMENTA on YouTube · MIC Drop",
+   "found": "2026-12-09"
+  },
+  {
+   "show": "2026-0410-lima-n1",
+   "moment": "butter-trio",
+   "url": "https://www.youtube.com/watch?v=UxjfVSkYXfw",
+   "credit": "@BangtanMagictales on YouTube · Butter",
+   "found": "2026-12-09"
+  },
+  {
+   "show": "2026-0400-bogota-n2",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=sSCsjqE5IB4",
+   "credit": "@Alejandro-Roma on YouTube · Surprise songs: We Are Bulletproof Pt.2 + Mikrokosmos",
+   "found": "2026-12-09"
+  },
+  {
+   "show": "2026-0360-los-angeles-n2",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=1md8YHx7_XM",
+   "credit": "@dollisiann on YouTube · Surprise song: Love Maze",
+   "found": "2026-12-10"
+  },
+  {
+   "show": "2026-0340-chicago-n1",
+   "moment": "hobi-mic-drop-intro",
+   "url": "https://www.youtube.com/shorts/sXOJ9HitMEY",
+   "credit": "@KPopLive-TV on YouTube · MIC Drop (Chicago understood the assignment)",
+   "found": "2026-12-11"
+  },
+  {
+   "show": "2026-0335-chicago-n1",
+   "moment": "jk-sings-arirang",
+   "url": "https://www.youtube.com/watch?v=7P8go1IMWcw",
+   "credit": "@MonJahrenel on YouTube · Body to Body",
+   "found": "2026-12-11"
+  },
+  {
+   "show": "2026-0335-chicago-n1",
+   "moment": "butter-trio",
+   "url": "https://www.youtube.com/watch?v=1RxyRhpg7-I",
+   "credit": "@MonJahrenel on YouTube · Butter",
+   "found": "2026-12-11"
+  },
+  {
+   "show": "2026-0332-toronto-n2",
+   "moment": "first-outro-tear",
+   "url": "https://www.youtube.com/watch?v=c6uV1zlXgOQ",
+   "credit": "@ericacarsonn on YouTube · 00:00 (Zero O'Clock) + Outro: Tear",
+   "found": "2026-12-11"
+  },
+  {
+   "show": "2026-0330-toronto-n1",
+   "moment": "swim-wave",
+   "url": "https://www.youtube.com/watch?v=f9EmejfxKwI",
+   "credit": "@ShakyShorty on YouTube · SWIM (rain show)",
+   "found": "2026-12-13",
+   "check": false
+  },
+  {
+   "show": "2026-0590-kuala-lumpur-n1",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/shorts/r3os49a0qiI",
+   "credit": "@ChrisUsher-f1l on YouTube · Surprise song: Look Here",
+   "found": "2026-12-14",
+   "check": false
+  },
+  {
+   "show": "2026-0600-kuala-lumpur-n2",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=QZcVLg3BTNs",
+   "credit": "@Jk00k8 on YouTube · Surprise song: I NEED U",
+   "found": "2026-12-14",
+   "check": false
+  },
+  {
+   "show": "2026-0530-kaohsiung-n1",
+   "moment": "jimin-hip-rolls",
+   "url": "https://www.instagram.com/reel/DgVXZCASOCc/",
+   "credit": "@sweetplustwo on Instagram · 2.0",
+   "found": "2026-12-14",
+   "check": false
+  },
+  {
+   "show": "2026-0560-bangkok-n1",
+   "moment": "bday-jin",
+   "url": "https://www.instagram.com/reel/DgfZYv7TzcW/",
+   "credit": "@sweetplustwo on Instagram · Jin's birthday",
+   "found": "2026-12-14",
+   "check": false
+  },
+  {
+   "show": "2026-0560-bangkok-n1",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.instagram.com/reel/DggA43Wz69i/",
+   "credit": "@sweetplustwo on Instagram · Surprise song: Outro: Love Is Not Over",
+   "found": "2026-12-14",
+   "check": false
+  },
+  {
+   "show": "2026-0560-bangkok-n1",
+   "moment": "first-outro-lino",
+   "url": "https://www.instagram.com/reel/DggA43Wz69i/",
+   "credit": "@sweetplustwo on Instagram · Outro: Love Is Not Over",
+   "found": "2026-12-14",
+   "check": false
+  },
+  {
+   "show": "2026-0580-bangkok-n3",
+   "moment": "dynamite-dance-break",
+   "url": "https://www.instagram.com/reel/DgrYMJLTWFB/",
+   "credit": "@sweetplustwo on Instagram · Dynamite (Yoongi focus)",
+   "found": "2026-12-14",
+   "check": false
+  },
+  {
+   "show": "2026-0540-kaohsiung-n2",
+   "moment": "run-bts-choreo",
+   "url": "https://www.instagram.com/reel/DgAw35wymd2/",
+   "credit": "@sweetplustwo on Instagram · Run BTS (Yoongi focus)",
+   "found": "2026-12-14",
+   "check": false
+  },
+  {
+   "show": "2026-0530-kaohsiung-n1",
+   "moment": "dynamite-dance-break",
+   "url": "https://www.instagram.com/reel/DgHdFthSo9F/",
+   "credit": "@sweetplustwo on Instagram · Dynamite (Yoongi focus)",
+   "found": "2026-12-14",
+   "check": false
+  },
+  {
+   "show": "2026-0580-bangkok-n3",
+   "moment": "swim-wave",
+   "url": "https://www.instagram.com/reel/DgouwcHTqM2/",
+   "credit": "@sweetplustwo on Instagram · SWIM (Yoongi focus)",
+   "found": "2026-12-14",
+   "check": false
+  },
+  {
+   "show": "2026-0600-kuala-lumpur-n2",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.instagram.com/reel/Dg26ScJygT1/",
+   "credit": "@sweetplustwo on Instagram · Surprise song: Path (Yoongi focus)",
+   "found": "2026-12-14",
+   "check": false
+  },
+  {
+   "show": "2026-0600-kuala-lumpur-n2",
+   "moment": "dynamite-dance-break",
+   "url": "https://www.instagram.com/reel/Dg6zKHHyQPK/",
+   "credit": "@sweetplustwo on Instagram · Dynamite (Yoongi's cute choreo slip)",
+   "found": "2026-12-14",
+   "check": false
+  },
+  {
+   "show": "2026-0320-arlington-n2",
+   "moment": "dynamite-dance-break",
+   "url": "https://www.youtube.com/watch?v=4a-rMN_IGQc",
+   "credit": "@vmochavv on YouTube · Dynamite",
+   "found": "2026-12-15"
+  },
+  {
+   "show": "2026-0240-munich-n1",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=XCnZmFh2FMM",
+   "credit": "@TheSedighisConcerts on YouTube · Surprise song: Baepsae (Silver Spoon)",
+   "found": "2026-12-17"
+  },
+  {
+   "show": "2026-0360-los-angeles-n2",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=5Fk2w7BFlKY",
+   "credit": "@ConcertVids2023 on YouTube · Surprise song: Baepsae (Silver Spoon)",
+   "found": "2026-12-17"
+  },
+  {
+   "show": "2026-0305-baltimore-n2",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=cKm9KZZArLk",
+   "credit": "@bigfishnic27 on YouTube · Surprise songs: Just One Day & Best of Me",
+   "found": "2026-12-18"
+  },
+  {
+   "show": "2026-0620-singapore-n2",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.tiktok.com/t/ZT5sX8jcb/",
+   "credit": "@dayisme on TikTok · Surprise song: Blood Sweat & Tears",
+   "found": "2026-12-19",
+   "check": false
+  },
+  {
+   "show": "2026-0240-munich-n1",
+   "moment": "jk-sings-arirang",
+   "url": "https://www.youtube.com/watch?v=yPTXTRzvW5s",
+   "credit": "@Cybertronus4K on YouTube · Body to Body",
+   "found": "2026-12-20"
+  },
+  {
+   "show": "2026-0620-singapore-n2",
+   "moment": "butter-trio",
+   "url": "https://www.youtube.com/shorts/AwqrTef7jtU",
+   "credit": "@Bangtanworld1437-e2s on YouTube · Butter trio",
+   "found": "2026-12-20",
+   "check": false
+  },
+  {
+   "show": "2026-0630-singapore-n3",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=d5IXEmtd8Cs",
+   "credit": "@LetsBTSTV on YouTube · Surprise songs: Outro: Propose, Intro: Skool Luv Affair, Just One Day",
+   "found": "2026-12-20",
+   "check": false
+  },
+  {
+   "show": "2026-0010-goyang-n1",
+   "moment": "into-the-sun-adlibs",
+   "url": "https://www.youtube.com/watch?v=3ovG4kSF_a8",
+   "credit": "@K-PLANET-FANCAM on YouTube · Please + Into the Sun",
+   "found": "2026-12-20"
+  },
+  {
+   "show": "2026-0160-las-vegas-n1",
+   "moment": "into-the-sun-adlibs",
+   "url": "https://www.youtube.com/watch?v=aeVz4kfzHoo",
+   "credit": "@KpopBiasHunter on YouTube · Into the Sun",
+   "found": "2026-12-20"
+  },
+  {
+   "show": "2026-0230-london-n2",
+   "moment": "into-the-sun-adlibs",
+   "url": "https://www.youtube.com/watch?v=X_C-yi6_HoU",
+   "credit": "@lolaloveskpop on YouTube · Into the Sun, part 1 of 2",
+   "found": "2026-12-20"
+  },
+  {
+   "show": "2026-0240-munich-n1",
+   "moment": "into-the-sun-adlibs",
+   "url": "https://www.youtube.com/watch?v=FcEcPuveRzE",
+   "credit": "@TheSedighisConcerts on YouTube · Into the Sun",
+   "found": "2026-12-20"
+  },
+  {
+   "show": "2026-0280-paris-n1",
+   "moment": "into-the-sun-adlibs",
+   "url": "https://www.youtube.com/watch?v=qDKAirgHPZE",
+   "credit": "@ellacelestes on YouTube · Into the Sun (4K)",
+   "found": "2026-12-20"
+  },
+  {
+   "show": "2026-0350-los-angeles-n1",
+   "moment": "into-the-sun-adlibs",
+   "url": "https://www.youtube.com/watch?v=NFC_biqHvy8",
+   "credit": "@AJ-Hope on YouTube · Into the Sun",
+   "found": "2026-12-20"
+  },
+  {
+   "show": "2026-0370-los-angeles-n3",
+   "moment": "into-the-sun-adlibs",
+   "url": "https://www.youtube.com/watch?v=ilq-URZJ_OY",
+   "credit": "@CindyNguyen on YouTube · Into the Sun",
+   "found": "2026-12-20"
+  },
+  {
+   "show": "2026-0560-bangkok-n1",
+   "moment": "into-the-sun-adlibs",
+   "url": "https://www.youtube.com/watch?v=KbZVMr-yA4M",
+   "credit": "@Paipaiyoutube on YouTube · Into the Sun",
+   "found": "2026-12-20"
+  },
+  {
+   "show": "2026-0580-bangkok-n3",
+   "moment": "into-the-sun-adlibs",
+   "url": "https://www.youtube.com/watch?v=D70frZUW39U",
+   "credit": "@sosumvibes on YouTube · Into the Sun",
+   "found": "2026-12-20"
+  },
+  {
+   "show": "2026-0610-singapore-n1",
+   "moment": "into-the-sun-adlibs",
+   "url": "https://www.youtube.com/watch?v=XE2njzvfNUE",
+   "credit": "@ArlynSese on YouTube · Into the Sun",
+   "found": "2026-12-20"
+  },
+  {
+   "show": "2026-0630-singapore-n3",
+   "moment": "butter-trio",
+   "url": "https://www.youtube.com/shorts/R_MwgaWAeIM",
+   "credit": "@Bangtanworld1437-e2s on YouTube · Butter trio",
+   "found": "2026-12-21",
+   "check": false
+  },
+  {
+   "show": "2026-0300-baltimore-n1",
+   "moment": "hobi-mic-drop-intro",
+   "url": "https://www.youtube.com/watch?v=th5IRB2LkpQ",
+   "credit": "@jkl0701 on YouTube · MIC Drop (with FYA + Fire)",
+   "found": "2026-12-21",
+   "check": false
+  },
+  {
+   "show": "2026-0490-buenos-aires-n3",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=UmxLqT2MCV8",
+   "credit": "@bts_jk1313 on YouTube · Surprise song: Cypher Pt.4",
+   "found": "2026-12-21",
+   "check": false
+  },
+  {
+   "show": "2026-0450-santiago-n2",
+   "moment": "cute-funny",
+   "url": "https://www.instagram.com/reel/DelYUvIO_fu/",
+   "credit": "@cryskay on Instagram",
+   "what": "RM cracks up the members",
+   "found": "2026-12-21"
+  },
+  {
+   "show": "2026-0620-singapore-n2",
+   "moment": "cute-funny",
+   "url": "https://www.instagram.com/reel/DhH9Xr1RkhL/",
+   "credit": "@armymags on Instagram",
+   "what": "Goofy, happy RM at soundcheck",
+   "found": "2026-12-21"
+  },
+  {
+   "show": "2026-0620-singapore-n2",
+   "moment": "cute-funny",
+   "url": "https://www.instagram.com/reel/DhH78bOxfzn/",
+   "credit": "@armymags on Instagram",
+   "what": "RM looks a little lost at soundcheck",
+   "found": "2026-12-21"
+  },
+  {
+   "show": "2026-0630-singapore-n3",
+   "moment": "cute-funny",
+   "url": "https://www.instagram.com/reel/DhLdhAfRq3r/",
+   "credit": "@armymags on Instagram",
+   "what": "Jin turns on the aegyo",
+   "found": "2026-12-21"
+  },
+  {
+   "show": "2026-0630-singapore-n3",
+   "moment": "cute-funny",
+   "url": "https://www.instagram.com/reel/DhLL34_xHvE/",
+   "credit": "@shayrocks on Instagram",
+   "what": "Silly Yoongi",
+   "found": "2026-12-21"
+  },
+  {
+   "show": "2026-0640-singapore-n4",
+   "moment": "christmas-singapore",
+   "url": "https://www.instagram.com/reel/DhQGZEKThri/",
+   "credit": "@thvarsnd on Instagram",
+   "what": "Dynamite, Christmas edition",
+   "found": "2026-12-22"
+  },
+  {
+   "show": "2026-0640-singapore-n4",
+   "moment": "christmas-singapore",
+   "url": "https://www.instagram.com/reel/DhQQJNtz1M6/",
+   "credit": "@dianesjavier on Instagram",
+   "what": "Christmas Butter with Jimin & J-Hope",
+   "found": "2026-12-22"
+  },
+  {
+   "show": "2026-0640-singapore-n4",
+   "moment": "christmas-singapore",
+   "url": "https://www.instagram.com/reel/DhQPWEky1Bo/",
+   "credit": "@pha.cafe on Instagram",
+   "what": "Dynamite, Christmas remix",
+   "found": "2026-12-22"
+  },
+  {
+   "show": "2026-0640-singapore-n4",
+   "moment": "butter-trio",
+   "url": "https://www.instagram.com/reel/DhQJI43hwL8/",
+   "credit": "@dash_of_purple on Instagram · Christmas Butter trio",
+   "found": "2026-12-22",
+   "check": false
+  },
+  {
+   "show": "2026-0640-singapore-n4",
+   "moment": "butter-trio",
+   "url": "https://www.instagram.com/reel/DhQGAbwArwc/",
+   "credit": "@shayrocks on Instagram · Christmas Butter trio",
+   "found": "2026-12-22",
+   "check": false
+  },
+  {
+   "show": "2026-0640-singapore-n4",
+   "moment": "dynamite-dance-break",
+   "url": "https://www.instagram.com/reel/DhQPUwXBfl9/",
+   "credit": "@dash_of_purple on Instagram · Christmas Dynamite break",
+   "found": "2026-12-22",
+   "check": false
+  },
+  {
+   "show": "2026-0640-singapore-n4",
+   "moment": "cute-funny",
+   "url": "https://www.instagram.com/reel/DhQP3YRJh7L/",
+   "credit": "@daeguminz on Instagram",
+   "what": "V gives a fan his Santa coat",
+   "found": "2026-12-22"
+  },
+  {
+   "show": "2026-0640-singapore-n4",
+   "moment": "cute-funny",
+   "url": "https://www.instagram.com/reel/DhQHvYNBOVt/",
+   "credit": "@dash_of_purple on Instagram",
+   "what": "Jung Kook teases Jimin",
+   "found": "2026-12-22"
+  },
+  {
+   "show": "2026-0640-singapore-n4",
+   "moment": "cute-funny",
+   "url": "https://www.instagram.com/reel/DhQO2AxChdH/",
+   "credit": "@luckyjinbeans on Instagram",
+   "what": "Yoongi in a jolly mood",
+   "found": "2026-12-22"
+  },
+  {
+   "show": "2026-0640-singapore-n4",
+   "moment": "first-my-universe",
+   "url": "https://www.instagram.com/reel/DhQK67czMF7/",
+   "credit": "@thvarsnd on Instagram",
+   "what": "My Universe with V & Jung Kook",
+   "found": "2026-12-22"
+  },
+  {
+   "show": "2026-0640-singapore-n4",
+   "moment": "first-my-universe",
+   "url": "https://www.instagram.com/reel/DhQNAyEzzwZ/",
+   "credit": "@dianesjavier on Instagram",
+   "what": "My Universe with Jin",
+   "found": "2026-12-22"
+  },
+  {
+   "show": "2026-0640-singapore-n4",
+   "moment": "christmas-singapore",
+   "url": "https://www.instagram.com/reel/DhQRysSATFv/",
+   "credit": "@bbytriplej on Instagram",
+   "what": "Dynamite, Holiday Version",
+   "found": "2026-12-22"
+  },
+  {
+   "show": "2026-0640-singapore-n4",
+   "moment": "cute-funny",
+   "url": "https://www.instagram.com/reel/DhQQC4DMBNQ/",
+   "credit": "@kkugumimi on Instagram",
+   "what": "V being silly",
+   "found": "2026-12-22"
+  },
+  {
+   "show": "2026-0630-singapore-n3",
+   "moment": "cute-funny",
+   "url": "https://www.instagram.com/reel/DhNnZKFuJ-R/",
+   "credit": "@stick.of.butterrr on Instagram",
+   "what": "Yoongi zoning out",
+   "found": "2026-12-22"
+  },
+  {
+   "show": "2026-0630-singapore-n3",
+   "moment": "cute-funny",
+   "url": "https://www.instagram.com/reel/DhLVqdNy19y/",
+   "credit": "@melody_s_me on Instagram",
+   "what": "Yoongi notices a fan's Shooky",
+   "found": "2026-12-22"
+  },
+  {
+   "show": "2026-0630-singapore-n3",
+   "moment": "cute-funny",
+   "url": "https://www.instagram.com/reel/DhPpgtrRivd/",
+   "credit": "@armymags on Instagram",
+   "what": "Super cute Yoongi & Hobi",
+   "found": "2026-12-22"
+  },
+  {
+   "show": "2026-0640-singapore-n4",
+   "moment": "butter-trio",
+   "url": "https://www.threads.com/share/MsPzqsa0p",
+   "credit": "@darkreverie7 on Threads · Christmas Butter trio",
+   "found": "2026-12-22",
+   "check": false
+  },
+  {
+   "show": "2026-0640-singapore-n4",
+   "moment": "dynamite-dance-break",
+   "url": "https://www.threads.com/share/MsPzqsa0p",
+   "credit": "@darkreverie7 on Threads · Christmas Dynamite break",
+   "found": "2026-12-22",
+   "check": false
+  },
+  {
+   "show": "2026-0640-singapore-n4",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.instagram.com/reel/DhQWFetB8XO/",
+   "credit": "@dal1uvmoon on Instagram · Surprise song: Spring Day (Jin)",
+   "found": "2026-12-22"
+  },
+  {
+   "show": "2026-0640-singapore-n4",
+   "moment": "first-my-universe",
+   "url": "https://www.instagram.com/reel/DhQ9vzHytK3/",
+   "credit": "@ikathrinaa on Instagram",
+   "what": "My Universe with Suga",
+   "found": "2026-12-22"
+  },
+  {
+   "show": "2026-0640-singapore-n4",
+   "moment": "first-my-universe",
+   "url": "https://www.instagram.com/reel/DhROq4GRWdJ/",
+   "credit": "@7cosmos_bts on Instagram",
+   "what": "My Universe with Suga, another angle",
+   "found": "2026-12-22"
+  },
+  {
+   "show": "2026-0640-singapore-n4",
+   "moment": "first-my-universe",
+   "url": "https://www.instagram.com/reel/DhQaivMpRsK/",
+   "credit": "@daeguminz on Instagram",
+   "what": "Suga's My Universe pose",
+   "found": "2026-12-22"
+  },
+  {
+   "show": "2026-0640-singapore-n4",
+   "moment": "into-the-sun-adlibs",
+   "url": "https://www.instagram.com/reel/DhQct9EtCzY/",
+   "credit": "@loli_seok on Instagram · Into the Sun, Jimin",
+   "found": "2026-12-22"
+  },
+  {
+   "show": "2026-0640-singapore-n4",
+   "moment": "cute-funny",
+   "url": "https://www.instagram.com/reel/DhQd0PVxtNX/",
+   "credit": "@sweetmin309 on Instagram",
+   "what": "V & Suga react to Jung Kook singing",
+   "found": "2026-12-22"
+  },
+  {
+   "show": "2026-0640-singapore-n4",
+   "moment": "christmas-singapore",
+   "url": "https://www.instagram.com/reel/DhQZAUDpSUu/",
+   "credit": "@daeguminz on Instagram",
+   "what": "Butter, Christmas version",
+   "found": "2026-12-22"
+  },
+  {
+   "show": "2026-0640-singapore-n4",
+   "moment": "cute-funny",
+   "url": "https://www.instagram.com/reel/DhQR5apTs0Q/",
+   "credit": "@jessiyouoo on Instagram",
+   "what": "Santa V with Jin & Jung Kook",
+   "found": "2026-12-22"
+  },
+  {
+   "show": "2026-0630-singapore-n3",
+   "moment": "dynamite-dance-break",
+   "url": "https://www.instagram.com/reel/DhLYRsCxyhD/",
+   "credit": "@armymags on Instagram · Dynamite dance break",
+   "found": "2026-12-22"
+  },
+  {
+   "show": "2026-0640-singapore-n4",
+   "moment": "cute-funny",
+   "url": "https://www.instagram.com/reel/DhQ6LmDzEcN/",
+   "credit": "@_veronicacampos_ on Instagram",
+   "what": "V during Merry Go Round",
+   "found": "2026-12-22"
+  },
+  {
+   "show": "2026-0294-east-rutherford-n2",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=a4J1NImzVDE",
+   "credit": "@disequil on YouTube · Surprise song: Autumn Leaves",
+   "found": "2026-12-22"
+  },
+  {
+   "show": "2026-0292-east-rutherford-n1",
+   "moment": "hobi-mic-drop-intro",
+   "url": "https://www.youtube.com/watch?v=fCDpNUDJVpM",
+   "credit": "@MonJahrenel on YouTube · MIC Drop",
+   "found": "2026-12-22"
+  },
+  {
+   "show": "2026-0290-paris-n2",
+   "moment": "hobi-mic-drop-intro",
+   "url": "https://www.youtube.com/watch?v=W8tobxMkTuo",
+   "credit": "@louf4387 on YouTube · MIC Drop",
+   "found": "2026-12-22"
+  },
+  {
+   "show": "2026-0290-paris-n2",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=u9Ipcvfi7QE",
+   "credit": "@missymi on YouTube · Surprise song: We Are Bulletproof: The Eternal",
+   "found": "2026-12-22"
+  },
+  {
+   "show": "2026-0240-munich-n1",
+   "moment": "hobi-mic-drop-intro",
+   "url": "https://www.youtube.com/watch?v=7WAbGr2jr9Q",
+   "credit": "@aleskr3 on YouTube · MIC Drop",
+   "found": "2026-12-22"
+  },
+  {
+   "show": "2026-0240-munich-n1",
+   "moment": "dynamite-dance-break",
+   "url": "https://www.youtube.com/watch?v=fUNVlRZA-n0",
+   "credit": "@Btsonlyhk on YouTube · Dynamite",
+   "found": "2026-12-22"
+  },
+  {
+   "show": "2026-0250-munich-n2",
+   "moment": "butter-trio",
+   "url": "https://www.youtube.com/watch?v=djd9bjHeeTo",
+   "credit": "@aleskr3 on YouTube · Butter",
+   "found": "2026-12-22"
+  },
+  {
+   "show": "2026-0250-munich-n2",
+   "moment": "dynamite-dance-break",
+   "url": "https://www.youtube.com/shorts/QLwJn2PmYEY",
+   "credit": "@meeowww-19 on YouTube · Dynamite",
+   "found": "2026-12-22"
+  },
+  {
+   "show": "2026-0250-munich-n2",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=0eSxFP66ddE",
+   "credit": "@stacyyagami on YouTube · Surprise songs: Louder than Bombs, Blood Sweat & Tears",
+   "found": "2026-12-22"
+  },
+  {
+   "show": "2026-0250-munich-n2",
+   "moment": "first-louder-than-bombs",
+   "url": "https://www.youtube.com/watch?v=0eSxFP66ddE",
+   "credit": "@stacyyagami on YouTube · Louder than Bombs live debut",
+   "found": "2026-12-22"
+  },
+  {
+   "show": "2026-0280-paris-n1",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=uoB_mkL6qso",
+   "credit": "@ellacelestes on YouTube · Surprise song: Boy With Luv",
+   "found": "2026-12-22"
+  },
+  {
+   "show": "2026-0230-london-n2",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=J5kCJjWXF9k",
+   "credit": "@kiwilsk4319 on YouTube · Surprise songs: Save Me, Epilogue: Young Forever",
+   "found": "2026-12-22"
+  },
+  {
+   "show": "2026-0270-brussels-n2",
+   "moment": "hobi-mic-drop-intro",
+   "url": "https://www.youtube.com/watch?v=_vnGwg6iyYM",
+   "credit": "@ankitkatyal on YouTube · MIC Drop",
+   "found": "2026-12-23",
+   "check": true
+  },
+  {
+   "show": "2026-0270-brussels-n2",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/shorts/9-D5rXJGNow",
+   "credit": "@btssweemeow on YouTube · Surprise song: For Youth",
+   "found": "2026-12-23",
+   "check": true
+  },
+  {
+   "show": "2026-0270-brussels-n2",
+   "moment": "dynamite-dance-break",
+   "url": "https://www.youtube.com/watch?v=KTkRcjd0l1Y",
+   "credit": "@AngelaElisaMarie on YouTube · Dynamite",
+   "found": "2026-12-23",
+   "check": true
+  },
+  {
+   "show": "2026-0200-madrid-n1",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=k62sG_Uday0",
+   "credit": "@CityTravellerEurope on YouTube · Surprise song: Outro: Wings",
+   "found": "2026-12-23",
+   "check": true
+  },
+  {
+   "show": "2026-0200-madrid-n1",
+   "moment": "dynamite-dance-break",
+   "url": "https://www.youtube.com/watch?v=Rl6YKJdrjhc",
+   "credit": "@tonymunoz8714 on YouTube · Dynamite",
+   "found": "2026-12-23",
+   "check": true
+  }
+ ],
+ "featured": [],
+ "about_featured": "Moment of the Week. Newest first: {\"week\":\"Nov 23\",\"moment\":\"a moment id\",\"show\":\"a show id from shows.json\",\"url\":\"link to the fan's own post\",\"credit\":\"@their_handle\",\"note\":\"optional\"}. Only with the filmer's OK.",
+ "about_specials": "One-night-only moments: member birthdays and firsts. kind = birthday or first; emoji shows on the card; clips use the special's id as their moment.",
+ "specials": [
+  {
+   "id": "bday-jungkook",
+   "show": "2026-0350-los-angeles-n1",
+   "kind": "birthday",
+   "emoji": "🐰🎂",
+   "label": "Jung Kook's birthday",
+   "note": "On his real birthday (Sep 1): a crown on stage, the whole stadium singing Happy Birthday, and RM slipping a birthday line into MIC Drop",
+   "q": "Jungkook birthday"
+  },
+  {
+   "id": "bday-rm",
+   "show": "2026-0380-los-angeles-n4",
+   "kind": "birthday",
+   "emoji": "🐨🎂",
+   "label": "RM's early birthday",
+   "note": "His birthday is Sep 12, so the last LA show became his party: sash, cake and balloons, and ARMY lit the stadium indigo",
+   "q": "RM birthday"
+  },
+  {
+   "id": "bday-jimin",
+   "show": "2026-0440-santiago-n1",
+   "kind": "birthday",
+   "emoji": "🐥🎂",
+   "label": "Jimin's birthday",
+   "note": "The day after his birthday (Oct 13): crowned on stage, then happy tears during Save Me",
+   "q": "Jimin birthday"
+  },
+  {
+   "id": "bday-jin",
+   "show": "2026-0560-bangkok-n1",
+   "kind": "birthday",
+   "emoji": "🐹🎂",
+   "label": "Jin's birthday",
+   "note": "The night before his birthday (Dec 4): 60,000 ARMY sang Happy Birthday, plus a tiara and a birthday scrapbook during Butter",
+   "q": "Jin birthday"
+  },
+  {
+   "id": "first-sea",
+   "show": "2026-0540-kaohsiung-n2",
+   "kind": "first",
+   "emoji": "✨",
+   "label": "Sea, live for the first time ever",
+   "note": "The hidden track from Love Yourself: Her (2017) had never been performed before",
+   "q": "Sea"
+  },
+  {
+   "id": "first-embarrassed",
+   "show": "2026-0550-kaohsiung-n3",
+   "kind": "first",
+   "emoji": "✨",
+   "label": "Embarrassed (Blanket Kick)",
+   "note": "First time on the ARIRANG tour, and first live since 2016",
+   "q": "Embarrassed"
+  },
+  {
+   "id": "first-outro-lino",
+   "show": "2026-0560-bangkok-n1",
+   "kind": "first",
+   "emoji": "✨",
+   "label": "Outro: Love Is Not Over, full length",
+   "note": "The Full Length Edition, first live since 2016, right after Happy Birthday for Jin",
+   "q": "Love Is Not Over"
+  },
+  {
+   "id": "bonus-anpanman",
+   "show": "2026-0570-bangkok-n2",
+   "kind": "bonus",
+   "emoji": "🦸🎶",
+   "label": "Tech issues → bonus 3rd surprise song",
+   "note": "The big screens kept cutting out, so Jimin kept ARMY entertained while the crew worked on it. Then Yoongi told everyone that since the screens weren't working well, BTS would give them three surprise songs: Pied Piper (with Yoongi's cute wave), Whalien 52 and Anpanman",
+   "q": "Anpanman Bangkok"
+  },
+  {
+   "id": "first-heartbeat",
+   "show": "2026-0450-santiago-n2",
+   "kind": "first",
+   "emoji": "✨",
+   "label": "Heartbeat live debut",
+   "note": "First time BTS ever performed Heartbeat (BTS World OST) live, as a surprise song",
+   "q": "Heartbeat"
+  },
+  {
+   "id": "first-house-of-cards",
+   "show": "2026-0430-lima-n3",
+   "kind": "first",
+   "emoji": "✨",
+   "label": "House of Cards returns",
+   "note": "Vocal line surprise song, its first performance since 2016",
+   "q": "House of Cards"
+  },
+  {
+   "id": "first-247-heaven",
+   "show": "2026-0580-bangkok-n3",
+   "kind": "first",
+   "emoji": "✨",
+   "label": "24/7=Heaven tour debut",
+   "note": "First time on the ARIRANG tour, as a surprise song on the closing night in Bangkok",
+   "q": "24/7=Heaven"
+  },
+  {
+   "id": "first-outro-tear",
+   "show": "2026-0332-toronto-n2",
+   "kind": "first",
+   "emoji": "✨",
+   "label": "Outro: Tear returns",
+   "note": "Rap line (RM, Suga, J-Hope) performed Outro: Tear live for the first time since 2019",
+   "q": "Outro Tear"
+  },
+  {
+   "id": "first-let-me-know",
+   "show": "2026-0610-singapore-n1",
+   "kind": "first",
+   "emoji": "✨",
+   "label": "Let Me Know tour debut",
+   "note": "First time on the ARIRANG tour, as a surprise song on opening night in Singapore",
+   "q": "Let Me Know"
+  },
+  {
+   "id": "first-coffee",
+   "show": "2026-0620-singapore-n2",
+   "kind": "first",
+   "emoji": "✨",
+   "label": "Coffee tour debut",
+   "note": "First time on the ARIRANG tour, as a surprise song on Singapore Night 2",
+   "q": "Coffee"
+  },
+  {
+   "id": "first-answer-love-myself",
+   "show": "2026-0530-kaohsiung-n1",
+   "kind": "first",
+   "emoji": "✨",
+   "label": "Answer: Love Myself tour debut",
+   "note": "First time on the ARIRANG tour, as a surprise song on opening night in Kaohsiung",
+   "q": "Answer Love Myself"
+  },
+  {
+   "id": "first-skool-luv-affair",
+   "show": "2026-0630-singapore-n3",
+   "kind": "first",
+   "emoji": "✨",
+   "label": "Outro: Propose + Intro: Skool Luv Affair tour debuts",
+   "note": "Two first-time surprise songs on the ARIRANG tour in one night, and the Intro was a rap line moment for RM, Suga and J-Hope",
+   "q": "Outro Propose"
+  },
+  {
+   "id": "bonus-just-one-day",
+   "show": "2026-0630-singapore-n3",
+   "kind": "bonus",
+   "emoji": "🎒🎶",
+   "label": "Bonus 3rd surprise song: a Skool Luv Affair night",
+   "note": "Just One Day came as a bonus third song, so all three surprise songs were from Skool Luv Affair (2014). Only the third three-song night of the tour, after Busan Night 2 and Bangkok Night 2",
+   "q": "Just One Day Singapore"
+  },
+  {
+   "id": "first-telepathy",
+   "show": "2026-0300-baltimore-n1",
+   "kind": "first",
+   "emoji": "✨",
+   "label": "Telepathy tour debut",
+   "note": "First time Telepathy was played on the ARIRANG tour, as a surprise song on Baltimore Night 1",
+   "q": "Telepathy"
+  },
+  {
+   "id": "christmas-singapore",
+   "show": "2026-0640-singapore-n4",
+   "kind": "bonus",
+   "emoji": "🎄",
+   "label": "Christmas versions of Butter & Dynamite",
+   "note": "Both songs got a holiday twist three days before Christmas",
+   "q": "Butter Dynamite Christmas Singapore"
+  },
+  {
+   "id": "first-my-universe",
+   "show": "2026-0640-singapore-n4",
+   "kind": "first",
+   "emoji": "✨",
+   "label": "My Universe tour debut",
+   "note": "First time on the ARIRANG tour, as a surprise song on Singapore Night 4",
+   "q": "My Universe"
+  },
+  {
+   "id": "first-louder-than-bombs",
+   "show": "2026-0250-munich-n2",
+   "kind": "first",
+   "emoji": "✨",
+   "label": "Louder than Bombs live debut",
+   "note": "Louder than Bombs (Map of the Soul: 7, 2020) was performed live for the first time ever, as a surprise song.",
+   "q": "BTS Louder than Bombs live debut Munich"
+  }
+ ],
+ "about_searched": "fancamSearched: show id -> date the daily fancam finder last searched that show. Shows not listed still need a backfill search.",
+ "fancamSearched": {
+  "2026-0560-bangkok-n1": "2026-12-05",
+  "2026-0550-kaohsiung-n3": "2026-12-04",
+  "2026-0540-kaohsiung-n2": "2026-12-04",
+  "2026-0530-kaohsiung-n1": "2026-12-04",
+  "2026-0520-sao-paulo-n3": "2026-12-04",
+  "2026-0510-sao-paulo-n2": "2026-12-04",
+  "2026-0500-sao-paulo-n1": "2026-12-04",
+  "2026-0490-buenos-aires-n3": "2026-12-04",
+  "2026-0570-bangkok-n2": "2026-12-07",
+  "2026-0480-buenos-aires-n2": "2026-12-05",
+  "2026-0470-buenos-aires-n1": "2026-12-05",
+  "2026-0460-santiago-n3": "2026-12-05",
+  "2026-0450-santiago-n2": "2026-12-05",
+  "2026-0440-santiago-n1": "2026-12-05",
+  "2026-0580-bangkok-n3": "2026-12-09",
+  "2026-0430-lima-n3": "2026-12-07",
+  "2026-0420-lima-n2": "2026-12-07",
+  "2026-0410-lima-n1": "2026-12-09",
+  "2026-0400-bogota-n2": "2026-12-09",
+  "2026-0390-bogota-n1": "2026-12-09",
+  "2026-0380-los-angeles-n4": "2026-12-10",
+  "2026-0370-los-angeles-n3": "2026-12-10",
+  "2026-0360-los-angeles-n2": "2026-12-10",
+  "2026-0350-los-angeles-n1": "2026-12-10",
+  "2026-0340-chicago-n1": "2026-12-11",
+  "2026-0335-chicago-n1": "2026-12-11",
+  "2026-0332-toronto-n2": "2026-12-11",
+  "2026-0590-kuala-lumpur-n1": "2026-12-15",
+  "2026-0600-kuala-lumpur-n2": "2026-12-15",
+  "2026-0330-toronto-n1": "2026-12-13",
+  "2026-0320-arlington-n2": "2026-12-15",
+  "2026-0610-singapore-n1": "2026-12-20",
+  "2026-0310-arlington-n1": "2026-12-18",
+  "2026-0305-baltimore-n2": "2026-12-18",
+  "2026-0620-singapore-n2": "2026-12-22",
+  "2026-0630-singapore-n3": "2026-12-23",
+  "2026-0300-baltimore-n1": "2026-12-21",
+  "2026-0640-singapore-n4": "2026-12-23",
+  "2026-0292-east-rutherford-n1": "2026-12-22",
+  "2026-0294-east-rutherford-n2": "2026-12-22",
+  "2026-0280-paris-n1": "2026-12-22",
+  "2026-0290-paris-n2": "2026-12-22",
+  "2026-0240-munich-n1": "2026-12-22",
+  "2026-0250-munich-n2": "2026-12-22",
+  "2026-0220-london-n1": "2026-12-22",
+  "2026-0230-london-n2": "2026-12-22",
+  "2026-0296-foxborough-n1": "2026-12-22",
+  "2026-0298-foxborough-n2": "2026-12-22",
+  "2026-0270-brussels-n2": "2026-12-23",
+  "2026-0260-brussels-n1": "2026-12-23",
+  "2026-0210-madrid-n2": "2026-12-23",
+  "2026-0200-madrid-n1": "2026-12-23"
+ },
+ "about_rejected": "rejected: clips the owner reviewed and removed. Never add these again (same show + moment + url).",
+ "rejected": [
+  {
+   "show": "2026-0560-bangkok-n1",
+   "moment": "bday-jin",
+   "url": "https://www.youtube.com/shorts/PfLP8LSfpos"
+  },
+  {
+   "show": "2026-0550-kaohsiung-n3",
+   "moment": "first-embarrassed",
+   "url": "https://www.youtube.com/watch?v=fiT-hOxr_38"
+  },
+  {
+   "show": "2026-0530-kaohsiung-n1",
+   "moment": "swim-wave",
+   "url": "https://www.youtube.com/watch?v=-X7aGjmePCE"
+  },
+  {
+   "show": "2026-0500-sao-paulo-n1",
+   "moment": "into-the-sun-adlibs",
+   "url": "https://www.youtube.com/watch?v=Z9xj6FC81nM"
+  },
+  {
+   "show": "2026-0480-buenos-aires-n2",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=fVZUhu4t5_o"
+  },
+  {
+   "show": "2026-0450-santiago-n2",
+   "moment": "first-heartbeat",
+   "url": "https://www.youtube.com/watch?v=mZkeQZo5xOI"
+  },
+  {
+   "show": "2026-0430-lima-n3",
+   "moment": "butter-trio",
+   "url": "https://www.youtube.com/watch?v=MMPIi8zHrys"
+  },
+  {
+   "show": "2026-0420-lima-n2",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=lFklIKdEF4E"
+  },
+  {
+   "show": "2026-0350-los-angeles-n1",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=xopZHxwkdVk"
+  },
+  {
+   "show": "2026-0332-toronto-n2",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=4blgPt1EA1Q"
+  },
+  {
+   "show": "2026-0332-toronto-n2",
+   "moment": "butter-trio",
+   "url": "https://www.youtube.com/watch?v=-JeVhZOb5hg"
+  },
+  {
+   "show": "2026-0332-toronto-n2",
+   "moment": "dynamite-dance-break",
+   "url": "https://www.youtube.com/watch?v=-JeVhZOb5hg"
+  },
+  {
+   "show": "2026-0332-toronto-n2",
+   "moment": "into-the-sun-adlibs",
+   "url": "https://www.youtube.com/watch?v=-JeVhZOb5hg"
+  },
+  {
+   "show": "2026-0380-los-angeles-n4",
+   "moment": "bday-rm",
+   "url": "https://www.youtube.com/watch?v=fdBFLkXRFHY"
+  },
+  {
+   "show": "2026-0610-singapore-n1",
+   "moment": "hobi-mic-drop-intro",
+   "url": "https://www.youtube.com/watch?v=nMLW8Wbs3Ms"
+  },
+  {
+   "show": "2026-0294-east-rutherford-n2",
+   "moment": "butter-trio",
+   "url": "https://www.youtube.com/watch?v=7BfVYagqghE"
+  },
+  {
+   "show": "2026-0294-east-rutherford-n2",
+   "moment": "dynamite-dance-break",
+   "url": "https://www.youtube.com/watch?v=7BfVYagqghE"
+  },
+  {
+   "show": "2026-0280-paris-n1",
+   "moment": "hobi-mic-drop-intro",
+   "url": "https://www.youtube.com/watch?v=IIo0QhTnwyM"
+  },
+  {
+   "show": "2026-0280-paris-n1",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/shorts/uOVIO3oV_nA"
+  },
+  {
+   "show": "2026-0230-london-n2",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=6jB62ffozac"
+  },
+  {
+   "show": "2026-0230-london-n2",
+   "moment": "butter-trio",
+   "url": "https://www.youtube.com/watch?v=VWK7kYt5xBE"
+  },
+  {
+   "show": "2026-0230-london-n2",
+   "moment": "dynamite-dance-break",
+   "url": "https://www.youtube.com/watch?v=VWK7kYt5xBE"
+  },
+  {
+   "show": "2026-0290-paris-n2",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=GPMxL4lrM3U"
+  },
+  {
+   "show": "2026-0160-las-vegas-n1",
+   "moment": "hobi-mic-drop-intro",
+   "url": "https://www.youtube.com/watch?v=Bms1yGzN2Cg"
+  },
+  {
+   "show": "2026-0160-las-vegas-n1",
+   "moment": "rm-born-in-seoul",
+   "url": "https://www.youtube.com/watch?v=Bms1yGzN2Cg"
+  },
+  {
+   "show": "2026-0160-las-vegas-n1",
+   "moment": "ot7-camera-fya",
+   "url": "https://www.youtube.com/watch?v=Bms1yGzN2Cg"
+  },
+  {
+   "show": "2026-0160-las-vegas-n1",
+   "moment": "jk-rm-fya-dance",
+   "url": "https://www.youtube.com/watch?v=Bms1yGzN2Cg"
+  },
+  {
+   "show": "2026-0160-las-vegas-n1",
+   "moment": "fire-monitor-spin",
+   "url": "https://www.youtube.com/watch?v=Bms1yGzN2Cg"
+  },
+  {
+   "show": "2026-0060-tampa-n1",
+   "moment": "hobi-mic-drop-intro",
+   "url": "https://www.youtube.com/watch?v=KjnTAmTEPdc"
+  },
+  {
+   "show": "2026-0060-tampa-n1",
+   "moment": "rm-born-in-seoul",
+   "url": "https://www.youtube.com/watch?v=KjnTAmTEPdc"
+  },
+  {
+   "show": "2026-0060-tampa-n1",
+   "moment": "ot7-camera-fya",
+   "url": "https://www.youtube.com/watch?v=KjnTAmTEPdc"
+  },
+  {
+   "show": "2026-0060-tampa-n1",
+   "moment": "jk-rm-fya-dance",
+   "url": "https://www.youtube.com/watch?v=KjnTAmTEPdc"
+  },
+  {
+   "show": "2026-0060-tampa-n1",
+   "moment": "fire-monitor-spin",
+   "url": "https://www.youtube.com/watch?v=KjnTAmTEPdc"
+  },
+  {
+   "show": "2026-0170-las-vegas-n2",
+   "moment": "jk-sings-arirang",
+   "url": "https://www.youtube.com/watch?v=fagOZ6rIGHU"
+  },
+  {
+   "show": "2026-0140-stanford-n1",
+   "moment": "jk-sings-arirang",
+   "url": "https://www.youtube.com/watch?v=2rB-A8rAox4"
+  },
+  {
+   "show": "2026-0210-madrid-n2",
+   "moment": "into-the-sun-adlibs",
+   "url": "https://www.youtube.com/watch?v=ezlIRSNUSmk"
+  },
+  {
+   "show": "2026-0210-madrid-n2",
+   "moment": "fireworks-finale",
+   "url": "https://www.youtube.com/watch?v=ezlIRSNUSmk"
+  },
+  {
+   "show": "2026-0140-stanford-n1",
+   "moment": "hooligan-outfits",
+   "url": "https://www.youtube.com/watch?v=wX57VCphEGA"
+  },
+  {
+   "show": "2026-0220-london-n1",
+   "moment": "hooligan-outfits",
+   "url": "https://www.youtube.com/watch?v=ROYwmCjjV0Q"
+  },
+  {
+   "show": "2026-0298-foxborough-n2",
+   "moment": "opening-film",
+   "url": "https://www.youtube.com/watch?v=vWg1eQxWNUU"
+  },
+  {
+   "show": "2026-0298-foxborough-n2",
+   "moment": "hooligan-outfits",
+   "url": "https://www.youtube.com/watch?v=vWg1eQxWNUU"
+  },
+  {
+   "show": "2026-0298-foxborough-n2",
+   "moment": "swim-wave",
+   "url": "https://www.youtube.com/watch?v=vWg1eQxWNUU"
+  },
+  {
+   "show": "2026-0298-foxborough-n2",
+   "moment": "jimin-hip-rolls",
+   "url": "https://www.youtube.com/watch?v=vWg1eQxWNUU"
+  },
+  {
+   "show": "2026-0298-foxborough-n2",
+   "moment": "hobi-mic-drop-intro",
+   "url": "https://www.youtube.com/watch?v=vWg1eQxWNUU"
+  },
+  {
+   "show": "2026-0298-foxborough-n2",
+   "moment": "rm-born-in-seoul",
+   "url": "https://www.youtube.com/watch?v=vWg1eQxWNUU"
+  },
+  {
+   "show": "2026-0298-foxborough-n2",
+   "moment": "ot7-camera-fya",
+   "url": "https://www.youtube.com/watch?v=vWg1eQxWNUU"
+  },
+  {
+   "show": "2026-0298-foxborough-n2",
+   "moment": "jk-rm-fya-dance",
+   "url": "https://www.youtube.com/watch?v=vWg1eQxWNUU"
+  },
+  {
+   "show": "2026-0298-foxborough-n2",
+   "moment": "fire-monitor-spin",
+   "url": "https://www.youtube.com/watch?v=vWg1eQxWNUU"
+  },
+  {
+   "show": "2026-0298-foxborough-n2",
+   "moment": "jk-sings-arirang",
+   "url": "https://www.youtube.com/watch?v=vWg1eQxWNUU"
+  },
+  {
+   "show": "2026-0298-foxborough-n2",
+   "moment": "idol-walk",
+   "url": "https://www.youtube.com/watch?v=vWg1eQxWNUU"
+  },
+  {
+   "show": "2026-0298-foxborough-n2",
+   "moment": "yoongi-jk-come-over",
+   "url": "https://www.youtube.com/watch?v=vWg1eQxWNUU"
+  },
+  {
+   "show": "2026-0298-foxborough-n2",
+   "moment": "butter-trio",
+   "url": "https://www.youtube.com/watch?v=vWg1eQxWNUU"
+  },
+  {
+   "show": "2026-0298-foxborough-n2",
+   "moment": "dynamite-dance-break",
+   "url": "https://www.youtube.com/watch?v=vWg1eQxWNUU"
+  },
+  {
+   "show": "2026-0298-foxborough-n2",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=vWg1eQxWNUU"
+  },
+  {
+   "show": "2026-0298-foxborough-n2",
+   "moment": "into-the-sun-adlibs",
+   "url": "https://www.youtube.com/watch?v=vWg1eQxWNUU"
+  },
+  {
+   "show": "2026-0298-foxborough-n2",
+   "moment": "fireworks-finale",
+   "url": "https://www.youtube.com/watch?v=vWg1eQxWNUU"
+  },
+  {
+   "show": "2026-0298-foxborough-n2",
+   "moment": "army-bomb-ocean",
+   "url": "https://www.youtube.com/watch?v=vWg1eQxWNUU"
+  },
+  {
+   "show": "2026-0030-goyang-n3",
+   "moment": "jimin-hip-rolls",
+   "url": "https://www.youtube.com/watch?v=yjq9H_lpnLI"
+  },
+  {
+   "show": "2026-0060-tampa-n1",
+   "moment": "jk-sings-arirang",
+   "url": "https://www.youtube.com/watch?v=sUfYFuWyMC8"
+  },
+  {
+   "show": "2026-0060-tampa-n1",
+   "moment": "idol-walk",
+   "url": "https://www.youtube.com/watch?v=sUfYFuWyMC8"
+  },
+  {
+   "show": "2026-0090-el-paso-n1",
+   "moment": "into-the-sun-adlibs",
+   "url": "https://www.youtube.com/watch?v=f6ZsuYaD_1w"
+  },
+  {
+   "show": "2026-0090-el-paso-n1",
+   "moment": "fireworks-finale",
+   "url": "https://www.youtube.com/watch?v=f6ZsuYaD_1w"
+  },
+  {
+   "show": "2026-0100-el-paso-n2",
+   "moment": "butter-trio",
+   "url": "https://www.youtube.com/watch?v=LD255YV25jw"
+  },
+  {
+   "show": "2026-0130-mexico-city-n3",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=iG-bGpjjXQo"
+  },
+  {
+   "show": "2026-0130-mexico-city-n3",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=OXDONE-OWD4"
+  },
+  {
+   "show": "2026-0120-mexico-city-n2",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=b63kwScz19k"
+  },
+  {
+   "show": "2026-0140-stanford-n1",
+   "moment": "yoongi-jk-come-over",
+   "url": "https://www.youtube.com/watch?v=2D8y74KB21E"
+  },
+  {
+   "show": "2026-0140-stanford-n1",
+   "moment": "butter-trio",
+   "url": "https://www.youtube.com/watch?v=2D8y74KB21E"
+  },
+  {
+   "show": "2026-0140-stanford-n1",
+   "moment": "dynamite-dance-break",
+   "url": "https://www.youtube.com/watch?v=2D8y74KB21E"
+  },
+  {
+   "show": "2026-0140-stanford-n1",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=2D8y74KB21E"
+  },
+  {
+   "show": "2026-0140-stanford-n1",
+   "moment": "into-the-sun-adlibs",
+   "url": "https://www.youtube.com/watch?v=2D8y74KB21E"
+  },
+  {
+   "show": "2026-0140-stanford-n1",
+   "moment": "fireworks-finale",
+   "url": "https://www.youtube.com/watch?v=2D8y74KB21E"
+  },
+  {
+   "show": "2026-0150-stanford-n2",
+   "moment": "hooligan-outfits",
+   "url": "https://www.youtube.com/watch?v=E_j24I4NfDA"
+  },
+  {
+   "show": "2026-0140-stanford-n1",
+   "moment": "swim-wave",
+   "url": "https://www.youtube.com/watch?v=tzTejzf94ng"
+  },
+  {
+   "show": "2026-0180-busan-n1",
+   "moment": "jk-sings-arirang",
+   "url": "https://www.youtube.com/watch?v=t1GOR8RC4zc"
+  },
+  {
+   "show": "2026-0180-busan-n1",
+   "moment": "idol-walk",
+   "url": "https://www.youtube.com/watch?v=t1GOR8RC4zc"
+  },
+  {
+   "show": "2026-0210-madrid-n2",
+   "moment": "dynamite-dance-break",
+   "url": "https://www.youtube.com/watch?v=6zOx3w5USVo"
+  },
+  {
+   "show": "2026-0210-madrid-n2",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=Y3EiUdwgQNc"
+  },
+  {
+   "show": "2026-0220-london-n1",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=87EU5ke-gAo"
+  },
+  {
+   "show": "2026-0292-east-rutherford-n1",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=pKgJNybVkFw"
+  },
+  {
+   "show": "2026-0296-foxborough-n1",
+   "moment": "opening-film",
+   "url": "https://www.youtube.com/watch?v=xL0g7msfS-I"
+  },
+  {
+   "show": "2026-0296-foxborough-n1",
+   "moment": "hooligan-outfits",
+   "url": "https://www.youtube.com/watch?v=xL0g7msfS-I"
+  },
+  {
+   "show": "2026-0296-foxborough-n1",
+   "moment": "swim-wave",
+   "url": "https://www.youtube.com/watch?v=xL0g7msfS-I"
+  },
+  {
+   "show": "2026-0296-foxborough-n1",
+   "moment": "jimin-hip-rolls",
+   "url": "https://www.youtube.com/watch?v=xL0g7msfS-I"
+  },
+  {
+   "show": "2026-0296-foxborough-n1",
+   "moment": "hobi-mic-drop-intro",
+   "url": "https://www.youtube.com/watch?v=xL0g7msfS-I"
+  },
+  {
+   "show": "2026-0296-foxborough-n1",
+   "moment": "rm-born-in-seoul",
+   "url": "https://www.youtube.com/watch?v=xL0g7msfS-I"
+  },
+  {
+   "show": "2026-0296-foxborough-n1",
+   "moment": "ot7-camera-fya",
+   "url": "https://www.youtube.com/watch?v=xL0g7msfS-I"
+  },
+  {
+   "show": "2026-0296-foxborough-n1",
+   "moment": "jk-rm-fya-dance",
+   "url": "https://www.youtube.com/watch?v=xL0g7msfS-I"
+  },
+  {
+   "show": "2026-0296-foxborough-n1",
+   "moment": "fire-monitor-spin",
+   "url": "https://www.youtube.com/watch?v=xL0g7msfS-I"
+  },
+  {
+   "show": "2026-0296-foxborough-n1",
+   "moment": "jk-sings-arirang",
+   "url": "https://www.youtube.com/watch?v=xL0g7msfS-I"
+  },
+  {
+   "show": "2026-0296-foxborough-n1",
+   "moment": "idol-walk",
+   "url": "https://www.youtube.com/watch?v=xL0g7msfS-I"
+  },
+  {
+   "show": "2026-0296-foxborough-n1",
+   "moment": "yoongi-jk-come-over",
+   "url": "https://www.youtube.com/watch?v=xL0g7msfS-I"
+  },
+  {
+   "show": "2026-0296-foxborough-n1",
+   "moment": "butter-trio",
+   "url": "https://www.youtube.com/watch?v=xL0g7msfS-I"
+  },
+  {
+   "show": "2026-0296-foxborough-n1",
+   "moment": "dynamite-dance-break",
+   "url": "https://www.youtube.com/watch?v=xL0g7msfS-I"
+  },
+  {
+   "show": "2026-0296-foxborough-n1",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=xL0g7msfS-I"
+  },
+  {
+   "show": "2026-0296-foxborough-n1",
+   "moment": "into-the-sun-adlibs",
+   "url": "https://www.youtube.com/watch?v=xL0g7msfS-I"
+  },
+  {
+   "show": "2026-0296-foxborough-n1",
+   "moment": "fireworks-finale",
+   "url": "https://www.youtube.com/watch?v=xL0g7msfS-I"
+  },
+  {
+   "show": "2026-0296-foxborough-n1",
+   "moment": "army-bomb-ocean",
+   "url": "https://www.youtube.com/watch?v=xL0g7msfS-I"
+  },
+  {
+   "show": "2026-0305-baltimore-n2",
+   "moment": "jk-sings-arirang",
+   "url": "https://www.youtube.com/watch?v=WDLJbbyGVLg"
+  },
+  {
+   "show": "2026-0340-chicago-n1",
+   "moment": "butter-trio",
+   "url": "https://www.youtube.com/watch?v=6wYS_9QikBI"
+  },
+  {
+   "show": "2026-0340-chicago-n1",
+   "moment": "dynamite-dance-break",
+   "url": "https://www.youtube.com/watch?v=6wYS_9QikBI"
+  },
+  {
+   "show": "2026-0340-chicago-n1",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=6wYS_9QikBI"
+  },
+  {
+   "show": "2026-0340-chicago-n1",
+   "moment": "into-the-sun-adlibs",
+   "url": "https://www.youtube.com/watch?v=6wYS_9QikBI"
+  },
+  {
+   "show": "2026-0340-chicago-n1",
+   "moment": "fireworks-finale",
+   "url": "https://www.youtube.com/watch?v=6wYS_9QikBI"
+  },
+  {
+   "show": "2026-0155-stanford-n3",
+   "moment": "swim-wave",
+   "url": "https://www.youtube.com/watch?v=-Yb80LBA_d0"
+  },
+  {
+   "show": "2026-0450-santiago-n2",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=Z9mK9EfWPJ4"
+  },
+  {
+   "show": "2026-0450-santiago-n2",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=mZkeQZo5xOI"
+  },
+  {
+   "show": "2026-0490-buenos-aires-n3",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=aWXOzQ1DhEs"
+  },
+  {
+   "show": "2026-0390-bogota-n1",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=sNkVAL7i0LI"
+  },
+  {
+   "show": "2026-0390-bogota-n1",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=rgRv8GMHeuo"
+  },
+  {
+   "show": "2026-0570-bangkok-n2",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=aiFvZ12mG80"
+  }
+ ],
+ "finderLastRun": {
+  "date": "2026-12-23",
+  "mode": "full",
+  "added": 5
+ }
+}

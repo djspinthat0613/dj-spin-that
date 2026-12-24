@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /post-kit.html
+Disallow: /komca-check.html
+Disallow: /gif-labeler.html
+Disallow: /tools/
+Disallow: /little-army/
+Disallow: /flip-studio/
+Disallow: /booth/
+Disallow: /preview/
+Sitemap: https://djspinthat.net/sitemap.xml

@@ -1,0 +1,1054 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Remix the ARIRANG setlist: the whole show stays, you drop in one BTS song. Fan-made.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://djspinthat.net/remix.html">
+<meta property="og:title" content="Remix the ARIRANG setlist · DJ Spin That">
+<meta property="og:description" content="The whole show stays. You drop in one BTS song, wherever you want it. Fan-made.">
+<meta property="og:image" content="https://djspinthat.net/og-remix.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://djspinthat.net/og-remix.jpg">
+<title>Remix the Setlist · DJ Spin That</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;600&family=Permanent+Marker&display=swap">
+<style>*,*::before,*::after{box-sizing:border-box}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+/* page share button */
+header.hero{position:relative}
+.pshare{position:absolute;top:20px;right:0;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:border-color .3s,background-color .5s}
+.pshare:hover,.pshare:focus-visible{border-color:var(--gold)}
+.pshare svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:760px){.pshare{top:4px;width:44px;height:44px;padding:0;justify-content:center}.pshare span{display:none}header.hero h1,header.hero .eyebrow{padding-right:54px}}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(10px);z-index:50;background:var(--ink);color:var(--night);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (min-width:761px){.toast{bottom:28px}}
+</style>
+<style>
+/* Layout: full-bleed concert backdrop (video or ambient canvas), three stacked "stations" on glass: Spin, My City, My Bias. Deliberately single dark stage look. */
+:root{
+  --night:#110a1d;        /* deep aubergine stage */
+  --ink:#f4efff;          /* lilac-white text */
+  --muted:#b8a9d6;        /* dusty lavender */
+  --violet:#b48cff;       /* borahae violet */
+  --jade:#d9c2ff;         /* pale lilac labels */
+  --gold:#c77dff;         /* bright orchid accent */
+  --glass:rgba(28,14,48,.62);
+  --line:rgba(243,237,226,.14);
+  --f-display:"Gowun Batang","Nanum Myeongjo",Georgia,serif;
+  --f-body:"Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+html,body{min-height:100%}
+body{background:var(--night);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;overflow-x:hidden}
+#stage{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--night)}
+#stage canvas,#stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#stage .photo{position:absolute;inset:-3%;background:url(stage.jpg?v=2) center 30%/cover no-repeat;filter:saturate(.7) brightness(.85);animation:drift 40s ease-in-out infinite alternate}
+#stage .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(120,60,220,.55),rgba(60,20,110,.45));mix-blend-mode:color}
+#stage canvas{opacity:.35}
+#stage .yt{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity 1.5s}
+#stage .yt.on{opacity:1}
+#stage .yt video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+
+@keyframes drift{from{transform:scale(1) translate(0,0)}to{transform:scale(1.06) translate(-1%,-1%)}}
+#stage.has-video .photo{opacity:0}
+#stage video{opacity:0;transition:opacity 1.2s}
+#stage.has-video video{opacity:1}
+#stage.has-video canvas{opacity:0}
+#stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,10,29,.25),rgba(17,10,29,.7) 55%,rgba(17,10,29,.9))}
+main{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:28px}
+
+header.hero{display:grid;gap:10px;padding-block:20px 6px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--jade)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(44px,9vw,104px);line-height:.95;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h1 .kicker{display:block;font-family:var(--f-mono);font-size:.22em;font-weight:600;color:var(--gold);letter-spacing:.4em;margin-bottom:.5em}
+.lede{max-width:60ch;color:var(--muted);margin:0;font-size:17px}
+.inspo{max-width:60ch;margin:4px 0 0;padding:12px 14px;border:1px solid rgba(180,140,255,.35);border-left:3px solid var(--violet);border-radius:12px;background:rgba(180,140,255,.08);color:var(--ink);font-size:15px;line-height:1.5}
+.inspo b{color:var(--violet)}.inspo a{color:var(--violet);font-weight:600;white-space:nowrap}
+.bg-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px;font-size:13px;color:var(--muted)}
+.bg-controls a{color:var(--violet)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+section.station{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:16px;align-content:start;min-width:0}
+section.spin,section.disco,section.units{grid-column:1/-1}
+.station h2{font-family:var(--f-display);font-size:26px;margin:0;line-height:1.1;text-wrap:balance}
+.station h2 small{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--jade);margin-bottom:6px}
+.station p.help{margin:0;color:var(--muted);font-size:14px}
+
+button,select,input{font:inherit}
+.btn{appearance:none;border:0;cursor:pointer;border-radius:999px;padding:12px 22px;font-weight:600;background:var(--gold);color:#1a0b2e;letter-spacing:.02em;transition:transform .15s, box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(199,125,255,.45)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:focus-visible,select:focus-visible,input:focus-visible,.chip:focus-visible,.seg button:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+label{font-size:12px;font-family:var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+select{width:100%;background:rgba(255,255,255,.06);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+select option{background:#22123a;color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.row>.field{flex:1 1 180px;display:grid;gap:6px;min-width:0}
+.tabbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;justify-content:center;gap:4px;padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));background:rgba(17,10,29,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.tabbar a{display:inline-flex;align-items:center;gap:7px;background:none;border:0;color:var(--muted);font:inherit;font-size:14px;font-weight:600;padding:9px 14px;border-radius:999px;cursor:pointer}
+.tabbar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabbar a[aria-current="page"]{background:var(--gold);color:#1a0b2e}
+.tabbar a:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+@media (max-width:760px){
+  .tabbar{position:fixed;top:auto;bottom:0;left:0;right:0;justify-content:space-around;gap:0;padding:6px max(6px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px));border-bottom:0;border-top:1px solid var(--line)}
+  .tabbar a{flex-direction:column;gap:3px;font-size:11px;padding:6px 4px;border-radius:12px;flex:1;min-width:0}
+  .tabbar a[aria-current="page"]{background:rgba(199,125,255,.22);color:var(--ink)}
+  .tabbar a[aria-current="page"] svg{stroke:var(--gold)}
+  main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  footer{margin-bottom:8px}
+}
+@media (max-width:760px){.tabbar a span{font-size:10.5px;line-height:1.1;text-align:center;white-space:normal;max-width:72px}}
+/* responsive polish: tablets + touch */
+@media (min-width:761px) and (max-width:1100px){
+  .tabbar{gap:2px;padding-left:12px;padding-right:12px}
+  .tabbar a{flex:1;flex-direction:column;gap:4px;padding:8px 4px;font-size:12.5px;border-radius:14px;min-width:0;line-height:1.15;text-align:center}
+  .tabbar a span{white-space:nowrap}
+}
+@media (min-width:761px) and (max-width:860px){.tabbar a{font-size:11.5px}}
+footer a.kofi,a.kofi{max-width:100%;text-align:left;line-height:1.3;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:var(--gold);color:#1a0b2e;font-weight:700;font-size:14px;text-decoration:none}
+footer a.kofi:hover{filter:brightness(1.08)}
+.follow-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}.follow-row>span{font-weight:600;flex-basis:100%}.follow{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:inherit;font-weight:600;font-size:14px;text-decoration:none}.follow:hover{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.12)}.follow i{font-style:normal;font-family:var(--f-mono,monospace);font-size:12px;opacity:.75}
+
+footer{color:var(--muted);font-size:12px;max-width:80ch;display:grid;gap:6px}
+footer a{color:var(--violet)}
+footer a.kofi,a.kofi{max-width:100%;text-align:left;line-height:1.3;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:var(--gold);color:#1a0b2e;font-weight:700;font-size:14px;text-decoration:none}
+footer a.kofi:hover{filter:brightness(1.08)}
+.live{display:flex;gap:8px;align-items:center;font-family:var(--f-mono);font-size:12px;color:var(--muted);margin-top:6px}
+#liveDot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+#liveDot[data-state="live"]{background:var(--jade);box-shadow:0 0 0 0 rgba(217,194,255,.6);animation:pulse 2s infinite}
+#liveDot[data-state="off"]{background:var(--gold)}
+.pshare{position:absolute;top:20px;right:0;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:border-color .3s,background-color .5s}
+.pshare:hover,.pshare:focus-visible{border-color:var(--gold)}
+.pshare svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:760px){.pshare{top:4px;width:44px;height:44px;padding:0;justify-content:center}.pshare span{display:none}header.hero h1,header.hero .eyebrow{padding-right:54px}}
+.tabbar .tl,.tabbar .ts{font-weight:inherit}
+.tabbar .ts{display:none}
+@media (max-width:1100px){.tabbar .tl{display:none}.tabbar .ts{display:inline}}
+.tabbar a,.btn,.chip,.seg button,.cr-filter button{transition:background-color .5s ease,border-color .5s ease,color .3s ease}
+@media (max-width:760px){.tabbar a[aria-current="page"]{background:color-mix(in srgb,var(--gold) 24%,transparent)}}
+  .pc-preview:not(.show-back) #pcBack,.pc-preview.show-back #pcFront{display:none}
+}
+/* bigger phone tab bar */
+@media (max-width:760px){
+  .tabbar{padding:5px max(2px,env(safe-area-inset-right,0px)) calc(5px + env(safe-area-inset-bottom,0px)) max(2px,env(safe-area-inset-left,0px))}
+  .tabbar a{gap:4px;padding:8px 0 7px;min-height:62px;border-radius:14px}
+  .tabbar svg{width:26px;height:26px;stroke-width:1.8}
+  .tabbar a span{font-size:12.5px;line-height:1.1;letter-spacing:-.01em;white-space:nowrap;max-width:none}
+  main{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+  .toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:389px){.tabbar a span{font-size:11.5px}.tabbar svg{width:24px;height:24px}}
+/* holiday theme (draft): open the site with ?holiday=1 to preview. Snow + fairy lights from the holiday TikToks. */
+.tabbar a{text-decoration:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(217,194,255,.6)}70%{box-shadow:0 0 0 10px rgba(217,194,255,0)}100%{box-shadow:0 0 0 0 rgba(217,194,255,0)}}
+
+/* ---------- Remix the setlist: turntable + record crate ---------- */
+:root{--red:#FF2A4B;--purple:#A855F7;--pink:#ff6b8a}
+.hl-red{color:var(--red)}.hl-pur{color:var(--purple)}
+.deck{border-radius:26px;padding:clamp(14px,3vw,28px);background:radial-gradient(120% 90% at 20% 10%,rgba(80,24,110,.55) 0%,rgba(20,24,36,.9) 45%,#0E111A 100%);border:1px solid #273145;box-shadow:0 30px 70px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:center}
+@media (max-width:860px){.deck{grid-template-columns:1fr}}
+.tt{position:relative;width:min(100%,460px);aspect-ratio:1;margin:0 auto}
+@media (min-width:861px){.deck{align-items:start}.tt{position:sticky;top:96px}}
+.tt .base{position:absolute;inset:0;border-radius:50%;background:#06070b;box-shadow:0 0 0 10px #141824,0 0 0 12px #273145,0 20px 50px rgba(0,0,0,.7)}
+.tt .vinyl{position:absolute;inset:3.5%;border-radius:50%;background:repeating-radial-gradient(circle at 50% 50%,#121016 0 2px,#0a090d 2px 4px);animation:spin 4s linear infinite}
+.tt .ring{position:absolute;border-radius:50%;box-sizing:border-box}
+.tt .lbl{position:absolute;left:31%;top:31%;width:38%;height:38%;border-radius:50%;background:linear-gradient(90deg,var(--red) 50%,var(--purple) 50%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#0b0710}
+.tt .lbl b{font-family:var(--f-body);font-weight:800;font-size:clamp(13px,3.2vw,18px);line-height:1}
+.tt .lbl small{font-family:var(--f-mono);font-size:clamp(8px,1.8vw,10px);letter-spacing:.12em;margin-top:4px}
+.tt .lbl i{width:12px;height:12px;border-radius:50%;background:#0b0710;margin-top:8px}
+.tt .pivot{position:absolute;right:-1%;top:-1%;width:12%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f4efff,#9d90ad 60%,#4a3d5c);box-shadow:0 6px 16px rgba(0,0,0,.6)}
+.tt .arm{position:absolute;right:4%;top:4%;width:2.2%;height:62%;border-radius:6px;background:linear-gradient(#e6dff0,#8d80a0);transform-origin:50% 0;transition:transform .6s cubic-bezier(.2,.8,.3,1.2);box-shadow:4px 6px 12px rgba(0,0,0,.55)}
+.tt .arm::after{content:"";position:absolute;left:-180%;bottom:-3%;width:460%;height:8%;border-radius:6px;background:linear-gradient(#f4efff,#9d90ad);box-shadow:0 4px 10px rgba(0,0,0,.6)}
+.tt .chips{position:absolute;left:0;bottom:-2%;display:flex;gap:8px}
+.tt .chips span{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;border-radius:6px;padding:4px 8px;border:1px solid #273145;color:var(--muted)}
+.tt .chips span:first-child{background:#ffd166;color:#0b0710;border-color:#ffd166}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rec h3{font-family:var(--f-display);font-size:26px;margin:0 0 4px}
+.rec .sub{font-size:14px;color:var(--muted);margin:0 0 8px}
+.act{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;color:var(--jade);margin:12px 4px 4px;text-transform:uppercase}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.slot{width:100%;min-height:26px;padding:0 4px;border:0;background:transparent;display:flex;align-items:center;gap:8px;cursor:pointer;font:inherit}
+.slot i{flex:1;height:1px;background:rgba(255,255,255,.08)}
+.slot span{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;color:#8f82a8}
+.slot[aria-pressed="true"] i{background:var(--red)}
+.slot[aria-pressed="true"] span{color:var(--pink)}
+.slot:hover span{color:var(--ink)}
+.trk{display:flex;align-items:center;gap:12px;min-height:40px;padding:0 14px;border-radius:10px;background:rgba(255,255,255,.035)}
+.trk .no{font-family:var(--f-mono);font-size:12px;color:#8f82a8;width:28px;flex:none}
+.trk .t{flex:1;min-width:0;font-weight:600}
+.trk.dj{background:transparent;border:1px dashed #3a2f4a}
+.trk.dj .t{font-weight:400;color:var(--muted);font-family:var(--f-mono);font-size:13px}
+.trk.mine{min-height:48px;background:linear-gradient(90deg,rgba(255,42,75,.28),rgba(168,85,247,.18));border:1px solid var(--red);box-shadow:0 0 22px rgba(255,42,75,.35)}
+.trk.mine .t{font-size:18px;font-weight:700;color:#fff}
+.trk.mine .no{color:var(--pink)}
+.trk .mv{display:flex;gap:4px;flex:none;padding-left:4px;border-left:1px solid rgba(255,255,255,.08)}
+/* every screen size: number, play, title ... arrows/remove on the far right */
+@media (max-width:560px){section.station{padding-left:14px;padding-right:14px}.deck{padding-left:2px!important;padding-right:2px!important;overflow:hidden}}
+@media (max-width:360px){.tabbar{overflow:hidden}}
+@media (max-width:360px){main{padding-left:8px!important;padding-right:8px!important}section.station{padding:12px 10px}.deck,.rec{padding-left:0!important;padding-right:0!important}.tt{max-width:100%}.tabbar button,.tabbar a{font-size:10px!important;padding-left:2px!important;padding-right:2px!important}.trk{gap:4px;padding:4px 5px}.trk .no{width:18px;font-size:11px}.trk .play{padding:0 9px}.trk .play .dot{display:none}.trk .mv{padding-left:6px;gap:2px}.trk .mv button{width:32px;height:34px}.trk .t{font-size:14px}}
+.trk .play .w{display:none}.trk .play{padding:0 10px}
+.trk .grab{order:0}.trk .no{order:1}.trk .play{order:2}.trk .t{order:3}.trk .marker{order:4}.trk .spinb{order:5}.trk .mv{order:6;margin-left:auto;padding-left:10px}.trk .rm{order:7}
+.trk .mv button{width:36px;height:36px;border-radius:9px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink);font-size:14px;cursor:pointer;display:grid;place-items:center;padding:0}
+.trk .mv button:disabled{opacity:.3;cursor:default}
+.trk .mv button:hover:not(:disabled){border-color:var(--pink)}
+.trk .grab{cursor:grab;touch-action:none;color:#8f82a8;font-size:18px;padding:4px 2px;user-select:none;flex:none}
+.trk.moved{box-shadow:inset 3px 0 0 var(--purple,#A855F7)}
+.trk.moved .no::after{content:" ↕";color:var(--purple,#A855F7)}
+.trk.dragging{opacity:.55;outline:1px dashed var(--pink)}
+.trk .rm{background:transparent;border:0;color:var(--pink);font-size:16px;cursor:pointer;padding:4px}
+.spinb{flex:none;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--pink);background:rgba(255,42,75,.12);color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.trk.dj.has{border-style:solid;border-color:rgba(168,85,247,.6);background:rgba(168,85,247,.12)}
+.trk.dj.has .t{font-family:inherit;font-size:15px;font-weight:700;color:#fff;display:grid}
+.trk .djl{font-family:var(--f-mono);font-size:10px;letter-spacing:.08em;color:var(--pink);font-weight:400}
+.trk.spun-now{animation:spunNow .9s ease}
+@keyframes spunNow{0%{transform:scale(.97);box-shadow:0 0 0 0 rgba(255,42,75,.7)}60%{transform:scale(1.02);box-shadow:0 0 22px 4px rgba(255,42,75,.45)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.trk.spun-now{animation:none}}
+.addback{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
+.linkbtn{background:none;border:0;color:var(--pink);text-decoration:underline;font:inherit;cursor:pointer;padding:0}
+@media (max-width:560px){.trk{gap:6px;padding:5px 6px}.trk .grab{display:none}.trk .no{width:22px}.trk .t{flex:1 1 0;overflow-wrap:anywhere;font-size:15px}.trk .play{padding:0 10px;min-height:36px}.trk .play .w{display:none}.trk .mv{margin-left:auto;gap:3px}.trk .mv button{width:36px;height:36px}.trk.mine,.trk.dj.has{flex-wrap:wrap}.trk.mine .t,.trk.dj.has .t{flex:1 1 140px}.trk .spinb{min-height:36px;padding:0 10px}.trk .marker{font-size:13px}}
+.rec,#tracks,.tl{min-width:0;max-width:100%}
+.marker{font-family:"Permanent Marker",cursive;font-size:15px;color:var(--pink);transform:rotate(-4deg)}
+.crate-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px}
+.crate-head .field{display:grid;gap:6px;min-width:0}
+.crate-head input,.why input{width:100%;background:rgba(255,255,255,.06);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:16px}
+.crate-head input::placeholder,.why input::placeholder{color:var(--muted);opacity:.7}
+.crate{margin-top:14px;padding:20px 16px 16px;border-radius:20px;background:linear-gradient(#2a1f12,#1c140b);border:1px solid #4a3620;box-shadow:inset 0 10px 30px rgba(0,0,0,.45);display:grid;grid-template-columns:repeat(auto-fill,minmax(min(30%,132px),1fr));gap:16px 14px}
+.sleeve{padding:0;border:0;background:transparent;cursor:pointer;text-align:left;transition:transform .2s;font:inherit;color:inherit}
+.sleeve .art{position:relative;display:block;width:100%;aspect-ratio:1;border-radius:8px;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,.55)}
+.sleeve .art::before{content:"";position:absolute;width:68%;height:68%;left:var(--x,16%);top:var(--y,8%);border-radius:50%;background:repeating-radial-gradient(circle,rgba(0,0,0,.35) 0 3px,rgba(0,0,0,.15) 3px 6px);mix-blend-mode:multiply}
+.sleeve .nm{position:absolute;left:9px;right:9px;bottom:8px;font-weight:700;font-size:14px;line-height:1.1;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.sleeve .meta{display:block;margin-top:6px;font-family:var(--f-mono);font-size:11px;color:#c9b88f;line-height:1.3}
+.sleeve .spun{color:#ffd166}
+.sleeve[aria-pressed="true"]{transform:translateY(-10px)}
+.sleeve[aria-pressed="true"] .art{box-shadow:0 0 0 3px #0b0710,0 0 0 6px var(--red),0 0 28px rgba(255,42,75,.6)}
+.sleeve[aria-pressed="true"] .meta::before{content:"● ON DECK · ";color:var(--pink)}
+.sleeve:focus-visible .art,.slot:focus-visible{outline:2px solid var(--jade);outline-offset:3px}
+.more{margin-top:12px;text-align:center}
+.send-row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px}
+@media (max-width:860px){.send-row{grid-template-columns:1fr}}
+.drop{flex:none;width:132px;height:132px;border-radius:50%;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;text-decoration:none;color:#0b0710;background:radial-gradient(circle at 35% 30%,#ff6b8a,var(--red) 55%,#b3123f);animation:pulseDrop 1.6s ease-in-out infinite alternate}
+.drop b{font-family:var(--f-body);font-weight:800;font-size:22px;line-height:1}
+.drop small{font-family:var(--f-mono);font-size:10px;letter-spacing:.14em}
+.drop[aria-disabled="true"]{background:#2b3447;color:#8f82a8;animation:none;pointer-events:none}
+@keyframes pulseDrop{from{box-shadow:0 0 0 0 rgba(255,42,75,.55)}to{box-shadow:0 0 0 14px rgba(255,42,75,0)}}
+.why{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+.why .fields{flex:1 1 260px;display:grid;gap:10px;min-width:0}
+.why .field{display:grid;gap:6px}
+.share{border-radius:14px;background:#06070b;border:1px solid #273145;padding:12px 14px;font-family:var(--f-mono);font-size:14px;color:var(--ink);margin-top:10px}
+.topl{display:grid;gap:10px}
+.topi{display:flex;align-items:center;gap:12px}
+.topi .disc{flex:none;width:34px;height:34px;border-radius:50%}
+.topi .bar{display:block;height:6px;border-radius:3px;background:#1b2130;overflow:hidden;margin-top:4px}
+.topi .bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--red),var(--purple))}
+.msg{font-size:14px;color:var(--jade)}
+.listen{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 6px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;color:var(--muted);padding:8px 12px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px;min-height:36px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--night)}
+.seg .dot,.play .dot{width:9px;height:9px;border-radius:50%;flex:none}
+.dot.sp{background:#1ed760}.dot.am{background:#fa2d48}.dot.sc{background:#ff7700}.dot.yt{background:#ff3b3b}
+.play{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font-size:12px;font-weight:600;text-decoration:none}
+.play:hover{border-color:var(--gold);background:rgba(199,125,255,.18)}
+.trk.mine .play{border-color:rgba(255,255,255,.4)}
+@media (max-width:520px){.play span.w{display:none}.play{padding:0 9px}}
+.setpl{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+a.btn{text-decoration:none;display:inline-block}
+@media (prefers-reduced-motion:reduce){.tt .vinyl,.drop{animation:none}}
+
+/* ARMY of the week */
+.feat{border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:16px 18px;background:linear-gradient(135deg,rgba(255,42,75,.18),rgba(168,85,247,.22));display:grid;gap:8px;margin-bottom:14px}
+.feat .fk{font-family:var(--f-mono,monospace);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.feat h3{margin:0;font-size:22px;line-height:1.2}.feat p{margin:0}.feat q{font-style:italic}
+.feat .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.feat .row a,.feat .row button{display:inline-flex;align-items:center;min-height:42px;padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.25);color:inherit;font:600 14px inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+.okline{display:flex;gap:10px;align-items:flex-start;font-size:14px}.okline input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--gold)}
+
+/* ===== DJ Spin That · calmer design (Nov 2026) ===== */
+
+/* ======================= V2 · calmer look  ======================= */
+:root{--coral:#ff5468;--vio:#b48cff;--v2bg:#110a1d;--v2card:rgba(26,17,41,.82);--v2line:rgba(255,255,255,.10);--v2muted:#b3a6cc;
+ --v2sans:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;--v2mono:"Geist Mono",ui-monospace,monospace;--hfont:"Black Han Sans","Geist",system-ui,sans-serif;--hweight:400;--hcase:none}
+body{font-family:var(--v2sans)!important;-webkit-font-smoothing:antialiased}
+/* quieter background: video dimmed and still behind a solid wash */
+#stage::after{background:radial-gradient(900px 420px at 50% -8%,var(--tint),transparent 70%),linear-gradient(180deg,rgba(17,10,29,.62),rgba(17,10,29,.9) 45%,#110a1d 80%)!important;transition:background .6s}
+#stage video,#stage canvas{filter:saturate(.7) blur(2px)}
+/* hero headline goes away: the logo already says the name */
+header.hero{display:none!important}
+/* every station: one flat card style */
+section.station{background:var(--v2card)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:1px solid var(--v2line)!important;border-radius:16px!important;box-shadow:none!important}
+.station h2{font-family:var(--hfont)!important;font-weight:var(--hweight)!important;text-transform:var(--hcase);letter-spacing:-.01em;font-size:24px!important}
+.station h2 small{font-family:var(--v2mono)!important;color:var(--v2muted)!important;letter-spacing:.12em!important;font-weight:500}
+.eyebrow,label{font-family:var(--v2mono)!important}
+.btn{background:var(--gold)!important;color:#1a0b14!important;box-shadow:none!important;border-radius:10px!important;font-weight:600}
+.btn.ghost{background:rgba(255,255,255,.03)!important;color:var(--ink)!important;border:1px solid rgba(255,255,255,.16)!important}
+.btn:hover{transform:none!important;filter:brightness(1.07)}
+select,input,textarea{border-radius:10px!important;background:rgba(255,255,255,.04)!important}
+.chip[aria-pressed="true"],.seg button[aria-pressed="true"]{box-shadow:none!important}
+/* tabs: violet underline instead of gold pills */
+.tabbar{background:rgba(17,10,29,.9)!important;border-bottom:1px solid var(--v2line)!important}
+.tabbar button{font-weight:500!important;border-radius:8px!important}
+.tabbar button[aria-current="page"]{background:color-mix(in srgb,var(--gold) 18%,transparent)!important;color:#fff!important;box-shadow:inset 0 -2px 0 var(--gold)!important}
+.tabbar button[aria-current="page"] svg{stroke:var(--gold)!important}
+@media (min-width:761px){
+  .tabbar{justify-content:center;min-height:60px;align-items:center}
+  .v2head{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:60px;z-index:21;pointer-events:none;display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,env(safe-area-inset-right,0px)) 0 max(18px,env(safe-area-inset-left,0px))}
+  .v2head>*{pointer-events:auto}
+}
+@media (min-width:761px) and (max-width:1100px){.v2w{display:none}.v2logo{gap:0}.v2xf{width:34px}.v2don span+*{display:none}}
+@media (max-width:760px){
+  .v2head{display:flex;align-items:center;justify-content:space-between;padding:10px max(14px,env(safe-area-inset-right,0px)) 10px max(14px,env(safe-area-inset-left,0px));background:rgba(17,10,29,.92);border-bottom:1px solid var(--v2line);position:sticky;top:0;z-index:21}
+}
+/* Crossfader logo */
+.v2logo{display:inline-flex;flex-direction:column;gap:4px;text-decoration:none;color:#fff;line-height:1}
+.v2w{font-family:var(--hfont);font-weight:var(--hweight);font-size:20px;letter-spacing:.01em;white-space:nowrap;text-transform:uppercase}
+.v2w b{font-weight:inherit}.v2w .c{color:var(--coral)}.v2w .v{color:var(--vio)}
+.v2xf{position:relative;display:block;height:3px;border-radius:2px;background:linear-gradient(90deg,#ff2a4b,#ff63a9 50%,#a855f7);width:100%}
+.v2xf i{position:absolute;top:-4px;left:58%;width:7px;height:11px;border-radius:2px;background:#fff;transform:translateX(-50%)}
+.v2acts{display:flex;gap:8px;align-items:center}
+.v2ico{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.02);color:#fff;cursor:pointer}
+.v2ico svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.v2don{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:9px;border:1px solid rgba(255,255,255,.16);color:#fff;text-decoration:none;font:500 14px var(--v2sans)}
+.v2don span{color:var(--coral)}
+main{padding-top:26px!important}
+
+/* ======================= Home v2 ======================= */
+#home2{grid-column:1/-1;background:none!important;border:0!important;padding:0!important;gap:56px!important}
+.h2-kick{margin:0;font:500 12px var(--v2mono);letter-spacing:.12em;text-transform:uppercase;color:var(--v2muted)}
+.h2-intro{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:-36px}
+.h2-promise{font:600 22px/1.25 var(--v2sans)!important;letter-spacing:-.01em!important;margin:6px 0 0!important;text-transform:none!important}
+.h2-next{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:8px 8px 8px 14px;border-radius:999px;border:1px solid var(--v2line);background:var(--v2card);font:400 13px var(--v2sans);color:var(--v2muted)}
+.h2-next b{color:#fff;font-weight:600}.h2-next .go{background:rgba(255,255,255,.06);border-radius:999px;padding:5px 10px;color:#fff;font-weight:500}
+.h2-next .dot{width:7px;height:7px;border-radius:50%;background:var(--vio)}
+.h2-console{display:grid;grid-template-columns:1fr 230px 1fr;gap:16px;padding:18px;border-radius:24px;background:linear-gradient(180deg,#232836,#151823);border:1px solid rgba(255,255,255,.08);box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.h2-deck,.h2-mix{border-radius:16px;background:linear-gradient(180deg,#1b1f2b,#141720);border:1px solid rgba(255,255,255,.06);padding:16px 18px}
+.h2-deck{display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0}
+.h2-dtop,.h2-bar{width:100%}.h2-bar{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.06);overflow:hidden}
+.h2-bar i{display:block;height:100%;width:44%;border-radius:3px;background:var(--coral)}
+.b .h2-bar i{margin-left:56%;background:var(--vio)}
+.h2-dlbl{width:100%;display:flex;justify-content:space-between;font:500 10px var(--v2mono);letter-spacing:.08em;color:#5f6475}
+.a .h2-dlbl b{color:rgba(255,84,104,.7);font-weight:600}.b .h2-dlbl b{color:rgba(180,140,255,.7);font-weight:600}
+.h2-plat{width:min(232px,62vw);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#10131b 0 70%,#0b0d13 71%)}
+.a .h2-plat{box-shadow:0 0 0 2px rgba(255,84,104,.3)}.b .h2-plat{box-shadow:0 0 0 2px rgba(180,140,255,.35)}
+.h2-vinyl{width:82%;aspect-ratio:1;border-radius:50%;position:relative;animation:h2spin 6s linear infinite;
+ background:repeating-radial-gradient(circle,#0a0b10 0 2px,#151822 2px 4px);box-shadow:0 0 0 1px rgba(255,255,255,.05),0 12px 30px rgba(0,0,0,.6)}
+.h2-vinyl.fast{animation-duration:.45s}
+.h2-lbl{position:absolute;inset:27%;border-radius:50%;display:grid;place-items:center;overflow:hidden}
+.a .h2-lbl{background:conic-gradient(from 20deg,#ff7a8a 0 40deg,var(--coral) 40deg 360deg)}
+.b .h2-lbl{background:conic-gradient(from 20deg,#d4bcff 0 40deg,#9b5cff 40deg 360deg)}
+.h2-lbl::after{content:"";width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #0b0d13}
+.h2-lbl em{position:absolute;top:13%;left:10%;right:10%;text-align:center;font:800 8px/1.1 var(--v2sans);text-transform:uppercase;color:#2a0812;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.b .h2-lbl em{color:#1d0b3a}
+.h2-res{min-height:72px;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
+.h2-wait{margin:0;font:500 12px var(--v2mono);letter-spacing:.1em;text-transform:uppercase;color:#6f7488}
+.h2-t{margin:0;font-family:var(--hfont);font-weight:var(--hweight);text-transform:var(--hcase);font-size:26px;line-height:1.08;letter-spacing:-.01em;color:#fff;max-width:100%;overflow-wrap:anywhere}
+.a .h2-t{text-shadow:0 0 16px rgba(255,84,104,.55)}.b .h2-t{text-shadow:0 0 16px rgba(180,140,255,.6)}
+.h2-t.shuf{opacity:.55}
+.h2-m{margin:0;font:400 12px var(--v2mono);color:var(--v2muted)}
+.h2-ic{display:flex;gap:8px}
+.h2-ic a{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.14);color:var(--v2muted);text-decoration:none}
+.h2-ic a:hover{color:#fff;border-color:rgba(255,255,255,.4)}
+.h2-ic svg{width:15px;height:15px}
+.h2-mix{display:flex;flex-direction:column;gap:14px;justify-content:space-between}
+.h2-well{padding:7px;border-radius:16px;background:#06070b;box-shadow:inset 0 3px 8px rgba(0,0,0,.9)}
+.h2-pad{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:100%;height:78px;border:0;border-radius:11px;cursor:pointer;color:#2a0812;
+ background:linear-gradient(180deg,#ff8a98,#ff5468 45%,#e8384f);box-shadow:0 6px 0 #8f1a30,0 10px 20px rgba(255,84,104,.35),inset 0 2px 0 rgba(255,255,255,.5);transform:translateY(-4px);transition:transform .07s,box-shadow .07s}
+.h2-pad:active,.h2-pad:disabled{transform:translateY(2px);box-shadow:0 0 0 #8f1a30,inset 0 3px 10px rgba(0,0,0,.28)}
+.h2-pad:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.h2-pl{font:800 19px var(--v2sans)}.h2-ps{font:600 9px var(--v2mono);letter-spacing:.3em;color:rgba(42,8,18,.6)}
+.h2-scr{border-radius:10px;background:#07080c;border:1px solid rgba(255,255,255,.08);padding:8px 10px 6px;overflow:hidden}
+.h2-wave{height:34px;overflow:hidden;position:relative}
+.h2-wave svg{position:absolute;left:0;top:0;width:200%;height:34px;animation:h2wave 5s linear infinite}
+.spinning .h2-wave svg{animation-duration:.6s}
+.h2-sf{display:flex;justify-content:space-between;font:500 10px var(--v2mono);color:#9aa0b3;margin-top:3px}
+.h2-gauges{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end}
+.h2-knobs{display:flex;flex-direction:column;align-items:center;gap:5px}
+.h2-knobs i{width:26px;height:26px;border-radius:50%;position:relative;background:conic-gradient(from 225deg,currentColor 0 var(--p),rgba(255,255,255,.08) var(--p) 75%,transparent 75%)}
+.h2-knobs i::after{content:"";position:absolute;inset:4px;border-radius:50%;background:#141720}
+.h2-knobs.a{color:var(--coral)}.h2-knobs.b{color:var(--vio)}
+.h2-knobs small{font:500 9px var(--v2mono);color:#6f7488;margin:-2px 0 2px}
+.h2-vu{display:flex;gap:6px;align-items:end;height:118px}
+.h2-vu i{width:8px;height:100%;border-radius:3px;transform-origin:bottom;transform:scaleY(.4)}
+.h2-vu i.r{background:linear-gradient(0deg,var(--coral),#ffb3bd)}.h2-vu i.v{background:linear-gradient(0deg,#8b5cf6,var(--vio))}
+.spinning .h2-vu i{animation:h2thump .16s ease-in-out infinite alternate}.spinning .h2-vu i.v{animation-delay:.08s}
+.h2-xf{display:flex;align-items:center;gap:8px;font:600 10px var(--v2mono)}
+.h2-xf .a{color:var(--coral)}.h2-xf .b{color:var(--vio)}
+.h2-xt{flex:1;height:4px;border-radius:2px;background:linear-gradient(90deg,rgba(255,84,104,.5),rgba(180,140,255,.5));position:relative}
+.h2-xt i{position:absolute;top:-3px;left:50%;width:4px;height:10px;border-radius:2px;background:rgba(255,255,255,.6);transform:translateX(-50%);transition:left .25s}
+/* sections under the console */
+.h2-sec{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.h2-h{margin:0;font-family:var(--hfont);font-weight:var(--hweight);text-transform:var(--hcase);font-size:24px;letter-spacing:-.01em}
+.h2-help{margin:0;font-size:14px;color:var(--v2muted)}
+.h2-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:9px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.03);color:#fff;font:500 14px var(--v2sans);text-decoration:none;cursor:pointer}
+.h2-btn:hover{border-color:rgba(255,255,255,.35)}
+.h2-btn.pri{background:rgba(180,140,255,.18);border-color:rgba(180,140,255,.45)}
+/* bias fan */
+.h2-fan{position:relative;height:250px;width:min(620px,100%);margin:14px auto 0}
+.h2-mc{all:unset;cursor:pointer;position:absolute;left:50%;bottom:0;width:120px;height:172px;margin-left:-60px;border-radius:12px;
+ background:linear-gradient(160deg,#3a3350,#221d33);border:1px solid rgba(255,255,255,.12);box-shadow:0 14px 30px rgba(0,0,0,.45);
+ transform-origin:50% 120%;transition:transform .35s cubic-bezier(.2,.9,.3,1.1),box-shadow .2s,background .3s;display:flex;flex-direction:column;justify-content:flex-end;padding:10px;box-sizing:border-box}
+.h2-mc b{font:600 12px var(--v2sans);color:#e9e3f7;text-align:left}
+.h2-mc .ph{position:absolute;left:50%;top:30%;width:50px;height:50px;margin-left:-25px;border-radius:50%;background:rgba(255,255,255,.08)}
+.h2-mc .ph::after{content:"";position:absolute;left:-14px;right:-14px;top:56px;height:40px;border-radius:40px 40px 6px 6px;background:rgba(255,255,255,.06)}
+.h2-mc:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.h2-mc.on{background:linear-gradient(160deg,#c084fc,#7c3aed);z-index:5;box-shadow:0 20px 44px rgba(124,58,237,.45);width:150px;height:200px;margin-left:-75px}
+.h2-mc.on .ph{display:none}
+.h2-mc.on b{display:none}
+.h2-mc .fc{display:none}
+.h2-mc.on .fc{display:flex;flex-direction:column;align-items:center;justify-content:space-between;height:100%;text-align:center;gap:6px}
+.fc .k{font:600 8px var(--v2mono);letter-spacing:.12em;color:rgba(255,255,255,.85);text-transform:uppercase}
+.fc .n{font-family:var(--hfont);font-weight:var(--hweight);font-size:17px;letter-spacing:.04em;color:#fff;text-transform:uppercase}
+.fc .r{width:58px;height:58px;border-radius:50%;background:repeating-radial-gradient(circle,#140c24 0 2px,#221436 2px 4px);display:grid;place-items:center;animation:h2spin 5s linear infinite}
+.fc .r::after{content:"";width:16px;height:16px;border-radius:50%;background:#e9d5ff;box-shadow:0 0 0 3px #140c24}
+.fc .s{font:700 13px/1.15 var(--v2sans);color:#fff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fc .u{font:600 9px var(--v2mono);letter-spacing:.1em;border:1px solid rgba(255,255,255,.6);border-radius:5px;padding:2px 6px;color:#fff}
+.h2-bres{min-height:34px;display:flex;align-items:center;justify-content:center}
+.h2-brow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+/* remix sleeve */
+.h2-sleeve{position:relative;display:block;width:min(460px,92%);height:250px;margin:16px auto 4px;text-decoration:none;color:inherit}
+.h2-rec{position:absolute;right:0;top:8px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,#b48cff 0 15%,#ff5468 15.5% 22%,transparent 22.5%),repeating-radial-gradient(circle,#0a0b10 0 2px,#161924 2px 4px);box-shadow:0 18px 40px rgba(0,0,0,.6)}
+.h2-card{position:absolute;left:0;top:0;width:300px;max-width:72%;height:240px;border-radius:8px;background:linear-gradient(170deg,#2a2240,#191427);border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 40px rgba(0,0,0,.5);transform:rotate(-3deg);padding:12px 14px;text-align:left;overflow:hidden;display:block}
+.h2-card .hd{font:700 11px var(--v2sans);letter-spacing:.06em;margin-bottom:8px;display:flex;justify-content:space-between}
+.h2-card .hd span{color:var(--v2muted);font:500 9px var(--v2mono)}
+.h2-card ol{margin:0;padding:0;list-style:none;columns:2;column-gap:12px;font:400 10px/1.55 var(--v2sans);color:#e9e3f7}
+.h2-card li{break-inside:avoid;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.h2-card li i{font-style:normal;color:#6f6987;font-family:var(--v2mono);margin-right:5px}
+.h2-card li.p{color:#ff8a98;font-weight:700}
+/* last night + tiles + follow */
+.h2-last{all:unset;cursor:pointer;box-sizing:border-box;width:100%;display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:14px 18px;border-radius:14px;border:1px solid var(--v2line);background:var(--v2card);font:400 14px var(--v2sans);color:var(--v2muted);margin-bottom:-40px}
+.h2-last b{color:#fff;font-weight:600}.h2-last .k{font:500 11px var(--v2mono);letter-spacing:.12em;color:var(--v2muted)}.h2-last .r{margin-left:auto;color:#fff;font-weight:500}
+.h2-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.h2-tile{all:unset;cursor:pointer;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:16px 18px;border-radius:14px;border:1px solid var(--v2line);background:var(--v2card);text-decoration:none;color:#fff}
+.h2-tile b{display:block;font:600 15px var(--v2sans)}.h2-tile small{display:block;font-size:13px;color:var(--v2muted);margin-top:2px}
+.h2-tile i{font-style:normal;color:var(--v2muted)}
+.h2-tile:hover{border-color:rgba(255,255,255,.25)}
+.h2-tile:focus-visible,.h2-last:focus-visible,.h2-next:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.h2-follow{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;padding:18px;border-radius:14px;border:1px solid var(--v2line);background:var(--v2card);margin-top:-36px}
+.h2-soc{display:flex;gap:8px;margin-top:10px}
+.h2-soc a{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.06);color:#e9e3f7}
+.h2-soc svg{width:16px;height:16px}
+.h2-kofi{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.h2-kofi p{margin:0;font-size:14px}
+@keyframes h2spin{to{transform:rotate(360deg)}}
+@keyframes h2wave{to{transform:translateX(-50%)}}
+@keyframes h2thump{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+/* tablet */
+@media (max-width:980px){
+  .h2-console{grid-template-columns:1fr 1fr;padding:14px}
+  .h2-mix{grid-column:1/-1;order:-1;display:grid;grid-template-columns:1.2fr 1fr;align-items:center}
+  .h2-gauges,.h2-xf{display:none}
+  .h2-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* phone */
+@media (max-width:620px){
+  #home2{gap:44px!important}
+  .h2-intro{margin-bottom:-26px}
+  .h2-promise{font-size:19px!important}
+  .h2-console{grid-template-columns:1fr 1fr;gap:10px;padding:10px;border-radius:18px}
+  .h2-mix{grid-template-columns:1fr;padding:10px}
+  .h2-scr{display:none}
+  .h2-deck{padding:12px 8px;gap:8px}
+  .h2-plat{width:100%}
+  .h2-dlbl b{display:none}
+  .h2-t{font-size:18px}
+  .h2-ic a{width:30px;height:30px}
+  .h2-fan{height:220px}
+  .h2-mc{width:96px;height:140px;margin-left:-48px}
+  .h2-mc.on{width:132px;height:184px;margin-left:-66px}
+  .h2-sleeve{height:220px}.h2-rec{width:180px;height:180px}.h2-card{height:210px}
+  .h2-last{margin-bottom:-30px}.h2-last .r{margin-left:0}
+  .h2-tiles{grid-template-columns:1fr}
+  .h2-follow{margin-top:-26px}
+}
+@media (prefers-reduced-motion:reduce){.h2-vinyl,.h2-wave svg,.fc .r,.h2-vu i{animation:none!important}}
+
+/* footer: calmer; the home page already has the follow + support block */
+footer{color:var(--v2muted)!important;font-size:13px!important}
+html[data-tab="spin"] footer .follow-row,html[data-tab="spin"] footer .kofi-row,html[data-tab="spin"] footer>div:first-child{display:none!important}
+footer .kofi{background:rgba(180,140,255,.16)!important;color:#fff!important;border:1px solid rgba(180,140,255,.45)!important;box-shadow:none!important;border-radius:10px!important}
+footer a{color:#e9e3f7!important}
+
+/* bias cards: member emoji + mic */
+.h2-mc .em{position:absolute;left:0;right:0;top:26%;text-align:center;font-size:46px;line-height:1;filter:saturate(.9)}
+.h2-mc.on .em{display:none}
+.h2-mc b{display:flex;align-items:center;gap:4px}
+.h2-mc svg.mic{width:13px;height:13px;flex:none;color:var(--vio)}
+.fc .n{display:flex;align-items:center;gap:5px}
+.fc .n svg.mic{width:16px;height:16px;color:#fff}
+.fc .r::after{display:none}
+.fc .r i{font-style:normal;font-size:22px;line-height:1;width:30px;height:30px;border-radius:50%;background:#e9d5ff;display:grid;place-items:center;box-shadow:0 0 0 3px #140c24}
+@media (max-width:620px){.h2-mc .em{font-size:36px}}
+
+/* keep the red → pink → purple journey across the tabs */
+.station h2 small,.h2-kick{color:color-mix(in srgb,var(--gold) 70%,#b3a6cc)!important}
+section.station{border-color:color-mix(in srgb,var(--gold) 22%,rgba(255,255,255,.08))!important}
+.v2don span{color:var(--gold)}
+.v2w .c{background:linear-gradient(90deg,#ff2a4b,#ff5468);-webkit-background-clip:text;background-clip:text;color:transparent}
+.v2w .v{background:linear-gradient(90deg,#ff63a9,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.h2-pad{background:linear-gradient(180deg,#ff8a98,#ff5468 45%,#e8384f)}
+.h2-console{background:linear-gradient(180deg,#232836,#151823) padding-box,linear-gradient(90deg,rgba(255,42,75,.5),rgba(255,99,169,.4),rgba(168,85,247,.5)) border-box!important;border:1px solid transparent!important}
+.h2-xt{background:linear-gradient(90deg,#ff2a4b,#ff63a9,#a855f7)!important;opacity:.7}
+.h2-tile:nth-child(1){box-shadow:inset 3px 0 0 #ff5468}.h2-tile:nth-child(2){box-shadow:inset 3px 0 0 #ff63a9}.h2-tile:nth-child(3){box-shadow:inset 3px 0 0 #dc74f0}.h2-tile:nth-child(4){box-shadow:inset 3px 0 0 #a855f7}
+
+/* bias + remix side by side, on every screen */
+.h2-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+.h2-duo>.h2-sec{background:var(--v2card);border:1px solid color-mix(in srgb,var(--gold) 22%,rgba(255,255,255,.08));border-radius:16px;padding:20px 16px;justify-content:space-between;min-width:0}
+.h2-duo .h2-fan{width:100%;height:250px;margin-top:6px}
+.h2-duo .h2-sleeve{width:100%;max-width:400px;height:250px;margin:6px auto 0}
+.h2-duo .h2-rec{width:62%;height:auto;aspect-ratio:1;top:6%}
+.h2-duo .h2-card{width:68%;max-width:none;height:92%}
+@media (max-width:980px){
+  .h2-duo .h2-h{font-size:20px}
+  .h2-duo .h2-fan{height:210px}
+  .h2-duo .h2-mc{width:92px;height:132px;margin-left:-46px}
+  .h2-duo .h2-mc.on{width:122px;height:172px;margin-left:-61px}
+  .h2-duo .h2-sleeve{height:210px}
+  .h2-duo .h2-card ol{font-size:9px}
+}
+@media (max-width:620px){
+  .h2-duo{gap:8px}
+  .h2-duo>.h2-sec{padding:14px 8px;gap:8px}
+  .h2-duo .h2-kick{font-size:9px;letter-spacing:.08em}
+  .h2-duo .h2-h{font-size:15px;line-height:1.15}
+  .h2-duo .h2-help{font-size:11px;line-height:1.3}
+  .h2-duo .h2-fan{height:150px}
+  .h2-duo .h2-mc{width:58px;height:84px;margin-left:-29px;padding:5px;border-radius:8px}
+  .h2-duo .h2-mc .em{font-size:24px;top:22%}
+  .h2-duo .h2-mc b{font-size:8px;gap:2px}.h2-duo .h2-mc svg.mic{width:8px;height:8px}
+  .h2-duo .h2-mc.on{width:96px;height:136px;margin-left:-48px;padding:7px}
+  .h2-duo .fc .k{font-size:6px;letter-spacing:.06em}
+  .h2-duo .fc .n{font-size:11px}.h2-duo .fc .n svg.mic{width:10px;height:10px}
+  .h2-duo .fc .r{width:38px;height:38px}.h2-duo .fc .r i{width:20px;height:20px;font-size:13px}
+  .h2-duo .fc .s{font-size:10px}.h2-duo .fc .u{font-size:7px;padding:1px 4px}
+  .h2-duo .h2-bres .h2-ic a{width:28px;height:28px}
+  .h2-duo .h2-brow{gap:6px}
+  .h2-duo .h2-btn{height:34px;padding:0 10px;font-size:12px}
+  .h2-duo .h2-sleeve{height:150px}
+  .h2-duo .h2-card{padding:7px 8px;height:94%;width:74%}
+  .h2-duo .h2-card .hd{font-size:7px;margin-bottom:4px}.h2-duo .h2-card .hd span{display:none}
+  .h2-duo .h2-card ol{columns:1;font-size:7px;line-height:1.45}
+}
+.h2-duo>.h2-sec{overflow:hidden}
+
+/* ======== Dig the crate: record sleeves standing in a DJ crate ======== */
+.crate{position:relative;padding:0 6px}
+.crate-row{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:end;padding:0 14px;margin-bottom:-58px}
+.rec-s{all:unset;cursor:pointer;position:relative;display:block;padding-top:22%;text-decoration:none;color:#fff;transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
+.rec-s:nth-child(1){transform:rotate(-3deg)}.rec-s:nth-child(2){transform:rotate(-1deg)}.rec-s:nth-child(3){transform:rotate(1.5deg)}.rec-s:nth-child(4){transform:rotate(3deg)}
+.rec-s .disc{position:absolute;left:12%;right:12%;top:0;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff 0 3%,var(--lab) 3.5% 17%,#0b0a10 17.5% 18.5%,transparent 19%),repeating-radial-gradient(circle,#0b0a10 0 2px,#1a1724 2px 4px);box-shadow:0 6px 16px rgba(0,0,0,.5);transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
+.rec-s .slv{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;aspect-ratio:1;border-radius:6px;padding:12px;box-sizing:border-box;background:var(--sl);box-shadow:0 14px 28px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.12);overflow:hidden}
+.rec-s .slv::before{content:"";position:absolute;right:-30%;top:-30%;width:90%;aspect-ratio:1;border-radius:50%;border:2px solid rgba(255,255,255,.18);box-shadow:0 0 0 10px rgba(255,255,255,.05),0 0 0 22px rgba(255,255,255,.04)}
+.rec-s .slv::after{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:rgba(0,0,0,.25)}
+.rec-s em{position:absolute;left:10px;top:12px;font:500 10px var(--v2mono);font-style:normal;background:rgba(0,0,0,.45);padding:3px 7px;border-radius:6px}
+.rec-s b{position:relative;font-family:var(--hfont);font-weight:var(--hweight);text-transform:var(--hcase);font-size:18px;line-height:1.05;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.rec-s small{position:relative;font-size:12px;color:rgba(255,255,255,.85);line-height:1.25}
+.rec-s:hover,.rec-s:focus-visible{transform:translateY(-10px) rotate(0)}
+.rec-s:hover .disc,.rec-s:focus-visible .disc{transform:translateY(-18%) rotate(40deg)}
+.rec-s:focus-visible .slv{outline:3px solid #fff;outline-offset:3px}
+.c1{--sl:linear-gradient(150deg,#ff2a4b,#ff5c7f);--lab:#ff5468}
+.c2{--sl:linear-gradient(150deg,#ff5c7f,#ff63a9);--lab:#ff92aa}
+.c3{--sl:linear-gradient(150deg,#f26ad0,#dc74f0);--lab:#f79ce1}
+.c4{--sl:linear-gradient(150deg,#cf7cff,#8b5cf6);--lab:#c69bff}
+.crate-front{position:relative;z-index:2;height:84px;border-radius:6px 6px 14px 14px;background:
+  linear-gradient(180deg,rgba(255,255,255,.06),transparent 30%),repeating-linear-gradient(0deg,#2a1f38 0 27px,#1d1528 27px 28px);
+  border:1px solid rgba(255,255,255,.1);box-shadow:0 20px 40px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;gap:16px}
+.crate-hole{width:92px;height:22px;border-radius:12px;background:#0b0812;box-shadow:inset 0 3px 6px rgba(0,0,0,.8)}
+.crate-stamp{position:absolute;right:16px;bottom:10px;font:600 9px var(--v2mono);letter-spacing:.14em;color:rgba(255,255,255,.28)}
+@media (max-width:980px){.crate-row{gap:10px;padding:0 8px}.rec-s b{font-size:15px}.rec-s small{display:none}}
+@media (max-width:620px){
+  .crate-row{gap:6px;padding:0 4px;margin-bottom:-36px}
+  .rec-s .slv{padding:6px;border-radius:4px}
+  .rec-s em{left:5px;top:5px;font-size:7px;padding:2px 4px}
+  .rec-s b{font-size:10px}
+  .crate-front{height:54px}.crate-hole{width:60px;height:14px}.crate-stamp{display:none}
+}
+@media (prefers-reduced-motion:reduce){.rec-s,.rec-s .disc{transition:none}}
+.rec-s .slv{justify-content:flex-start;padding-top:10px}
+.rec-s em{position:relative;left:auto;top:auto;align-self:flex-start;margin-bottom:8px}
+.crate-row{margin-bottom:-34px}
+.crate-front{height:68px}
+@media (max-width:620px){.crate-row{margin-bottom:-20px}.crate-front{height:42px}.rec-s em{margin-bottom:4px}.rec-s .slv{padding-top:5px}}
+.rec-s{padding-top:30%}.rec-s .disc{background:radial-gradient(circle,#fff 0 3%,var(--lab) 3.5% 17%,#0b0a10 17.5% 18.5%,transparent 19%),repeating-radial-gradient(circle,#121019 0 2px,#262236 2px 4px)!important}
+
+/* ======== Readability: bigger text, nothing tiny (applies last) ======== */
+body{font-size:17px}
+.h2-kick,.station h2 small{font-size:13px!important;letter-spacing:.1em!important}
+.h2-help,.h2-tile small,.hb-cr small,.rec-s small,.hb-p,.hb-fact{font-size:16px!important}
+.h2-m,.h2-dlbl,.hb-fact small,.hb-tag,.h2-sf{font-size:13px!important}
+.h2-wait{font-size:14px!important}
+.h2-btn,.hb-links a,.h2-next{font-size:16px!important;min-height:44px}
+.h2-ic a{width:44px!important;height:44px!important}.h2-ic svg{width:20px;height:20px}
+.h2-promise{font-size:24px!important}
+.h2-tile b,.hb-cr b{font-size:17px!important}
+.fc .k{font-size:10px!important}.fc .s{font-size:15px!important}.fc .u{font-size:11px!important}.fc .n{font-size:19px!important}
+.h2-mc b{font-size:14px!important}
+.rec-s em,.hb-art em{font-size:12px!important}
+.hb-c b{font-size:15px!important}.hb-c small{font-size:11px!important}
+.v2font,.v2font select{font-size:14px!important}
+/* phone: stack bias + remix so text stays big; crate 2 × 2; channels swipe */
+@media (max-width:620px){
+  .h2-duo{grid-template-columns:1fr!important;gap:16px!important}
+  .h2-duo>.h2-sec{padding:20px 14px!important;gap:10px!important}
+  .h2-duo .h2-kick{font-size:13px!important}
+  .h2-duo .h2-h{font-size:22px!important}
+  .h2-duo .h2-help{font-size:16px!important}
+  .h2-duo .h2-fan{height:230px!important}
+  .h2-duo .h2-mc{width:96px!important;height:140px!important;margin-left:-48px!important;padding:10px!important}
+  .h2-duo .h2-mc .em{font-size:36px!important}
+  .h2-duo .h2-mc b{font-size:13px!important}
+  .h2-duo .h2-mc.on{width:150px!important;height:204px!important;margin-left:-75px!important}
+  .h2-duo .fc .k{font-size:10px!important}.h2-duo .fc .n{font-size:18px!important}.h2-duo .fc .s{font-size:15px!important}.h2-duo .fc .u{font-size:11px!important}
+  .h2-duo .fc .r{width:56px!important;height:56px!important}.h2-duo .fc .r i{width:28px!important;height:28px!important;font-size:18px!important}
+  .h2-duo .h2-btn{height:44px!important;font-size:16px!important;padding:0 16px!important}
+  .h2-duo .h2-sleeve{height:230px!important}
+  .h2-duo .h2-card{width:72%!important;height:92%!important;padding:12px!important}
+  .h2-duo .h2-card .hd{font-size:12px!important}.h2-duo .h2-card .hd span{display:inline!important}
+  .h2-duo .h2-card ol{columns:1!important;font-size:13px!important;line-height:1.5!important}
+  .h2-t{font-size:22px!important}
+  .h2-dlbl span{font-size:12px}
+  .crate-row{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px 12px!important;margin-bottom:-24px!important}
+  .rec-s b{font-size:17px!important}.rec-s small{display:block!important;font-size:14px!important}
+  .rec-s .slv{padding:12px!important}.rec-s em{font-size:12px!important;padding:3px 7px!important;margin-bottom:8px!important}
+  .crate-front{height:56px!important}
+  .hb-ch{display:flex!important;overflow-x:auto;gap:8px!important;scroll-snap-type:x mandatory;padding-bottom:6px}
+  .hb-c{flex:0 0 88px;scroll-snap-align:start;padding:10px 6px 12px!important}
+  .hb-c b{font-size:15px!important}.hb-c small{font-size:11px!important}.hb-c .em{font-size:22px!important}.hb-c .vu{width:28px!important}
+  .hb-bh{flex-wrap:wrap}
+}
+/* screen-reader-only text */
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#home2b>*,#home2>*{min-width:0}
+.h2-ps{font-size:11px!important}.h2-knobs small,.h2-xf{font-size:11px!important}
+.fc .k{font-size:11px!important}.fc .u{font-size:12px!important}
+.h2-card .hd{font-size:13px!important}.h2-card ol{font-size:13px!important;line-height:1.5!important}
+@media (max-width:980px){.h2-duo .h2-card ol{columns:1!important;font-size:13px!important}.h2-duo .h2-card{overflow:hidden}}
+.h2-last .k{font-size:13px!important}.h2-last{font-size:16px!important}
+.hb-c small{font-size:12px!important}.rec-s em{font-size:13px!important}
+footer{font-size:15px!important;line-height:1.55}
+
+/* shortcuts as records instead of boxes */
+.h2-recs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:-10px}
+.h2-rb{all:unset;cursor:pointer;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;text-decoration:none;color:#fff;padding:6px 4px}
+.h2-disc{position:relative;width:min(140px,100%);aspect-ratio:1;border-radius:50%;margin-bottom:10px;display:grid;place-items:center;
+ background:repeating-radial-gradient(circle,#0b0a10 0 2px,#1b1826 2px 4px);box-shadow:0 12px 26px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.06);transition:transform .5s cubic-bezier(.2,.9,.3,1)}
+.h2-disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 200deg,transparent 0 20deg,rgba(255,255,255,.10) 30deg,transparent 45deg 200deg,rgba(255,255,255,.07) 215deg,transparent 230deg)}
+.h2-dl{width:44%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--lab);box-shadow:0 0 0 3px #0b0a10}
+.h2-dl svg{width:52%;height:52%;fill:none;stroke:#1a0b14;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.r1{--lab:#ff5468}.r2{--lab:#ff63a9}.r3{--lab:#dc74f0}.r4{--lab:#b48cff}
+.h2-rb b{font:600 17px var(--v2sans)}
+.h2-rb small{font-size:15px;color:var(--v2muted);line-height:1.3}
+.h2-rb:hover .h2-disc,.h2-rb:focus-visible .h2-disc{transform:rotate(200deg) translateY(-4px)}
+.h2-rb:focus-visible .h2-disc{outline:3px solid #fff;outline-offset:4px}
+@media (max-width:620px){.h2-recs{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}.h2-disc{width:118px}}
+@media (prefers-reduced-motion:reduce){.h2-disc{transition:none}}
+/* records that stand out on the dark background */
+.h2-disc{background:
+  radial-gradient(circle,transparent 0 23%,rgba(255,255,255,.0) 23%),
+  repeating-radial-gradient(circle,#2a2636 0 1.5px,#3d3850 1.5px 3px)!important;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--lab) 75%,#fff 0%),0 0 26px color-mix(in srgb,var(--lab) 55%,transparent),0 14px 28px rgba(0,0,0,.55)!important}
+.h2-disc::after{background:conic-gradient(from 200deg,transparent 0 15deg,rgba(255,255,255,.28) 30deg,transparent 50deg 195deg,rgba(255,255,255,.2) 215deg,transparent 235deg)!important}
+.h2-disc::before{content:"";position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--lab) 22%,transparent) 55%,transparent 72%);z-index:-1}
+.h2-dl{box-shadow:0 0 0 4px #1a1724,0 0 0 6px rgba(255,255,255,.25)!important}
+
+/* keep the tabs clear of the logo and the Share/Support buttons */
+@media (min-width:761px){.tabbar{padding-left:180px!important;padding-right:170px!important;box-sizing:border-box}}
+@media (min-width:761px) and (max-width:1100px){.tabbar{padding-left:70px!important;padding-right:150px!important}.v2don{padding:0 10px}}
+@media (min-width:761px) and (max-width:900px){.v2don{font-size:0;gap:0;width:36px;justify-content:center;padding:0}.v2don span{font-size:15px}}
+@media (min-width:761px) and (max-width:1100px){.tabbar{padding-left:150px!important;padding-right:190px!important}.v2w{display:inline!important;font-size:15px}.v2logo{gap:3px}.v2xf{width:100%}}
+/* crate records: same brighter vinyl as before so they show on the dark page */
+.rec-s .disc{background:radial-gradient(circle,#fff 0 3%,var(--lab) 3.5% 17%,#1a1724 17.5% 19%,transparent 19.5%),repeating-radial-gradient(circle,#2a2636 0 1.5px,#3d3850 1.5px 3px)!important;
+ box-shadow:0 0 0 2px var(--lab),0 0 20px color-mix(in srgb,var(--lab) 45%,transparent),0 6px 16px rgba(0,0,0,.5)!important}
+.rec-s .disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 200deg,transparent 0 15deg,rgba(255,255,255,.25) 30deg,transparent 50deg 195deg,rgba(255,255,255,.18) 215deg,transparent 235deg)}
+/* phone crate: room between rows so the records never cover the words */
+@media (max-width:620px){
+  .crate-row{row-gap:26px!important}
+  .crate-row .rec-s{z-index:1}
+  .crate-row .rec-s:nth-child(-n+2){z-index:2}
+}
+@media (hover:none){
+  .rec-s:hover{transform:var(--tilt,none)}
+  .rec-s:hover .disc{transform:none}
+  .rec-s:active .disc{transform:translateY(-12%) rotate(30deg)}
+}
+.rec-s:nth-child(1){--tilt:rotate(-3deg)}.rec-s:nth-child(2){--tilt:rotate(-1deg)}.rec-s:nth-child(3){--tilt:rotate(1.5deg)}.rec-s:nth-child(4){--tilt:rotate(3deg)}
+/* leave headroom so a lifted record never covers the words above the crate */
+.crate{padding-top:clamp(40px,6vw,70px)}
+.hb-dig>.h2-help{position:relative;z-index:3}
+/* computers: scale the whole page up so text isn't small on a big screen */
+@media (hover:hover) and (pointer:fine) and (min-width:1024px){html{zoom:1.12}}
+@media (hover:hover) and (pointer:fine) and (min-width:1500px){html{zoom:1.22}}
+@media (hover:hover) and (pointer:fine) and (min-width:1024px){
+  .h2-help,.rec-s small,.h2-tile small,.hb-p,.hb-fact{font-size:17px!important}
+  .rec-s b{font-size:20px!important}
+  .station h2{font-size:28px!important}
+}
+
+/* ======================= V2 · tabs restyle ======================= */
+/* song names everywhere use the headline font */
+.ns h3,.song-title,.disco h3,.station h3{font-family:var(--hfont)!important;font-weight:var(--hweight)!important;text-transform:var(--hcase)}
+/* Tour: the two surprise songs side by side, QR codes tucked away until asked for */
+#cityResult{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
+#cityResult>*:not(.ns){grid-column:1/-1}
+#cityResult>.ns:only-of-type{grid-column:1/-1}
+.ns{grid-template-columns:1fr!important;background:#0f0b18!important;border:1px solid var(--v2line)!important;border-radius:14px!important;padding:16px!important;align-content:start}
+.ns:not(.qr-open) .qr{display:none!important}
+.ns.qr-open{grid-template-columns:auto 1fr!important}
+.ns h3{font-size:24px!important;margin-top:2px!important}
+@media (max-width:620px){#cityResult{grid-template-columns:1fr}}
+/* listen buttons: quiet outline chips, no colored dots */
+.svc-btns a.svc,.fc-btns .svc{background:rgba(255,255,255,.03)!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:9px!important;font-weight:500!important;font-size:13px!important;padding:8px 12px!important;min-height:0!important;box-shadow:none!important}
+.svc-btns a.svc:hover,.fc-btns .svc:hover{border-color:rgba(255,255,255,.35)!important;background:rgba(255,255,255,.06)!important}
+.svc .dot{display:none!important}
+.fc-btns .svc.main{border-color:rgba(180,140,255,.5)!important}
+.qrtoggle{opacity:.7}
+/* fancam rows read like the friend's table: label left, chips right */
+.fancams{background:#0f0b18!important;border:1px solid var(--v2line)!important;border-radius:14px!important}
+@media (min-width:721px){.fc-row{grid-template-columns:110px 1fr!important;align-items:center}}
+/* cards inside stations: flat */
+.acard,.bcards>*,.golinks>*,.unit,.v-card{box-shadow:none!important}
+/* fewer things moving: only the records spin */
+.reveal{animation:none!important}
+:root{--f-display:"Geist",system-ui,sans-serif!important}
+/* folded sections on ARMY */
+details.v2fold>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-radius:12px;border:1px solid var(--v2line);background:rgba(255,255,255,.02)}
+details.v2fold>summary::-webkit-details-marker{display:none}
+details.v2fold>summary:hover{border-color:rgba(255,255,255,.25)}
+details.v2fold>summary:focus-visible{outline:2px solid #fff;outline-offset:2px}
+details.v2fold[open]>summary{margin-bottom:14px}
+.v2fh{display:grid;gap:2px;text-align:left}
+.v2ft{font:600 16px var(--v2sans);color:#fff}
+.v2fs{font-size:13px;color:var(--v2muted)}
+details.v2fold>summary>b{flex:none;font:500 12px var(--v2mono);color:var(--v2muted);font-weight:500}
+/* GIFs: one swipeable film strip instead of a tall grid */
+.gif-grid{display:flex!important;gap:12px!important;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.gif-grid>.gif-tile{flex:0 0 clamp(150px,22vw,200px);scroll-snap-align:start;background:#0f0b18!important;border-radius:12px!important}
+.gif-grid>.gif-tile.wide{flex-basis:clamp(220px,30vw,280px)}
+.gif-grid>.gif-empty,.gif-grid>.gif-cols{flex:1 0 100%}
+.gif-grid>.gif-cols{display:none!important}
+.gif-tile .via{display:none}
+.gif-tile figcaption{font-size:12px!important;color:var(--v2muted)!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
+.gif-tile .gbtns{flex-wrap:nowrap!important}
+.gif-tile .gbtns a,.gif-tile .gbtns button{font-size:11px!important;padding:6px 8px!important;border-radius:8px!important;background:rgba(255,255,255,.03)!important;border:1px solid rgba(255,255,255,.14)!important;color:#fff!important}
+.v2strip{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:4px 0 2px}
+.v2strip .v2arr{display:flex;gap:6px}
+.v2strip .v2arr button{all:unset;cursor:pointer;display:grid;place-items:center;width:36px;height:36px;border-radius:9px;border:1px solid rgba(255,255,255,.16);font-size:13px}
+.v2strip .v2arr button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.v2strip .v2cnt{font:500 12px var(--v2mono);color:var(--v2muted)}
+details.v2filt{margin-top:-4px}
+details.v2filt>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px;border-radius:9px;border:1px solid rgba(255,255,255,.16);font:500 13px var(--v2sans);color:#fff}
+details.v2filt>summary::-webkit-details-marker{display:none}
+details.v2filt[open]>summary{margin-bottom:10px}
+details.v2filt .gif-frow button[aria-pressed="true"]{background:var(--vio)!important;border-color:var(--vio)!important;color:#1a0b2e!important}
+.v2cols{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.v2cols a{font-size:13px;padding:6px 10px;border-radius:8px;border:1px solid var(--v2line);text-decoration:none;color:#fff}
+@media (hover:hover) and (min-width:761px){.gif-grid{scrollbar-width:none}.gif-grid::-webkit-scrollbar{display:none}}
+details.v2filt:not([open])>:not(summary),details.v2fold:not([open])>:not(summary){display:none!important}
+
+/* remix page keeps its own title block */
+header.hero{display:block!important}
+header.hero h1{font-family:var(--hfont)!important;font-weight:var(--hweight)!important}
+html{--gold:#cf7cff;--tint:rgba(140,55,215,.55)}
+</style>
+<script data-goatcounter="https://djspinthat.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600&family=Black+Han+Sans&display=swap">
+</head>
+<body>
+<div id="stage" aria-hidden="true"><div class="photo"></div></div>
+<div class="v2head" id="v2head">
+  <a class="v2logo" href="#spin" aria-label="DJ Spin That home"><span class="v2w"><b class="c">DJ</b> <b>SPIN</b> <b class="v">THAT</b></span><span class="v2xf" aria-hidden="true"><i></i></span></a>
+  <div class="v2acts">
+    <button type="button" class="v2ico" id="v2share" aria-label="Share this page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
+    <a class="v2don" href="https://ko-fi.com/djspinthat0613" target="_blank" rel="noopener" data-kofi="header"><span aria-hidden="true">♥</span> Support</a>
+  </div>
+</div>
+<nav class="tabbar" id="tabbar" aria-label="Sections">
+  <a href="./#spin" data-tab="spin"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg><span><b class="tl">DJ Spin</b><b class="ts">DJ Spin</b></span></a>
+  <a href="./#tour" data-tab="tour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><b class="tl">Tour &amp; My Show</b><b class="ts">Tour</b></span></a>
+  <a href="./#music" data-tab="music"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></svg><span><b class="tl">Music &amp; Vault</b><b class="ts">Music</b></span></a>
+  <a href="./#army" data-tab="army" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span><b class="tl">ARMY Zone</b><b class="ts">ARMY</b></span></a>
+  <a href="./#tv" data-tab="tv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8 3l4 4 4-4"/></svg><span><b class="tl">DJ Spin TV</b><b class="ts">DJ Spin TV</b></span></a>
+</nav>
+<main>
+  <header class="hero">
+    <div class="eyebrow">BTS World Tour · 2026 · ARMY Remix</div>
+    <h1><span class="kicker">ARIRANG</span>Remix the <span class="hl-pur">set</span>, add <span class="hl-red">one</span> track</h1>
+    <button class="pshare" id="pageShare" type="button" aria-label="Share this page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Share</span></button>
+    <p class="lede">Rearrange the ARIRANG setlist any way you want, then dig through the crate and add one BTS song anywhere in the show.</p>
+    <p class="inspo" id="inspo"><b>Inspired by @missnotright</b> 💜 This remix idea started with <a href="https://www.tiktok.com/t/ZTP9jg82H/" target="_blank" rel="noopener">her “BTS set change” video ↗</a>. She makes great music education for ARMY: how the songs are built, who made them, and why they hit. Follow her on <a href="https://www.tiktok.com/@missnotright" target="_blank" rel="noopener">TikTok ↗</a> · <a href="https://www.instagram.com/missnotright7/" target="_blank" rel="noopener">Instagram ↗</a></p>
+  </header>
+
+  <section class="station" aria-labelledby="recH">
+    <div class="deck">
+      <div class="tt" aria-hidden="true">
+        <div class="base"></div>
+        <div class="vinyl" id="vinyl"><div class="lbl"><b>DJ SPIN THAT</b><small>ARIRANG · ARMY REMIX</small><i></i></div></div>
+        <div class="pivot"></div>
+        <div class="arm" id="arm"></div>
+        <div class="chips"><span>33⅓</span><span>ARMY EDIT</span></div>
+      </div>
+      <div class="rec">
+        <h3 id="recH">The record</h3>
+        <p class="sub">Use ▲ ▼ (or drag the ⠿ handle) to move any song, even into another act. Pink = your added track. <button type="button" class="linkbtn" id="spinAll">🎲 Spin both surprise songs</button> · <button type="button" class="linkbtn" id="resetSet">Reset to the real setlist</button></p>
+        <div class="listen">
+          <div class="seg" role="group" aria-label="Play songs on"><button type="button" data-svc="spotify"><span class="dot sp"></span>Spotify</button><button type="button" data-svc="apple"><span class="dot am"></span>Apple Music</button><button type="button" data-svc="youtube"><span class="dot yt"></span>YouTube</button></div>
+          <button type="button" class="btn" id="cardRemix" style="padding:9px 16px">📸 Save my remix card</button>
+          <button type="button" class="btn ghost" id="copyList" style="padding:9px 16px">Copy my tracklist</button>
+        </div>
+        <p class="help small" id="listHelp" style="margin:0 0 6px">Want it as a playlist? Copy your tracklist and paste it into a free playlist converter (like TuneMyMusic or Soundiiz). It builds the playlist in your Spotify or Apple Music.</p>
+        <span class="msg" id="listMsg" aria-live="polite"></span>
+        <div class="setpl" id="setPl" hidden></div>
+        <div id="tracks"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="station" aria-labelledby="crateH">
+    <div class="crate-head">
+      <div><h2 id="crateH"><small>Station · Dig the crate</small>Pick your song</h2><p class="help" id="where" style="margin-top:6px"></p></div>
+      <div class="field" style="flex:0 1 280px"><label for="q">Find a song</label><input id="q" type="search" autocomplete="off" placeholder="e.g. Spring Day, Black Swan"></div>
+    </div>
+    <div class="crate" id="crate" role="group" aria-label="Songs in the crate"></div>
+    <div class="more"><button type="button" class="btn ghost" id="moreBtn">Dig deeper</button></div>
+  </section>
+
+  <div class="send-row">
+    <section class="station" aria-labelledby="sendH">
+      <h2 id="sendH"><small>Station · Send your remix</small>Drop the needle</h2>
+      <div class="why">
+        <a class="drop" id="drop" href="#" target="_blank" rel="noopener" aria-disabled="true" aria-label="Drop the needle: send my remix"><b>DROP</b><small>THE NEEDLE</small></a>
+        <div class="fields">
+          <div class="field"><label for="why">Why this song? (optional)</label><input id="why" type="text" autocomplete="off" placeholder="It would hit so hard after Butter…"></div>
+          <div class="field"><label for="who">Credit me as (optional)</label><input id="who" type="text" autocomplete="off" placeholder="@yourhandle"></div>
+          <label class="okline"><input type="checkbox" id="feat"><span>You can feature my remix as ARMY Remix of the Week, with my credit.</span></label>
+        </div>
+      </div>
+      <div id="after" hidden>
+        <p class="help" style="margin-top:14px">Share your remix so ARMY can add theirs:</p>
+        <div class="share" id="shareText"></div>
+        <div class="row" style="margin-top:10px;align-items:center"><button type="button" class="btn" id="copyShare">Copy to share</button><button type="button" class="btn ghost" id="copyText">Copy as text</button><span class="msg" id="msg" aria-live="polite"></span></div>
+      </div>
+      <p class="help small" style="margin-top:12px">Dropping the needle opens a pre-filled note on GitHub (a free account is needed). No account? Use “Copy as text” and send it to DJ Spin That by DM.</p>
+    </section>
+    <section class="station" aria-labelledby="topH">
+      <div id="featured" hidden></div>
+      <h2 id="topH"><small>Station · ARMY's picks</small>Most-dropped songs</h2>
+      <div class="topl" id="top"></div>
+    </section>
+  </div>
+
+  <footer>
+    <div><a href="/s/">Every surprise song, city by city →</a></div>
+    <div class="follow-row"><span>Follow DJ Spin That</span><a class="follow" href="https://www.tiktok.com/@djspinthat0" target="_blank" rel="noopener me">TikTok <i>@djspinthat0</i></a><a class="follow" href="https://www.instagram.com/djspinthat0613/" target="_blank" rel="noopener me">Instagram <i>@djspinthat0613</i></a><a class="follow" href="https://www.threads.com/@djspinthat0613" target="_blank" rel="noopener me">Threads <i>@djspinthat0613</i></a></div>
+    <div class="kofi-row"><a class="kofi" href="https://ko-fi.com/djspinthat0613" target="_blank" rel="noopener"><span aria-hidden="true">☕</span> Love the tracker? Send a spin to keep it free &amp; updating 💜</a></div>
+    <div>Remix idea inspired by <a href="https://www.tiktok.com/@missnotright" target="_blank" rel="noopener">@missnotright</a> 💜</div>
+    <div>Just for fun: the real setlist is up to BTS. Setlist from fan trackers and press reports. Fan-made · not affiliated with BTS, HYBE or BIGHIT MUSIC.</div>
+  </footer>
+</main>
+<script src="share-card.js?v=4"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ISSUES="https://github.com/djspinthat0613/dj-spin-that/issues/new";
+const SOLO=m=>"Solo · "+m;
+const DISCO=[
+ ["2 Cool 4 Skool",2013,[["Intro: 2 Cool 4 Skool",SOLO("RM")],["We Are Bulletproof Pt.2"],["No More Dream"],["I Like It"],["Outro: Circle Room Cypher"],["Path"]]],
+ ["O!RUL8,2?",2013,[["Intro: O!RUL8,2?",SOLO("RM")],["N.O"],["We On"],["If I Ruled the World"],["Coffee"],["Cypher Pt.1","Rap line"],["Attack on Bangtan"],["Paldogangsan"],["Outro: Luv in Skool"]]],
+ ["Skool Luv Affair",2014,[["Intro: Skool Luv Affair","Rap line"],["Boy In Luv"],["Where You From"],["Just One Day"],["Tomorrow"],["Cypher Pt.2: Triptych","Rap line"],["Spine Breaker"],["Jump"],["Outro: Propose","Vocal line"],["Miss Right"]]],
+ ["Dark & Wild",2014,[["Intro: What Am I to You",SOLO("RM")],["Danger"],["War of Hormone"],["Hip Hop Phile"],["Let Me Know"],["Rain"],["Cypher Pt.3: Killer","Rap line"],["Embarrassed"],["Could You Turn Off Your Cell Phone"],["24/7=Heaven"],["Look Here"],["2nd Grade"],["Outro: Does That Make Sense?","Vocal line"]]],
+ ["The Most Beautiful Moment in Life Pt.1",2015,[["Intro: The Most Beautiful Moment in Life",SOLO("SUGA")],["I NEED U"],["Hold Me Tight"],["Dope"],["Boyz With Fun"],["Converse High"],["Moving On"],["Love Is Not Over","Vocal line"]]],
+ ["The Most Beautiful Moment in Life Pt.2",2015,[["Intro: Never Mind",SOLO("SUGA")],["RUN"],["Butterfly"],["Whalien 52"],["Ma City"],["Baepsae (Silver Spoon)"],["Autumn Leaves"],["House of Cards","Vocal line"]]],
+ ["The Most Beautiful Moment in Life: Young Forever",2016,[["Epilogue: Young Forever"],["Fire"],["Save Me"],["Butterfly (Prologue Mix)","Vocal line"]]],
+ ["Wings",2016,[["Blood Sweat & Tears"],["Begin",SOLO("Jung Kook")],["Lie",SOLO("Jimin")],["Stigma",SOLO("V")],["First Love",SOLO("SUGA")],["Reflection",SOLO("RM")],["MAMA",SOLO("j-hope")],["Awake",SOLO("Jin")],["Lost","Vocal line"],["Cypher Pt.4","Rap line"],["Am I Wrong"],["21st Century Girl"],["2! 3!"],["Spring Day"],["Not Today"],["Outro: Wings"],["A Supplementary Story: You Never Walk Alone"]]],
+ ["Love Yourself: Her",2017,[["Intro: Serendipity",SOLO("Jimin")],["DNA"],["Best of Me"],["Dimple","Vocal line"],["Pied Piper"],["MIC Drop"],["Go Go"],["Outro: Her","Rap line"],["Sea"]]],
+ ["Love Yourself: Tear",2018,[["Intro: Singularity",SOLO("V")],["Fake Love"],["The Truth Untold","Vocal line"],["134340"],["Paradise"],["Love Maze"],["Magic Shop"],["Airplane Pt.2"],["Anpanman"],["So What"],["Outro: Tear","Rap line"]]],
+ ["Love Yourself: Answer",2018,[["Euphoria",SOLO("Jung Kook")],["Trivia 起: Just Dance",SOLO("j-hope")],["I'm Fine"],["IDOL"],["Answer: Love Myself"],["Trivia 承: Love",SOLO("RM")],["Trivia 轉: Seesaw",SOLO("SUGA")],["Epiphany",SOLO("Jin")]]],
+ ["Map of the Soul: Persona",2019,[["Intro: Persona",SOLO("RM")],["Boy With Luv"],["Mikrokosmos"],["Make It Right"],["HOME"],["Jamais Vu","Jin, j-hope & Jung Kook"],["Dionysus"]]],
+ ["Map of the Soul: 7",2020,[["Interlude: Shadow",SOLO("SUGA")],["Black Swan"],["Filter",SOLO("Jimin")],["My Time",SOLO("Jung Kook")],["Louder than Bombs"],["ON"],["UGH!","Rap line"],["00:00 (Zero O'Clock)","Vocal line"],["Inner Child",SOLO("V")],["Friends","Jimin & V"],["Moon",SOLO("Jin")],["Respect","RM & SUGA"],["We Are Bulletproof: The Eternal"],["Outro: Ego",SOLO("j-hope")]]],
+ ["BE",2020,[["Life Goes On"],["Fly To My Room"],["Blue & Grey"],["Telepathy"],["Dis-ease"],["Stay"]]],
+ ["Proof",2022,[["Yet To Come"],["Run BTS"],["For Youth"],["Born Singer"]]],
+ ["Singles & soundtracks","2018–2023",[["DDAENG","Rap line"],["Heartbeat"],["Dynamite"],["Butter"],["Permission to Dance"],["Take Two"],["The Planet"]]],
+ ["Japanese originals","2015–2021",[["Wake Up"],["The Stars"],["For You"],["Good Day"],["Wishing on a Star"],["Crystal Snow"],["Don't Leave Me"],["Let Go"],["Lights"],["Your Eyes Tell"],["Stay Gold"],["Film out"]]],
+ ["ARIRANG",2026,[["Body to Body"],["Hooligan"],["Aliens"],["FYA"],["2.0"],["No. 29 (Interlude)"],["SWIM"],["Merry Go Round"],["NORMAL"],["NORMAL (Korean Ver.)"],["Like Animals"],["they don't know 'bout us"],["One More Night"],["Please"],["Into the Sun"],["Come Over"]]],
+ ["ARIRANG · SWIM member remixes",2026,[["SWIM with RM (Chill Hip Hop Remix)"],["SWIM with Jin (Alternative Rock Remix)"],["SWIM with SUGA (Melodic Techno Remix)"],["SWIM with j-hope (Afrobeat Remix)"],["SWIM with Jimin (Slow Jam R&B Remix)"],["SWIM with V (Electronic Remix)"],["SWIM with Jung Kook (Acoustic Lofi Remix)"]]]
+];
+const MAIN_SET=new Set(["dynamite"]);
+// ARIRANG-era extras the DJ could spin (not in the main set): versions, remixes and album cuts
+const ARIRANG_EXTRAS=["One More Night","NORMAL (Korean Ver.)","SWIM with RM (Chill Hip Hop Remix)","SWIM with Jin (Alternative Rock Remix)","SWIM with SUGA (Melodic Techno Remix)","SWIM with j-hope (Afrobeat Remix)","SWIM with Jimin (Slow Jam R&B Remix)","SWIM with V (Electronic Remix)","SWIM with Jung Kook (Acoustic Lofi Remix)"];
+
+const PAL=[["#FF2A4B","#5b1a7a"],["#A855F7","#1d2a6b"],["#ffd166","#c2185b"],["#2ec4b6","#3a0ca3"],["#ff8fab","#6a00f4"],["#f15bb5","#00bbf9"],["#fee440","#9b5de5"],["#ff6b6b","#2b2d42"]];
+const norm=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,"");
+let svc="spotify";try{const s=localStorage.getItem("arirang-svc");if(s==="apple"||s==="spotify"||s==="youtube")svc=s}catch(e){}
+const NOT_STREAMING=new Set(["ddaeng","sea"]);
+function songLink(t){const q=encodeURIComponent(("BTS "+(/Ver\.|Remix/.test(t)?t:t.replace(/\s*\(.*?\)\s*/g," "))).trim());
+  if(svc==="youtube")return{href:"https://www.youtube.com/results?search_query="+q,cls:"yt",name:"YouTube"};
+  if(NOT_STREAMING.has(norm(t)))return{href:"https://soundcloud.com/search?q="+q,cls:"sc",name:"SoundCloud"};
+  return svc==="apple"?{href:"https://music.apple.com/us/search?term="+q,cls:"am",name:"Apple Music"}:{href:"https://open.spotify.com/search/"+q,cls:"sp",name:"Spotify"}}
+function playBtn(t){const l=songLink(t);return`<a class="play" href="${l.href}" target="_blank" rel="noopener" aria-label="Play ${esc(t)} on ${l.name}"><span class="dot ${l.cls}"></span>▶<span class="w"> ${l.name}</span></a>`}
+let ACTS=[],CAT=[],SPUN=new Set(),pick=null,slot=null,shown=24,TOTAL=0;
+// ORDER: the remixed show as a flat list. {k:"act",name} dividers stay put; {k:"song",t,o} / {k:"dj",o} / {k:"mine",t} move. o = original position.
+let ORDER=[],ORIG=[],POOL={},lastMineAt=null;
+
+async function load(){
+  const get=(u,fb)=>fetch(u,{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>fb);
+  const [sl,sh,rx]=await Promise.all([get("setlist.json",window.__SETLIST||null),get("shows.json",window.__SHOWS||null),get("remix.json",window.__REMIX||{top:[]})]);
+  ACTS=(sl&&sl.acts)||[];
+  const pl=(sl&&sl.playlists)||{};const plb=[];
+  if(pl.spotify)plb.push(`<a class="play" style="min-height:40px;font-size:13px" href="${esc(pl.spotify)}" target="_blank" rel="noopener"><span class="dot sp"></span>Open the ARIRANG set on Spotify ↗</a>`);
+  if(pl.apple)plb.push(`<a class="play" style="min-height:40px;font-size:13px" href="${esc(pl.apple)}" target="_blank" rel="noopener"><span class="dot am"></span>Open the ARIRANG set on Apple Music ↗</a>`);
+  if(plb.length){$("#setPl").innerHTML=plb.join("");$("#setPl").hidden=false}
+  const inSet=new Set(ACTS.flatMap(a=>a.songs).filter(x=>x!=="*").map(norm));
+  ((sh&&sh.shows)||[]).forEach(s=>(s.songs||[]).forEach(x=>{SPUN.add(norm(x.title));POOL[norm(x.title)]=x.title}));
+  ARIRANG_EXTRAS.forEach(t=>{POOL[norm(t)]=POOL[norm(t)]||t});
+  ["One More Night","NORMAL (Korean Ver.)"].forEach(t=>SPUN.add(norm(t))); // played in Busan in place of Please / NORMAL
+  DISCO.slice().reverse().forEach(([album,year,tracks],ri)=>{const ai=DISCO.length-1-ri;tracks.forEach(([t,who])=>{if(who&&/^Solo/.test(who))return;if(inSet.has(norm(t)))return;CAT.push({t,album,year,who:who||"",ai,spun:SPUN.has(norm(t))})})});
+  TOTAL=ACTS.reduce((n,a)=>n+a.songs.length,0);
+  const enc=ACTS.findIndex(a=>/encore/i.test(a.name));
+  slot=enc>=0?ACTS.slice(0,enc).reduce((n,a)=>n+a.songs.length,0)+2:Math.floor(TOTAL/2); // default: right after Butter
+  const sd=CAT.find(c=>c.t==="Spring Day");pick=sd?sd.t:(CAT[0]&&CAT[0].t);
+  buildOrder();
+  try{const sv=JSON.parse(localStorage.getItem("remix-order")||"null");if(sv&&Array.isArray(sv.order)&&sv.order.filter(x=>x.k!=="act").length>=ORIG.length){ORDER=sv.order;pick=(ORDER.find(x=>x.k==="mine")||{}).t||pick}}catch(e){}
+  renderTop(rx);render();
+}
+function buildOrder(){ORDER=[];let o=0;ACTS.forEach((a,ai)=>{ORDER.push({k:"act",name:a.name});a.songs.forEach(t=>{ORDER.push(t==="*"?{k:"dj",o:o++}:{k:"song",t,o:o++})})});
+  ORIG=ORDER.filter(x=>x.k!=="act").map(x=>x.o);
+  // your added song starts right after Butter (or mid-show)
+  let at=ORDER.findIndex(x=>x.k==="song"&&norm(x.t)==="butter");at=at<0?Math.floor(ORDER.length/2):at+1;
+  if(pick)ORDER.splice(at,0,{k:"mine",t:pick})}
+const save=()=>{try{localStorage.setItem("remix-order",JSON.stringify({order:ORDER}))}catch(e){}};
+const label=x=>x.k==="dj"?"a surprise song":x.t;
+const mineIdx=()=>ORDER.findIndex(x=>x.k==="mine");
+function prevItem(i){for(let k=i-1;k>=0;k--)if(ORDER[k].k!=="act")return ORDER[k];return null}
+function whereText(){const i=mineIdx();if(i<0)return"";const pv=prevItem(i);return pv?"right after "+label(pv):"to open the show"}
+function movedCount(){const seq=ORDER.filter(x=>x.k==="song"||x.k==="dj").map(x=>x.o);let n=0;seq.forEach((o,k)=>{if(o!==k)n++});return n}
+function changesText(){const m=movedCount();const sp=ORDER.filter(x=>x.k==="dj"&&x.t).map(x=>x.t);const add=pick&&mineIdx()>=0?`+ ${pick} ${whereText()}`:"";return [add,m?`${m} song${m>1?"s":""} moved`:"",sp.length?`surprise spin: ${sp.join(" × ")}`:""].filter(Boolean).join(", ")||"the original setlist"}
+function remixList(){return ORDER.filter(x=>x.k==="song"||x.k==="mine"||(x.k==="dj"&&x.t)).map(x=>x.t)}
+function listText(){return remixList().map(t=>"BTS - "+t).join("\n")}
+function render(){renderTracks();renderCrate();renderSend();document.querySelectorAll("[data-svc]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.svc===svc)))}
+function move(i,dir){ // step one song up/down, hopping over act dividers into the next act
+  let j=i+dir;if(j<0||j>=ORDER.length)return;
+  if(ORDER[j].k==="act"){if(j===0)return;const it=ORDER.splice(i,1)[0];ORDER.splice(dir<0?j:j,0,it);} // cross the divider
+  else{const t=ORDER[i];ORDER[i]=ORDER[j];ORDER[j]=t}
+  save();render()}
+function spinDj(i){const pool=Object.values(POOL);if(!pool.length)return;
+  const taken=new Set(ORDER.filter(x=>x.t).map(x=>norm(x.t)));const fresh=pool.filter(t=>!taken.has(norm(t)));const list=fresh.length?fresh:pool;
+  ORDER[i].t=list[Math.floor(Math.random()*list.length)];save();render();
+  const row=document.querySelector(`[data-idx="${i}"]`);if(row){row.classList.add("spun-now");setTimeout(()=>row.classList.remove("spun-now"),900)}}
+function renderTracks(){
+  let h="",num=0,open=false;const seqPos={};let sp=0;ORDER.forEach((x,i)=>{if(x.k==="song"||x.k==="dj")seqPos[i]=sp++});
+  const firstMovable=ORDER.findIndex(x=>x.k!=="act"),lastMovable=ORDER.length-1;
+  ORDER.forEach((x,i)=>{
+    if(x.k==="act"){if(open)h+="</ol>";h+=`<div class="act">${esc(x.name)}</div><ol class="tl">`;open=true;return}
+    num++;const moved=(x.k==="song"||x.k==="dj")&&x.o!==seqPos[i];
+    const mv=`<span class="grab" aria-hidden="true" data-grab="${i}">⠿</span>`,ctl=`<span class="mv"><button type="button" data-up="${i}" aria-label="Move ${esc(label(x))} up" ${i===firstMovable?"disabled":""}>▲</button><button type="button" data-down="${i}" aria-label="Move ${esc(label(x))} down" ${i===lastMovable?"disabled":""}>▼</button></span>`;
+    const no=`<span class="no">${String(num).padStart(2,"0")}</span>`;
+    if(x.k==="mine")h+=`<li><div class="trk mine" data-idx="${i}">${mv}${no}<span class="t">${esc(x.t)}</span><span class="marker">your pick!</span>${playBtn(x.t)}${ctl}<button type="button" class="rm" data-rm aria-label="Remove your added song">✕</button></div></li>`;
+    else if(x.k==="dj")h+=`<li><div class="trk dj${moved?" moved":""}${x.t?" has":""}" data-idx="${i}">${mv}${no}<span class="t">${x.t?`<small class="djl">🎲 DJ Spin That surprise</small>${esc(x.t)}`:"DJ Spin That · surprise song"}</span>${x.t?playBtn(x.t):""}<button type="button" class="spinb" data-spin="${i}" aria-label="Spin a random surprise song">🎲 ${x.t?"Re-spin":"Spin"}</button>${ctl}</div></li>`;
+    else h+=`<li><div class="trk${moved?" moved":""}" data-idx="${i}">${mv}${no}<span class="t">${esc(x.t)}</span>${playBtn(x.t)}${ctl}</div></li>`});
+  if(open)h+="</ol>";
+  if(mineIdx()<0)h+=`<div class="addback">${pick?`<button type="button" class="spinb" id="addBack">＋ Add ${esc(pick)} back</button>`:""}<span class="help small">or tap any record in the crate below to add a song</span></div>`;
+  $("#tracks").innerHTML=h;
+  const tot=ORDER.filter(x=>x.k!=="act").length,mk=ORDER.filter(x=>x.k!=="act").findIndex(x=>x.k==="mine");
+  const v=$("#vinyl");v.querySelectorAll(".ring").forEach(r=>r.remove());
+  const outer=48.5,inner=20,band=(outer-inner)/Math.max(1,tot);
+  for(let k=0;k<tot;k++){const r=outer-k*band,el=document.createElement("span");el.className="ring";
+    const mine=k===mk;el.style.cssText=`left:${50-r}%;top:${50-r}%;width:${2*r}%;height:${2*r}%;border:${Math.max(1.5,band*3.2).toFixed(1)}px solid ${mine?"var(--red)":(k%2?"rgba(255,255,255,.05)":"rgba(168,85,247,.08)")};${mine?"box-shadow:0 0 18px rgba(255,42,75,.8),inset 0 0 12px rgba(255,42,75,.6)":""}`;
+    v.insertBefore(el,v.firstChild)}
+  $("#arm").style.transform=`rotate(${(mk>=0?12+mk/Math.max(1,tot-1)*20:2).toFixed(1)}deg)`;
+}
+function renderCrate(){
+  const q=norm($("#q").value);const list=CAT.filter(c=>!q||norm(c.t).includes(q)||norm(c.album).includes(q));
+  const vis=list.slice(0,shown);
+  $("#crate").innerHTML=vis.length?vis.map((c,k)=>{const p=PAL[c.ai%PAL.length],ang=(c.ai*47+k*13)%360;
+    return `<button type="button" class="sleeve" data-pick="${esc(c.t)}" aria-pressed="${c.t===pick}"><span class="art" style="background:linear-gradient(${ang}deg,${p[0]},${p[1]});--x:${8+(c.ai*13)%30}%;--y:${4+(c.ai*7)%20}%"><span class="nm">${esc(c.t)}</span></span><span class="meta">${esc(c.album)} · ${esc(c.year)}${c.who?" · "+esc(c.who):""}${c.spun?`<br><span class="spun">Spun on this tour</span>`:""}</span></button>`}).join(""):`<p class="help" style="grid-column:1/-1;color:#c9b88f">No songs match. Try another word.</p>`;
+  $("#moreBtn").hidden=list.length<=shown;
+  $("#where").textContent=mineIdx()>=0?`${pick} is in your set, ${whereText()}. Move it with ▲ ▼ above, or pick a different song.`:"Pick one record to add to your set.";
+}
+function remixText(){let n=0;const set=ORDER.filter(x=>x.k!=="act").map(x=>`${String(++n).padStart(2,"0")}. ${x.k==="dj"?(x.t?x.t+" (surprise spin)":"(surprise song)"):x.t}${x.k==="mine"?"  ← added":""}`).join("\n");return{title:`Setlist remix: ${changesText()}`,body:[`Added: ${mineIdx()>=0?pick+" "+whereText():"(none)"}`,`Moved: ${movedCount()} songs`,`Why: ${$("#why").value.trim()||"(not given)"}`,`Credit: ${$("#who").value.trim()||"(none)"}`,`Feature OK: ${$("#feat").checked?"yes":"no"}`,"","My set:",set].join("\n")}}
+function shareLine(){return`My ARIRANG setlist remix: ${changesText()} 🎧 How would you run the show? djspinthat.net/remix #DJSpinThat #ARMY`}
+function renderSend(){const a=$("#drop");a.setAttribute("aria-disabled",(mineIdx()>=0||movedCount())?"false":"true");const t=remixText();a.href=ISSUES+"?labels=remix&title="+encodeURIComponent(t.title)+"&body="+encodeURIComponent(t.body);$("#shareText").textContent=shareLine()}
+function renderFeatured(rx){const f=(rx&&rx.featured||[])[0];const box=$("#featured");if(!f||!f.handle){box.hidden=true;return}
+  const sum=[f.add?`+ ${f.add}${f.after?" after "+f.after:""}`:"",f.moved?`${f.moved} songs moved`:"",(f.spins||[]).length?"surprise spin: "+f.spins.join(" × "):""].filter(Boolean).join(" · ");
+  box.innerHTML=`<div class="feat"><div class="fk">ARMY Remix of the Week${f.week?" · "+esc(f.week):""}</div><h3>${esc(f.handle)}'s remix</h3>${sum?`<p>${esc(sum)}</p>`:""}${f.why?`<p><q>${esc(f.why)}</q></p>`:""}<div class="row">${f.link?`<a href="${esc(f.link)}" target="_blank" rel="noopener">See ${esc(f.handle)}'s post ↗</a>`:""}<button type="button" id="featCard">📸 Save this card</button></div></div>`;box.hidden=false;
+  $("#featCard").addEventListener("click",e=>{if(!window.DJCard)return;DJCard.share({kicker:"ARMY Remix of the Week",headline:f.handle+"'s ARIRANG remix",sub:sum,lines:(f.list||[]).map(t=>({text:t,hl:f.add&&t.indexOf(f.add)>=0})),label:f.list&&f.list.length?"":(f.why?"Why":""),cta:"Remix yours 👇",url:"djspinthat.net/remix",file:"remix-of-the-week",text:`${f.handle}'s ARIRANG remix is ARMY Remix of the Week on DJ Spin That 🎛️ https://djspinthat.net/remix.html`,track:"feature/remix"},e.currentTarget)})}
+function renderTop(rx){renderFeatured(rx);const top=(rx&&rx.top)||[];const box=$("#top");
+  if(!top.length){box.innerHTML=`<p class="help">ARMY's picks show up here once the first remixes are counted. Be one of the first.</p>`;return}
+  const max=top[0][1]||1;box.innerHTML=top.slice(0,8).map(([t,n],k)=>{const c=CAT.find(x=>x.t===t);const p=PAL[(c?c.ai:k)%PAL.length];
+    return `<div class="topi"><span class="disc" style="background:radial-gradient(circle,${p[0]} 0 26%,#0b0710 27% 31%,#151119 32% 100%);box-shadow:inset 0 0 0 1px #273145"></span><span style="flex:1;min-width:0"><b style="font-size:15px">${esc(t)}</b><span class="bar"><i style="width:${Math.round(n/max*100)}%"></i></span></span><span style="font-family:var(--f-mono);font-size:12px;color:var(--muted)">${esc(n)}</span></div>`}).join("")}
+document.addEventListener("click",e=>{
+  const up=e.target.closest("[data-up]"),dn=e.target.closest("[data-down]");
+  if(up||dn){const i=+(up||dn).dataset[up?"up":"down"],it=ORDER[i];move(i,up?-1:1);const ni=ORDER.indexOf(it);const b=document.querySelector(`[data-idx="${ni}"] [data-${up?"up":"down"}]`)||document.querySelector(`[data-idx="${ni}"] button`);if(b)b.focus({preventScroll:false});return}
+  const sb=e.target.closest("[data-spin]");if(sb){spinDj(+sb.dataset.spin);return}
+  if(e.target.closest("#spinAll")){ORDER.forEach((x,i)=>{if(x.k==="dj")x.t=null});ORDER.forEach((x,i)=>{if(x.k==="dj")spinDj(i)});return}
+  if(e.target.closest("#addBack")){addMine(pick);return}
+  if(e.target.closest("[data-rm]")){const i=mineIdx();if(i>=0){lastMineAt=i;ORDER.splice(i,1)}save();render();return}
+  if(e.target.closest("#resetSet")){pick=pick||null;buildOrder();save();render();return}
+  const p=e.target.closest("[data-pick]");if(p){addMine(p.dataset.pick)}});
+function addMine(t){pick=t;const i=mineIdx();if(i>=0)ORDER[i].t=pick;else{const at=lastMineAt!=null&&lastMineAt<=ORDER.length?lastMineAt:(()=>{const b=ORDER.findIndex(x=>x.k==="song"&&norm(x.t)==="butter");return b<0?Math.floor(ORDER.length/2):b+1})();ORDER.splice(Math.max(1,at),0,{k:"mine",t:pick})}save();render();
+  const m=document.querySelector(".trk.mine");if(m){m.classList.add("spun-now");if(innerWidth<860)m.scrollIntoView({behavior:"smooth",block:"center"})}}
+// drag to reorder (mouse and touch) with the ⠿ handle
+(()=>{let drag=null;
+  document.addEventListener("pointerdown",e=>{const g=e.target.closest("[data-grab]");if(!g)return;e.preventDefault();drag={i:+g.dataset.grab,it:ORDER[+g.dataset.grab]};g.closest(".trk").classList.add("dragging");g.setPointerCapture&&g.setPointerCapture(e.pointerId)});
+  document.addEventListener("pointermove",e=>{if(!drag)return;const el=document.elementFromPoint(e.clientX,e.clientY);const row=el&&el.closest("[data-idx]");
+    if(!row){const act=el&&el.closest(".act");return}
+    const j=+row.dataset.idx,i=ORDER.indexOf(drag.it);if(j===i)return;
+    ORDER.splice(i,1);ORDER.splice(j,0,drag.it);render();const nr=document.querySelector(`[data-idx="${ORDER.indexOf(drag.it)}"]`);if(nr)nr.classList.add("dragging")});
+  const end=()=>{if(!drag)return;drag=null;save();render()};
+  document.addEventListener("pointerup",end);document.addEventListener("pointercancel",end)})();
+$("#q").addEventListener("input",()=>{shown=24;renderCrate()});
+document.querySelectorAll("[data-svc]").forEach(b=>b.addEventListener("click",()=>{svc=b.dataset.svc;try{localStorage.setItem("arirang-svc",svc)}catch(e){}render()}));
+$("#cardRemix").addEventListener("click",e=>{if(!window.DJCard)return;let n=0;
+  const lines=ORDER.filter(x=>x.k==="song"||x.k==="mine"||x.k==="dj").map(x=>({text:String(++n).padStart(2,"0")+"  "+(x.k==="dj"?(x.t?x.t+" 🎲":"Surprise song 🎲"):x.t)+(x.k==="mine"?"  ← my add":""),hl:x.k==="mine"}));
+  DJCard.share({kicker:"BTS ARIRANG Tour · ARMY Remix",headline:"My ARIRANG remix",headMax:104,sub:changesText(),lines,cta:"Remix yours 👇",url:"djspinthat.net/remix",file:"my-arirang-remix",
+    text:`My ARIRANG remix: ${changesText()} 🎛️ Remix yours: https://djspinthat.net/remix.html`,track:"remix"},e.currentTarget)});
+$("#copyList").addEventListener("click",()=>{const text=listText();
+  (navigator.clipboard?navigator.clipboard.writeText(text):Promise.reject()).then(()=>{$("#listMsg").textContent="Tracklist copied! "+remixList().length+" songs (the two nightly surprise songs aren't included)."}).catch(()=>{$("#listMsg").textContent="Copy didn't work here. Select the list below and copy it.";let p=$("#listPre");if(!p){p=document.createElement("textarea");p.id="listPre";p.rows=8;p.readOnly=true;p.style.cssText="width:100%;margin:6px 0;background:rgba(255,255,255,.06);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px;font-family:var(--f-mono);font-size:13px";$("#listMsg").after(p)}p.value=text;p.select()})});
+$("#moreBtn").addEventListener("click",()=>{shown+=24;renderCrate()});
+["#why","#who"].forEach(id=>$(id).addEventListener("input",renderSend));
+$("#drop").addEventListener("click",()=>{setTimeout(()=>{$("#after").hidden=false},300)});
+const copy=(text,ok)=>(navigator.clipboard?navigator.clipboard.writeText(text):Promise.reject()).then(()=>{$("#msg").textContent=ok}).catch(()=>{$("#msg").textContent="Copy didn't work here. Select the text above and copy it."});
+$("#copyShare").addEventListener("click",()=>copy(shareLine(),"Copied! Paste it in your post 💜"));
+$("#copyText").addEventListener("click",()=>{const t=remixText();$("#after").hidden=false;copy(t.title+"\n"+t.body,"Copied. Send it to DJ Spin That by DM.")});
+load();
+})();
+</script>
+<script>
+/* GoatCounter events (same account as the home page) */
+(()=>{const tr=(p)=>{try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:String(p).slice(0,200),title:String(p),event:true})}catch(e){}};
+document.addEventListener("click",e=>{const a=e.target.closest("a,button");if(!a)return;const h=a.getAttribute("href")||"";
+if(a.id==="drop")tr("remix/send/"+(document.querySelector('[data-pick][aria-pressed="true"]')||{dataset:{}}).dataset.pick);
+ else if(a.id==="copyList")tr("remix/copy-tracklist");
+ else if(a.id==="copyShare")tr("remix/copy-share");
+ else if(a.id==="copyText")tr("remix/copy-as-text");
+ else if(a.id==="moreBtn")tr("remix/dig-deeper");
+ else if(a.dataset.pick)tr("remix/pick/"+a.dataset.pick);
+ else if(a.dataset.spin!=null)tr("remix/spin-one");
+ else if(a.id==="spinAll")tr("remix/spin-both");
+ else if(a.id==="resetSet")tr("remix/reset");
+ else if(a.dataset.up!=null||a.dataset.down!=null)tr("remix/move");
+ else if(a.hasAttribute("data-rm"))tr("remix/remove-added");
+ else if(a.id==="addBack")tr("remix/add-back");
+ else if(/open\.spotify\.com/.test(h))tr("remix/play/spotify");
+ else if(/music\.apple\.com/.test(h))tr("remix/play/apple-music");
+ else if(/soundcloud\.com/.test(h))tr("remix/play/soundcloud");
+ else if(/youtube\.com|youtu\.be|tiktok\.com|instagram\.com/.test(h))tr("remix/watch/"+(h.match(/\/\/(?:www\.)?([^/]+)/)||[,""])[1]);
+ else if(a.closest(".tabbar"))tr("remix/tab/"+(a.dataset.tab||""));
+ else if(/ko-fi\.com/.test(h))tr("kofi/remix");
+},true);})();
+</script>
+<script>(function(){var b=document.getElementById("pageShare");if(!b)return;
+function toast(m){var t=document.querySelector(".toast");if(!t){t=document.createElement("div");t.className="toast";t.setAttribute("role","status");document.body.appendChild(t)}t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("on")},2400)}
+b.addEventListener("click",function(){var url="https://djspinthat.net/remix.html",text="Remix the BTS ARIRANG setlist: move any song, add one of your own, spin the 2 surprise songs 🎛️";try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:"share-page/remix",event:true})}catch(e){}
+var copy=function(){(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(function(){toast("Link copied. Paste it anywhere 💜")}).catch(function(){toast(url)})};
+if(navigator.share)navigator.share({title:"DJ Spin That",text:text,url:url}).catch(function(e){if(e&&e.name!=="AbortError")copy()});else copy()})})();</script>
+<script>
+(()=>{const sh=document.getElementById("v2share");if(sh)sh.onclick=()=>{const url="https://djspinthat.net/remix.html",title="Remix the ARIRANG setlist · DJ Spin That",text="Keep the setlist, add one BTS song. Make your remix 💿";
+ if(navigator.share)navigator.share({title,text,url}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(url)};
+ const lg=document.querySelector(".v2logo");if(lg)lg.setAttribute("href","./#spin");})();
+</script>
+</body>
+</html>
