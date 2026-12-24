@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "note": "After Hours (18+). Links only, with credit. Thirsty, not explicit.",
  "rooms": [
   {"id": "rm", "name": "RM", "ko": "김남준", "mic": ["#c9ced8"]},
@@ -489,7 +489,18 @@
   {"member": "ot7", "song": "Focus cam", "what": "Water break · V & RM", "straw": true, "show": "2026-0620-singapore-n2", "place": "", "url": "https://www.instagram.com/reel/DhItuMtSLJB/", "credit": "@sarangtaehope on Instagram"},
   {"member": "ot7", "song": "Focus cam", "what": "Water break · RM & Jung Kook", "straw": true, "show": "2026-0580-bangkok-n3", "place": "", "url": "https://www.instagram.com/reel/Dgpi5NjglC-/", "credit": "@vforvante_ on Instagram"},
   {"member": "ot7", "song": "Focus cam", "what": "Water break · V & RM", "straw": true, "show": "2026-0270-brussels-n2", "place": "", "url": "https://www.instagram.com/reel/DaT0afZiYaf/", "credit": "@dash_of_purple on Instagram"},
-  {"member": "ot7", "song": "Focus cam", "what": "Water break · Jin & Jung Kook", "straw": true, "show": "2026-0620-singapore-n2", "place": "", "url": "https://www.instagram.com/reel/DhI0x0fzFhG/", "credit": "@mychen_____ on Instagram"}
+  {"member": "ot7", "song": "Focus cam", "what": "Water break · Jin & Jung Kook", "straw": true, "show": "2026-0620-singapore-n2", "place": "", "url": "https://www.instagram.com/reel/DhI0x0fzFhG/", "credit": "@mychen_____ on Instagram"},
+  {"member": "jk", "song": "Focus cam", "what": "Water break", "straw": true, "show": "2026-0570-bangkok-n2", "place": "", "url": "https://www.instagram.com/reel/DglEGgAzwSw/", "credit": "@yh_jk0901 on Instagram"},
+  {"member": "jimin", "song": "Focus cam", "what": "Water break", "straw": true, "show": null, "place": "ARIRANG tour", "url": "https://www.instagram.com/reel/Dg877Qpvan-/", "credit": "@eatsome_chestnuts on Instagram"},
+  {"member": "v", "song": "Focus cam", "what": "Water break", "straw": true, "show": null, "place": "Busan", "url": "https://www.instagram.com/reel/DZg0d6dzEcq/", "credit": "@sellywilson on Instagram"},
+  {"member": "jhope", "song": "Focus cam", "what": "Water break", "straw": true, "show": null, "place": "Kaohsiung", "url": "https://www.instagram.com/reel/Df7qGUVBIU7/", "credit": "@yugws_09 on Instagram"},
+  {"member": "jin", "song": "Focus cam", "what": "Water break", "straw": true, "show": null, "place": "Las Vegas", "url": "https://www.instagram.com/reel/DYx4Z5FteKv/", "credit": "@shairadiaz_ on Instagram"},
+  {"member": "rm", "song": "Focus cam", "what": "Water break", "straw": true, "show": null, "place": "ARIRANG tour", "url": "https://www.instagram.com/reel/DdHcjP7BAkJ/", "credit": "@diabeticforsuga7 on Instagram"},
+  {"member": "v", "song": "Focus cam", "what": "Water break", "straw": true, "show": null, "place": "Lima", "url": "https://www.instagram.com/reel/DeX8o_oR8t5/", "credit": "@lupecoga on Instagram"},
+  {"member": "v", "song": "Focus cam", "what": "Water break", "straw": true, "show": "2026-0540-kaohsiung-n2", "place": "", "url": "https://www.instagram.com/reel/DgFXbjQzU5o/", "credit": "@xxooejh on Instagram"},
+  {"member": "v", "song": "Focus cam", "what": "Water break", "straw": true, "show": null, "place": "Kuala Lumpur", "url": "https://www.instagram.com/reel/Dg5fGL9SVKL/", "credit": "@xmandaaxx on Instagram"},
+  {"member": "suga", "song": "Focus cam", "what": "Water break in reindeer ears", "straw": true, "show": null, "place": "Singapore", "url": "https://www.instagram.com/reel/DhQS6OFSELd/", "credit": "@graeyis on Instagram"},
+  {"member": "suga", "song": "Focus cam", "what": "Water break", "straw": true, "show": "2026-0540-kaohsiung-n2", "place": "", "url": "https://www.instagram.com/reel/DgEoB0ipr24/", "credit": "@_yun__yun on Instagram"}
  ],
  "skip": [
   {"url": "https://www.instagram.com/reel/Dg5mwIVyi5m/", "why": "not used"},

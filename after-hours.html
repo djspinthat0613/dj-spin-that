@@ -137,6 +137,15 @@ a.pst .tx{min-height:128px;padding:12px 12px 14px}
 .cups .sip{stroke-dasharray:14 8;animation:sipup 1s linear infinite}@keyframes sipup{to{stroke-dashoffset:-22}}
 .bar7 .rail{margin-top:14px}
 #pick h2 small{display:block;font:600 18px/1.35 "Geist",sans-serif;color:#d3d8e6;margin-top:4px}
+
+/* Phones: smaller pictures on the cam cards, smaller member sign, same size words. */
+@media (max-width:760px){
+.rail li,.pgrid li{padding-top:34px}.rail li::before,.pgrid li::before{width:min(64%,140px)}
+a.pst .art{aspect-ratio:auto!important;height:84px!important;min-height:0!important}a.pst .art svg.pic{inset:0;margin:auto;width:auto;height:52px}
+a.pst .art .pl{width:38px!important;height:38px!important;font-size:15px!important}
+.rail .mo,.pgrid .mo{top:36px;right:2px}
+.rrow .sign{width:34px;height:34px}
+}
 </style>
 </head>
 <body>
