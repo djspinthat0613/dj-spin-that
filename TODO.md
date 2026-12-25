@@ -2,6 +2,7 @@
 
 - [ ] **Fan edits:** recut the ARIRANG "Dynamite" edit to the Tropical Remix.
 - [ ] **Fan edits (on hold):** new edit to Jung Kook's "Euphoria". Still to decide: whose footage (SUGA, JK or mix), which clips, and versions (full song for the Fan edits page + silent 1-min and short cuts for Reels/TikTok). Send an audio copy of the song to time cuts to the beat.
+- [x] **Fan edits:** "Love Is Blind" recut with new-haircut clips from Singapore Night 4, a new cover, a stray promo card removed, and new filmer credits. Live 2026-12-25.
 - [x] **After Hours · The Straw Bar:** Share button, with links that open right at the bar (#straw-bar) or on one member (#straw-bar-suga). Live 2026-12-24.
 - [x] **After Hours · The Straw Bar:** 68 new water breaks (77 total, all seven members), cards show just the tour stop and night, tap a cup to see one member. Live 2026-12-23.
 - [x] **After Hours · The Straw Bar:** two more SUGA water breaks (@shellyhsuuuu, @lililylin). Live 2026-12-23.
