@@ -2119,40 +2119,28 @@
    "moment": "hobi-mic-drop-intro",
    "url": "https://www.youtube.com/watch?v=_vnGwg6iyYM",
    "credit": "@ankitkatyal on YouTube · MIC Drop",
-   "found": "2026-12-23",
-   "check": true
+   "found": "2026-12-23"
   },
   {
    "show": "2026-0270-brussels-n2",
    "moment": "who-says-dj-spin-that",
    "url": "https://www.youtube.com/shorts/9-D5rXJGNow",
    "credit": "@btssweemeow on YouTube · Surprise song: For Youth",
-   "found": "2026-12-23",
-   "check": true
+   "found": "2026-12-23"
   },
   {
    "show": "2026-0270-brussels-n2",
    "moment": "dynamite-dance-break",
    "url": "https://www.youtube.com/watch?v=KTkRcjd0l1Y",
    "credit": "@AngelaElisaMarie on YouTube · Dynamite",
-   "found": "2026-12-23",
-   "check": true
-  },
-  {
-   "show": "2026-0200-madrid-n1",
-   "moment": "who-says-dj-spin-that",
-   "url": "https://www.youtube.com/watch?v=k62sG_Uday0",
-   "credit": "@CityTravellerEurope on YouTube · Surprise song: Outro: Wings",
-   "found": "2026-12-23",
-   "check": true
+   "found": "2026-12-23"
   },
   {
    "show": "2026-0200-madrid-n1",
    "moment": "dynamite-dance-break",
    "url": "https://www.youtube.com/watch?v=Rl6YKJdrjhc",
    "credit": "@tonymunoz8714 on YouTube · Dynamite",
-   "found": "2026-12-23",
-   "check": true
+   "found": "2026-12-23"
   },
   {
    "show": "2026-0190-busan-n2",
@@ -3072,6 +3060,11 @@
    "show": "2026-0630-singapore-n3",
    "moment": "bonus-just-one-day",
    "url": "https://www.youtube.com/shorts/4BmBd8MFkbs"
+  },
+  {
+   "show": "2026-0200-madrid-n1",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=k62sG_Uday0"
   }
  ],
  "finderLastRun": {
