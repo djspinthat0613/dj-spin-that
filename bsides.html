@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>B-Sides · DJ Spin That</title>
+<meta name="description" content="BTS memes and spinning cards made by DJ Spin That. Tap Save to keep one on your phone. Free and fan-made.">
+<meta property="og:title" content="B-Sides: BTS memes to keep">
+<meta property="og:description" content="Tap Save and it’s yours. No app, no login. Free and fan-made.">
+<meta property="og:url" content="https://djspinthat.net/bsides.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://djspinthat.net/og-bsides.jpg">
+<script data-goatcounter="https://djspinthat.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Geist:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--h:"Black Han Sans",Geist,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#100a18;color:#f6f1fd;font:19px/1.5 Geist,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:var(--h);font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+a{color:#d9c2ff}main{max-width:1040px;margin:auto;padding:0 16px 40px}
+button,.btn{touch-action:manipulation;display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:10px 22px;border-radius:14px;border:2px solid #a98bd8;background:none;color:#fff;font:700 20px Geist,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.save{background:#ffd84d;border-color:#ffd84d;color:#1c1024}
+:focus-visible{outline:4px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{overflow:clip;max-width:1040px;margin:auto;padding:22px 16px 26px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:inline-flex;gap:.3em;align-items:center;min-height:44px;text-decoration:none;font:400 21px var(--h);color:#ff4d6d}.logo b{font-weight:400;color:#b57bff}
+h1{font-size:clamp(44px,11vw,76px);margin:8px 0}header p{margin:0;font-size:20px;max-width:26em}
+.disc{flex:none;width:clamp(96px,25vw,200px);aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#08060c 0 3px,#33273f 3px 5px);position:relative;animation:s 9s linear infinite}
+.disc::before,.disc::after{content:'';position:absolute;border-radius:50%;inset:30%;background:conic-gradient(#ff2d4d 0 50%,#a855f7 0)}.disc::after{inset:47%;background:#100a18}
+@keyframes s{to{transform:rotate(1turn)}}
+</style>
+<header><div><a class="logo" href="index.html#army" aria-label="Back to DJ Spin That, ARMY Zone">← DJ SPIN <b>THAT</b></a><h1>B-Sides</h1><p>Memes to keep. Tap Save and it’s yours.</p></div><div class="disc" aria-hidden="true"></div></header>
+<style>
+.item{background:#1e142b;border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.item img,.item video{display:block;width:100%;background:#000;object-fit:contain}
+.item>a{display:block}.in{padding:18px;display:grid;gap:14px;align-content:start}
+h2{font-size:27px}.row{display:flex;flex-wrap:wrap;gap:12px}.row .save{flex:1 1 210px}
+.msg{margin:0;font-size:18px}.msg:empty{display:none}
+#one .item{margin-bottom:34px}#one img,#one video{max-height:68vh}#one h2{font-size:34px}
+#more{font-size:30px;margin-bottom:16px}
+#grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr))}
+#grid img{aspect-ratio:1}.cr{margin:0;font-size:18px;color:#e4d8f3}
+footer{text-align:center;font-size:17px;color:#d6cae6;padding:10px 16px 40px}
+</style>
+<main><section id="one"></section><h2 id="more">More B-Sides</h2><section id="grid"></section></main>
+<footer>Fan-made by djspinthat.net. Not affiliated with BTS, HYBE or BIGHIT MUSIC.</footer>
+<script>
+{
+// Add a B-Side here. id is the end of its link: bsides.html#id
+const ITEMS=[
+ {id:'jail-hajima-1',title:'Immediate Jail: Hajima, black',secs:30,credit:'Photo: aorukana'},
+ {id:'jail-hajima-2',title:'Immediate Jail: Hajima, blue',secs:30,credit:'Photo: JJooSG93'},
+ {id:'jail-shibal-1',title:'Immediate Jail: Shibal, white',secs:13,credit:'Photo: SUGA, @agustd on Instagram. Clip: @mikhathv73 on TikTok'},
+ {id:'jail-shibal-2',title:'Immediate Jail: Shibal, blue',secs:13,credit:'Photo: SUGA, @agustd on Instagram. Clip: @mikhathv73 on TikTok'},
+ {id:'jin-ahhh',title:'Jin and Wootteo: AHHH!!!',secs:27,credit:'Clip: Hot Ones'},
+ {id:'jin-wootteo',title:'Jin and Wootteo',secs:27,credit:'Clip: Hot Ones'},
+ {id:'hajima-long',title:'Hajimaaaaa',secs:26},
+ {id:'hajima',title:'Hajima',secs:9},
+ {id:'calm-down',title:'Calm down, my daughter',secs:8,credit:'Clip: House of Army'},
+ {id:'shibal',title:'Shhiibballlll',secs:15,credit:'Clip: @bities.bangtan on TikTok'},
+ {id:'ahhhh',title:'AHHHH!!',secs:16,credit:'Clip: @min_febri23 on Instagram'},
+ {id:'jail-1',title:'Immediate Jail 1',credit:'Photo: JJooSG93'},
+ {id:'jail-2',title:'Immediate Jail 2',credit:'Photo: SUGA, @agustd on Instagram'},
+ {id:'jail-3',title:'Immediate Jail 3',credit:'Photo: SUGA, @agustd on Instagram'},
+ {id:'jail-4',title:'Immediate Jail 4',credit:'Photo: aorukana'}
+].map(i=>({file:`bsides/${i.id}.${i.secs?'mp4':'png'}`,poster:`bsides/${i.id}.${i.secs?'jpg':'png'}`,...i}));
+const LIVE='https://djspinthat.net/bsides.html#';
+const vid=i=>i.file.endsWith('.mp4'),$=s=>document.querySelector(s),blobs={};
+const get=i=>blobs[i.id]??=fetch(i.file).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()}).catch(e=>{delete blobs[i.id];throw e});
+const card=(i,big)=>`<article class="item" data-id="${i.id}">${big?(vid(i)?`<video src="${i.file}" poster="${i.poster}" controls playsinline loop preload="metadata"></video>`:`<img src="${i.file}" alt="${i.title}">`):`<a href="#${i.id}" aria-label="Open ${i.title}"><img src="${i.poster||i.file}" alt="" loading="lazy"></a>`}<div class="in"><h2>${i.title}</h2><p class="cr">${[i.secs?i.secs+' seconds, with sound':'Picture',i.credit].filter(Boolean).join('. ')}</p><div class="row"><button class="save">Save ${vid(i)?'video':'picture'}</button><button class="copy">Copy link</button></div><p class="msg" role="status"></p></div></article>`;
+function show(){
+ const i=ITEMS.find(x=>x.id===location.hash.slice(1))||ITEMS[0];
+ $('#one').innerHTML=card(i,1);$('#grid').innerHTML=ITEMS.filter(x=>x!==i).map(x=>card(x)).join('');
+ get(i).catch(()=>{}); // ready before the tap, so iPhone allows the share menu
+}
+addEventListener('hashchange',()=>{show();scrollTo(0,$('#one').offsetTop-12)});show();
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const c=b.closest('.item'),i=ITEMS.find(x=>x.id===c.dataset.id),say=t=>c.querySelector('.msg').textContent=t;
+ if(b.className==='copy'){try{await navigator.clipboard.writeText(LIVE+i.id);say('Link copied. Paste it in your first comment.')}catch{say(LIVE+i.id)}return}
+ const name='djspinthat-'+i.id+i.file.slice(i.file.lastIndexOf('.'));
+ try{
+  say('Getting it ready…');
+  window.goatcounter?.count?.({path:'bsides-save/'+i.id,title:'B-Sides save',event:true});
+  const data=await get(i);
+  const f=new File([data],name,{type:data.type}),phone=matchMedia('(pointer:coarse)').matches;
+  if(phone&&navigator.canShare?.({files:[f]})){say(`Choose Save ${vid(i)?'Video':'Image'} in the menu.`);await navigator.share({files:[f]});return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);say('Check your Downloads.');
+ }catch(x){say(x?.name==='AbortError'?'':x?.name==='NotAllowedError'?'It’s ready now. Tap Save again.':'That didn’t save. Press and hold the picture or video to save it.')}
+});
+}
+</script>
+</body>
+</html>

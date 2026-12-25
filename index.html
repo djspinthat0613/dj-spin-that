@@ -1751,7 +1751,7 @@ html.mu-units #disco{padding-bottom:4px}
 .az-sticker i{font:400 50px/.85 'Black Han Sans',sans-serif}
 .az-sticker b{font:400 27px/1 'Black Han Sans',sans-serif;margin-top:3px}
 @media (max-width:1000px){.az-sticker{padding:9px 11px;border-width:3px;font-size:14px}.az-sticker i{font-size:34px}.az-sticker b{font-size:19px}}
-.az-toc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.az-toc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
 .az-in{grid-column:1/-1;margin:0;font:400 26px 'Black Han Sans',sans-serif;color:#fff}
 .az-story{position:relative;display:grid;gap:4px;justify-items:start;text-align:left;padding:18px 16px 16px;border:0;border-radius:4px;cursor:pointer;color:#1a0b14;background:#f7f0e3;box-shadow:0 6px 0 rgba(0,0,0,.35);transform:rotate(-1.6deg);transition:transform .15s,box-shadow .15s}
 .az-story:nth-child(odd){transform:rotate(1.4deg)}
@@ -1764,7 +1764,7 @@ html.mu-units #disco{padding-bottom:4px}
 .az-story[aria-pressed="true"] b{background:linear-gradient(transparent 55%,#FFE36E 55% 92%,transparent 92%)}
 .az-story[aria-pressed="true"] i{border:2px solid #c2133a;border-radius:50%;padding:0 6px}
 .az-story:focus-visible{outline:3px solid #fff;outline-offset:4px}
-@media (max-width:760px){.az-mag{gap:14px;padding:18px 14px 20px}.az-title{font-size:44px;text-shadow:3px 3px 0 #FF2A4B,6px 6px 0 #A855F7}.az-issue{padding-right:142px}.az-toc{grid-template-columns:1fr 1fr;gap:14px}.az-sticker{top:auto;bottom:12px;right:-4px;padding:8px 9px;border-width:3px;font-size:13px}.az-sticker i{font-size:30px}.az-sticker b{font-size:17px}.az-story{padding:16px 12px 14px}.az-story b{font-size:20px}.az-story small{font-size:15px}.az-in{font-size:22px}}
+@media (max-width:760px){.az-mag{gap:14px;padding:18px 14px 20px}.az-title{font-size:44px;text-shadow:3px 3px 0 #FF2A4B,6px 6px 0 #A855F7}.az-issue{padding-right:142px}.az-toc{grid-template-columns:1fr 1fr;gap:14px}a.az-story{grid-column:1/-1}.az-sticker{top:auto;bottom:12px;right:-4px;padding:8px 9px;border-width:3px;font-size:13px}.az-sticker i{font-size:30px}.az-sticker b{font-size:17px}.az-story{padding:16px 12px 14px}.az-story b{font-size:20px}.az-story small{font-size:15px}.az-in{font-size:22px}}
 @media (prefers-reduced-motion:reduce){.az-story{transition:none}}
 /* one story at a time */
 html[data-tab="army"]:not([data-azview="flip"]):not([data-azview="free"]) #freebies,
@@ -2210,6 +2210,7 @@ html[data-tab="army"][data-azview="flip"] #freebies>:not(#pcMaker){display:none!
       <button type="button" class="az-story" data-az="free" aria-pressed="false"><i>p.06</i><b>Freebies &amp; trading</b><small>Make, print and swap</small></button>
       <button type="button" class="az-story" data-az="dj" aria-pressed="false"><i>p.10</i><b>Be the DJ</b><small>Remix the ARIRANG setlist</small></button>
       <button type="button" class="az-story" data-az="crowd" aria-pressed="false"><i>p.12</i><b>Be the crowd</b><small>Learn the fan chants</small></button>
+      <a class="az-story" href="bsides.html" style="text-decoration:none"><i>p.14</i><b>B-Sides</b><small>Memes to save and send</small></a>
     </div>
   </nav>
 
@@ -2917,7 +2918,7 @@ document.addEventListener("click",e=>{
   else if(e.target.closest("[data-kofi]"))track("kofi/"+e.target.closest("[data-kofi]").dataset.kofi);
   else if(e.target.closest("#spinBtn"))track("spin");
   else if(e.target.closest("#tabbar button"))track("tab/"+e.target.closest("#tabbar button").dataset.tab);
-  else if(e.target.closest('a[href^="moments.html"],a[href^="remix.html"],a[href^="mixtape.html"]'))track("go/"+e.target.closest("a").getAttribute("href").replace(".html",""));
+  else if(e.target.closest('a[href^="moments.html"],a[href^="remix.html"],a[href^="mixtape.html"],a[href^="bsides.html"]'))track("go/"+e.target.closest("a").getAttribute("href").replace(".html",""));
   else if(e.target.closest("#shareShow"))track("share/"+citySel.value+"/"+(nightSel.selectedOptions[0]||{}).textContent);
   else if(e.target.closest("#findGo"))track("find/"+$("#findSel").value);
   else{const c=e.target.closest(".chip");if(c)track("bias/"+c.textContent.trim())}
