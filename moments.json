@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "about": "Moments to watch for at every ARIRANG show, in concert order (live moments and all-night ones last). Moments with top: true show on every show; the rest sit under More moments. Moments with special: true (fireworks) only show in a show's Only at this show card, when that show has a clip for them. Add a clip to clips: show = the show id from shows.json, moment = a moment id below, url = link to the fan's own post, credit = their handle, first = true if it happened for the first time at that show. check = true marks a new find the owner hasn't looked at yet.",
  "moments": [
   {
@@ -2153,6 +2153,94 @@
    "credit": "@tonymunoz8714 on YouTube · Dynamite",
    "found": "2026-12-23",
    "check": true
+  },
+  {
+   "show": "2026-0190-busan-n2",
+   "moment": "hobi-mic-drop-intro",
+   "url": "https://www.youtube.com/watch?v=0Rgb4qFGr8M",
+   "credit": "YouTube fancam · MIC Drop",
+   "found": "2026-12-24",
+   "check": true
+  },
+  {
+   "show": "2026-0190-busan-n2",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=wNJhJKJd7e8",
+   "credit": "YouTube fancam · Surprise song: Dimple",
+   "found": "2026-12-24",
+   "check": true
+  },
+  {
+   "show": "2026-0190-busan-n2",
+   "moment": "bonus-magic-shop",
+   "url": "https://www.youtube.com/watch?v=qcayPpCdt2g",
+   "credit": "YouTube fancam · Magic Shop",
+   "found": "2026-12-24",
+   "check": true
+  },
+  {
+   "show": "2026-0176-las-vegas-n4",
+   "moment": "swim-wave",
+   "url": "https://www.youtube.com/watch?v=zFZ7Vkjl0ac",
+   "credit": "YouTube fancam · SWIM",
+   "found": "2026-12-24",
+   "check": true
+  },
+  {
+   "show": "2026-0175-las-vegas-n3",
+   "moment": "swim-wave",
+   "url": "https://www.youtube.com/watch?v=m44RUH0agpo",
+   "credit": "YouTube fancam · SWIM",
+   "found": "2026-12-24",
+   "check": true
+  },
+  {
+   "show": "2026-0175-las-vegas-n3",
+   "moment": "jk-sings-arirang",
+   "url": "https://www.youtube.com/watch?v=EgucWCWWxkM",
+   "credit": "YouTube fancam · Body to Body",
+   "found": "2026-12-24",
+   "check": true
+  },
+  {
+   "show": "2026-0175-las-vegas-n3",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=JIi0RyFQbTs",
+   "credit": "YouTube fancam · Surprise song: Anpanman",
+   "found": "2026-12-24",
+   "check": true
+  },
+  {
+   "show": "2026-0170-las-vegas-n2",
+   "moment": "hobi-mic-drop-intro",
+   "url": "https://www.youtube.com/watch?v=bWEQ2yjTkAg",
+   "credit": "YouTube fancam · MIC Drop",
+   "found": "2026-12-24",
+   "check": true
+  },
+  {
+   "show": "2026-0170-las-vegas-n2",
+   "moment": "dynamite-dance-break",
+   "url": "https://www.youtube.com/watch?v=0TVqRuwy2T4",
+   "credit": "YouTube fancam · Dynamite",
+   "found": "2026-12-24",
+   "check": true
+  },
+  {
+   "show": "2026-0170-las-vegas-n2",
+   "moment": "jk-sings-arirang",
+   "url": "https://www.youtube.com/watch?v=nXeSphotSL0",
+   "credit": "YouTube fancam · Body to Body",
+   "found": "2026-12-24",
+   "check": true
+  },
+  {
+   "show": "2026-0170-las-vegas-n2",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=IjCK9lTMp6s",
+   "credit": "YouTube fancam · Surprise song: Black Swan",
+   "found": "2026-12-24",
+   "check": true
   }
  ],
  "featured": [],
@@ -2347,6 +2435,15 @@
    "label": "Louder than Bombs live debut",
    "note": "Louder than Bombs (Map of the Soul: 7, 2020) was performed live for the first time ever, as a surprise song.",
    "q": "BTS Louder than Bombs live debut Munich"
+  },
+  {
+   "id": "bonus-magic-shop",
+   "show": "2026-0190-busan-n2",
+   "kind": "bonus",
+   "emoji": "🎁🎶",
+   "label": "Debut anniversary → bonus 3rd surprise song",
+   "note": "On BTS's debut anniversary during FESTA, Magic Shop came as an extra gift after Dimple and DDAENG, making it the tour's first three-song night",
+   "q": "Magic Shop Busan"
   }
  ],
  "about_searched": "fancamSearched: show id -> date the daily fancam finder last searched that show. Shows not listed still need a backfill search.",
@@ -2388,7 +2485,7 @@
   "2026-0620-singapore-n2": "2026-12-22",
   "2026-0630-singapore-n3": "2026-12-23",
   "2026-0300-baltimore-n1": "2026-12-21",
-  "2026-0640-singapore-n4": "2026-12-23",
+  "2026-0640-singapore-n4": "2026-12-24",
   "2026-0292-east-rutherford-n1": "2026-12-22",
   "2026-0294-east-rutherford-n2": "2026-12-22",
   "2026-0280-paris-n1": "2026-12-22",
@@ -2402,7 +2499,12 @@
   "2026-0270-brussels-n2": "2026-12-23",
   "2026-0260-brussels-n1": "2026-12-23",
   "2026-0210-madrid-n2": "2026-12-23",
-  "2026-0200-madrid-n1": "2026-12-23"
+  "2026-0200-madrid-n1": "2026-12-23",
+  "2026-0190-busan-n2": "2026-12-24",
+  "2026-0180-busan-n1": "2026-12-24",
+  "2026-0176-las-vegas-n4": "2026-12-24",
+  "2026-0175-las-vegas-n3": "2026-12-24",
+  "2026-0170-las-vegas-n2": "2026-12-24"
  },
  "about_rejected": "rejected: clips the owner reviewed and removed. Never add these again (same show + moment + url).",
  "rejected": [
@@ -2973,8 +3075,8 @@
   }
  ],
  "finderLastRun": {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "mode": "full",
-  "added": 5
+  "added": 11
  }
 }
