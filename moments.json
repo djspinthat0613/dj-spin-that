@@ -2147,88 +2147,70 @@
    "moment": "hobi-mic-drop-intro",
    "url": "https://www.youtube.com/watch?v=0Rgb4qFGr8M",
    "credit": "YouTube fancam · MIC Drop",
-   "found": "2026-12-24",
-   "check": true
-  },
-  {
-   "show": "2026-0190-busan-n2",
-   "moment": "who-says-dj-spin-that",
-   "url": "https://www.youtube.com/watch?v=wNJhJKJd7e8",
-   "credit": "YouTube fancam · Surprise song: Dimple",
-   "found": "2026-12-24",
-   "check": true
+   "found": "2026-12-24"
   },
   {
    "show": "2026-0190-busan-n2",
    "moment": "bonus-magic-shop",
    "url": "https://www.youtube.com/watch?v=qcayPpCdt2g",
    "credit": "YouTube fancam · Magic Shop",
-   "found": "2026-12-24",
-   "check": true
+   "found": "2026-12-24"
   },
   {
    "show": "2026-0176-las-vegas-n4",
    "moment": "swim-wave",
    "url": "https://www.youtube.com/watch?v=zFZ7Vkjl0ac",
    "credit": "YouTube fancam · SWIM",
-   "found": "2026-12-24",
-   "check": true
+   "found": "2026-12-24"
   },
   {
    "show": "2026-0175-las-vegas-n3",
    "moment": "swim-wave",
    "url": "https://www.youtube.com/watch?v=m44RUH0agpo",
    "credit": "YouTube fancam · SWIM",
-   "found": "2026-12-24",
-   "check": true
+   "found": "2026-12-24"
   },
   {
    "show": "2026-0175-las-vegas-n3",
    "moment": "jk-sings-arirang",
    "url": "https://www.youtube.com/watch?v=EgucWCWWxkM",
    "credit": "YouTube fancam · Body to Body",
-   "found": "2026-12-24",
-   "check": true
+   "found": "2026-12-24"
   },
   {
    "show": "2026-0175-las-vegas-n3",
    "moment": "who-says-dj-spin-that",
    "url": "https://www.youtube.com/watch?v=JIi0RyFQbTs",
    "credit": "YouTube fancam · Surprise song: Anpanman",
-   "found": "2026-12-24",
-   "check": true
+   "found": "2026-12-24"
   },
   {
    "show": "2026-0170-las-vegas-n2",
    "moment": "hobi-mic-drop-intro",
    "url": "https://www.youtube.com/watch?v=bWEQ2yjTkAg",
    "credit": "YouTube fancam · MIC Drop",
-   "found": "2026-12-24",
-   "check": true
+   "found": "2026-12-24"
   },
   {
    "show": "2026-0170-las-vegas-n2",
    "moment": "dynamite-dance-break",
    "url": "https://www.youtube.com/watch?v=0TVqRuwy2T4",
    "credit": "YouTube fancam · Dynamite",
-   "found": "2026-12-24",
-   "check": true
+   "found": "2026-12-24"
   },
   {
    "show": "2026-0170-las-vegas-n2",
    "moment": "jk-sings-arirang",
    "url": "https://www.youtube.com/watch?v=nXeSphotSL0",
    "credit": "YouTube fancam · Body to Body",
-   "found": "2026-12-24",
-   "check": true
+   "found": "2026-12-24"
   },
   {
    "show": "2026-0170-las-vegas-n2",
    "moment": "who-says-dj-spin-that",
    "url": "https://www.youtube.com/watch?v=IjCK9lTMp6s",
    "credit": "YouTube fancam · Surprise song: Black Swan",
-   "found": "2026-12-24",
-   "check": true
+   "found": "2026-12-24"
   }
  ],
  "featured": [],
@@ -3065,6 +3047,11 @@
    "show": "2026-0200-madrid-n1",
    "moment": "who-says-dj-spin-that",
    "url": "https://www.youtube.com/watch?v=k62sG_Uday0"
+  },
+  {
+   "show": "2026-0190-busan-n2",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=wNJhJKJd7e8"
   }
  ],
  "finderLastRun": {
