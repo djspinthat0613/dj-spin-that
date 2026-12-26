@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "about": "Moments to watch for at every ARIRANG show, in concert order (live moments and all-night ones last). Moments with top: true show on every show; the rest sit under More moments. Moments with special: true (fireworks) only show in a show's Only at this show card, when that show has a clip for them. Add a clip to clips: show = the show id from shows.json, moment = a moment id below, url = link to the fan's own post, credit = their handle, first = true if it happened for the first time at that show. check = true marks a new find the owner hasn't looked at yet.",
  "moments": [
   {
@@ -2372,6 +2372,86 @@
    "url": "https://www.instagram.com/reel/DhJI2HvhYEF/",
    "credit": "@dianesjavier on Instagram · SWIM (J-Hope focus)",
    "found": "2026-12-25"
+  },
+  {
+   "show": "2026-0120-mexico-city-n2",
+   "moment": "hobi-mic-drop-intro",
+   "url": "https://www.youtube.com/watch?v=zTAwx3GTp8o",
+   "credit": "YouTube fancam · MIC Drop",
+   "found": "2026-12-26",
+   "check": true
+  },
+  {
+   "show": "2026-0120-mexico-city-n2",
+   "moment": "dynamite-dance-break",
+   "url": "https://www.youtube.com/watch?v=dqFniCRhSaI",
+   "credit": "YouTube fancam · Dynamite",
+   "found": "2026-12-26",
+   "check": true
+  },
+  {
+   "show": "2026-0120-mexico-city-n2",
+   "moment": "jk-sings-arirang",
+   "url": "https://www.youtube.com/watch?v=Vd-gR77bXDQ",
+   "credit": "YouTube fancam · Body to Body",
+   "found": "2026-12-26",
+   "check": true
+  },
+  {
+   "show": "2026-0120-mexico-city-n2",
+   "moment": "jimin-hip-rolls",
+   "url": "https://www.youtube.com/watch?v=qtmQEEMqeeA",
+   "credit": "YouTube fancam · 2.0",
+   "found": "2026-12-26",
+   "check": true
+  },
+  {
+   "show": "2026-0110-mexico-city-n1",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=TX7zxzc_qi0",
+   "credit": "YouTube fancam · Surprise songs: Boy In Luv + So What",
+   "found": "2026-12-26",
+   "check": true
+  },
+  {
+   "show": "2026-0090-el-paso-n1",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/shorts/Qos9lxqy63c",
+   "credit": "YouTube fancam · Surprise song: Outro: Wings",
+   "found": "2026-12-26",
+   "check": true
+  },
+  {
+   "show": "2026-0080-tampa-n3",
+   "moment": "butter-trio",
+   "url": "https://www.youtube.com/watch?v=ngtUZjp-bBw",
+   "credit": "YouTube fancam · Butter + Dynamite",
+   "found": "2026-12-26",
+   "check": true
+  },
+  {
+   "show": "2026-0080-tampa-n3",
+   "moment": "dynamite-dance-break",
+   "url": "https://www.youtube.com/watch?v=ngtUZjp-bBw",
+   "credit": "YouTube fancam · Butter + Dynamite",
+   "found": "2026-12-26",
+   "check": true
+  },
+  {
+   "show": "2026-0080-tampa-n3",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/shorts/Dx2HZ9QaH7Y",
+   "credit": "YouTube fancam · Surprise song: Life Goes On",
+   "found": "2026-12-26",
+   "check": true
+  },
+  {
+   "show": "2026-0080-tampa-n3",
+   "moment": "into-the-sun-adlibs",
+   "url": "https://www.youtube.com/watch?v=YYNY_SkPric",
+   "credit": "YouTube fancam · Into the Sun",
+   "found": "2026-12-26",
+   "check": true
   }
  ],
  "featured": [],
@@ -2575,6 +2655,15 @@
    "label": "Debut anniversary → bonus 3rd surprise song",
    "note": "On BTS's debut anniversary during FESTA, Magic Shop came as an extra gift after Dimple and DDAENG, making it the tour's first three-song night",
    "q": "Magic Shop Busan"
+  },
+  {
+   "id": "first-if-i-ruled-the-world",
+   "show": "2026-0650-jakarta-n1",
+   "kind": "first",
+   "emoji": "✨",
+   "label": "If I Ruled the World tour debut",
+   "note": "First time on the ARIRANG tour, as a surprise song on Jakarta Night 1",
+   "q": "If I Ruled the World"
   }
  ],
  "about_searched": "fancamSearched: show id -> date the daily fancam finder last searched that show. Shows not listed still need a backfill search.",
@@ -2640,7 +2729,13 @@
   "2026-0155-stanford-n3": "2026-12-25",
   "2026-0150-stanford-n2": "2026-12-25",
   "2026-0140-stanford-n1": "2026-12-25",
-  "2026-0130-mexico-city-n3": "2026-12-25"
+  "2026-0130-mexico-city-n3": "2026-12-25",
+  "2026-0650-jakarta-n1": "2026-12-26",
+  "2026-0120-mexico-city-n2": "2026-12-26",
+  "2026-0110-mexico-city-n1": "2026-12-26",
+  "2026-0100-el-paso-n2": "2026-12-26",
+  "2026-0090-el-paso-n1": "2026-12-26",
+  "2026-0080-tampa-n3": "2026-12-26"
  },
  "about_rejected": "rejected: clips the owner reviewed and removed. Never add these again (same show + moment + url).",
  "rejected": [
@@ -3276,8 +3371,8 @@
   }
  ],
  "finderLastRun": {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "mode": "full",
-  "added": 19
+  "added": 10
  }
 }
