@@ -41,9 +41,9 @@ h1{font-size:clamp(44px,11vw,76px);margin:8px 0}header p{margin:0;font-size:20px
 #who{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
 #who button{min-height:52px;padding:8px 18px}
 #who button[aria-pressed=true]{background:#fff;border-color:#fff;color:#1c1024}
-#tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:26px}
-#tabs button{min-height:64px;font-size:24px}#tabs button[aria-pressed=true]{background:#ffd84d;border-color:#ffd84d;color:#1c1024}
-.all{width:100%;margin-top:14px}
+#tabs{display:grid;grid-template-columns:repeat(3,auto);gap:8px;margin-bottom:26px}
+#tabs button{min-height:64px;font-size:22px;padding:8px}#tabs button[aria-pressed=true]{background:#ffd84d;border-color:#ffd84d;color:#1c1024}
+.all,.wide{width:100%;margin-top:14px}.wide+.msg{margin-top:10px;overflow-wrap:anywhere}
 .why{background:#1e142b;border-left:8px solid #ff2d4d;border-radius:16px;padding:18px 20px;margin-bottom:26px;font-size:20px;line-height:1.4}.why h2{font-size:28px}.why p{margin:10px 0 0;max-width:46em}
 .row .vid{background:none;border-color:#ffd84d;color:#ffd84d;flex-basis:100%}
 .crate{border:3px dashed #a98bd8;border-radius:20px;padding:22px;margin-bottom:36px}.crate h2{font-size:30px}.crate p{margin:10px 0 14px;font-size:20px}
@@ -56,11 +56,12 @@ h1{font-size:clamp(44px,11vw,76px);margin:8px 0}header p{margin:0;font-size:20px
 select,textarea{width:100%;min-height:56px;padding:12px 14px;border-radius:14px;border:2px solid #a98bd8;background:#100a18;color:#fff;font:400 20px/1.4 Geist,system-ui,sans-serif}
 .spin{padding:22px}.spin h2{font-size:28px}.spin p{margin:10px 0 16px;font-size:20px}.spin .btn{width:100%}
 .btn{text-align:center}
-.thanks{padding:22px}.thanks h2{font-size:28px}.thanks p{margin:12px 0 0;font-size:20px}.names{overflow-wrap:anywhere}
+.note{padding:22px}.note h2{font-size:28px}.note p{margin:10px 0 0;font-size:20px;overflow-wrap:anywhere}
+.ty{padding:0 22px 22px}.thanks p{margin:12px 0 0;font-size:20px}.names{overflow-wrap:anywhere}
 .friends{margin-bottom:36px}.friends h2{font-size:30px}.lead{margin:10px 0 14px;font-size:20px}
 .palgrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}
 .pal{background:#1e142b;border-radius:20px;overflow:hidden}.tape{height:22px;background:repeating-linear-gradient(-45deg,#ffd84d 0 18px,#100a18 18px 36px)}
-.palin{padding:20px;display:grid;gap:12px}.pal h3{font-size:25px;color:#ffd84d;overflow-wrap:anywhere}.pal p{margin:0;font-size:20px}
+.palin{padding:20px;display:grid;gap:12px}.pal h3{font-size:25px;color:#ffd84d;overflow-wrap:anywhere}.pal p{margin:0;font-size:20px}.soc{display:flex;flex-wrap:wrap;gap:8px}.soc b{flex-basis:100%;font-size:20px}.soc .btn{flex:1 1 auto;padding:10px 8px;font-size:19px}
 /* shelves */
 .shelf{margin-bottom:36px}.shelf h2{font-size:30px;margin-bottom:14px}
 .new{display:inline-block;vertical-align:middle;margin-left:10px;padding:5px 12px;border-radius:99px;background:#ffd84d;color:#1c1024;font:700 18px Geist,system-ui,sans-serif}
@@ -79,23 +80,24 @@ footer{text-align:center;font-size:17px;color:#d6cae6;padding:10px 16px 40px}
 <main>
 <section class="why" aria-labelledby="why"><h2 id="why">Why “B-Sides”?</h2><p>A vinyl single has two sides. The A-side is the hit. The B-side is the extra track on the back, and it’s often the one fans love most.</p><p>Our cards work the same way. There’s a BTS clip on one side and a meme on the other. So flip it over.</p></section>
 <section id="one" hidden></section>
-<nav id="tabs" aria-label="B-Sides or GIFs"></nav>
+<nav id="tabs" aria-label="B-Sides, GIFs or Friends"></nav>
 <h2 class="pick" id="pick">Pick your member</h2>
 <div id="who" role="group" aria-labelledby="pick"></div>
 <div id="shelves"></div>
-<section class="friends" id="friends"><h2>Meme friends</h2><p class="lead">Friends who make BTS memes with us. Each one gets her own spot.</p>
-<div class="palgrid"><article class="pal"><div class="tape" aria-hidden="true"></div><div class="palin"><h3>@gofilipinaflow</h3><p><b>Under construction.</b> Her memes are on the way.</p><a class="btn" href="https://www.threads.com/@gofilipinaflow" target="_blank" rel="noopener">Follow her on Threads</a></div></article>
-<article class="pal"><div class="tape" aria-hidden="true"></div><div class="palin"><h3>@positivefeelings.borahae</h3><p><b>Under construction.</b> Her memes are on the way.</p><a class="btn" href="https://www.threads.com/@positivefeelings.borahae" target="_blank" rel="noopener">Follow her on Threads</a></div></article></div></section>
+<section class="friends" id="friends" hidden><h2>Meme friends</h2><p class="lead">Friends who make BTS memes with us. Each one gets her own spot.</p>
+<div class="palgrid"><article class="pal"><div class="tape" aria-hidden="true"></div><div class="palin"><h3>@gofilipinaflow</h3><p><b>Under construction.</b> Her memes are on the way.</p><div class="soc"><b>Follow her on</b><a class="btn" href="https://www.threads.com/@gofilipinaflow" target="_blank" rel="noopener" aria-label="Follow @gofilipinaflow on Threads">Threads</a></div></div></article>
+<article class="pal"><div class="tape" aria-hidden="true"></div><div class="palin"><h3>@positivefeelings.borahae</h3><p><b>Under construction.</b> Her memes are on the way.</p><div class="soc"><b>Follow her on</b><a class="btn" href="https://www.instagram.com/positivefeelings.borahae/" target="_blank" rel="noopener" aria-label="Follow @positivefeelings.borahae on Instagram">Instagram</a><a class="btn" href="https://www.tiktok.com/@positivefeelings.borahae" target="_blank" rel="noopener" aria-label="Follow @positivefeelings.borahae on TikTok">TikTok</a><a class="btn" href="https://www.threads.com/@positivefeelings.borahae" target="_blank" rel="noopener" aria-label="Follow @positivefeelings.borahae on Threads">Threads</a></div></div></article></div><button class="wide" data-share="friends">Share this section</button><p class="msg" role="status"></p></section>
+<section class="box note"><h2>Yes, you can share these</h2><p>Save and share these anywhere. Please keep the credits on.</p><p>Is something here yours? Tag us @djspinthat0613 and we’ll fix the credit or take it down.</p></section>
 <details class="box" id="request"><summary>Request a B-Side</summary>
 <div class="form"><label for="rWho">Who is it for?</label><select id="rWho"><option>OT7</option><option>RM</option><option>Jin</option><option>SUGA</option><option>J-Hope</option><option>Jimin</option><option>V</option><option>Jung Kook</option></select>
 <label for="rWhat">What’s the moment or meme?</label><textarea id="rWhat" rows="4" maxlength="500" placeholder="Tell us the moment, and paste a link if you have one"></textarea>
 <a class="btn save" id="rDm" href="https://ig.me/m/djspinthat0613" target="_blank" rel="noopener">Copy it and DM us on Instagram</a>
 <a class="btn" id="rMail" href="mailto:djspinthat0613@gmail.com" target="_blank" rel="noopener">Email it</a>
 <p class="msg" id="rMsg" role="status"></p><p class="cr">If you know who filmed the clip, tell us so we can credit them.</p></div></details>
-<section class="box thanks"><h2>Thank you</h2>
-<p><b>Clips and photos on this page</b></p><p class="names">@fellypuff22, @mikhathv73, @bities.bangtan, @min_febri23, @__.xiexie, aorukana, JJooSG93, House of Army and Hot Ones</p>
-<p>Go give them a follow. Did we miss you? Tag us @djspinthat0613.</p></section>
-<section class="box spin"><h2>Like any of these?</h2><p>Give the DJ a spin. It helps keep the site running, and it’s totally optional.</p><a class="btn save" data-kofi="bsides" href="https://ko-fi.com/djspinthat0613" target="_blank" rel="noopener">Give the DJ a spin on Ko-fi</a></section>
+<details class="box thanks"><summary>Thank you</summary>
+<div class="ty"><p><b>Clips and photos on this page</b></p><p class="names">@fellypuff22, @mikhathv73, @bities.bangtan, @min_febri23, @__.xiexie, aorukana, JJooSG93, House of Army and Hot Ones</p>
+<p>Go give them a follow. Did we miss you? Tag us @djspinthat0613.</p></div></details>
+<section class="box spin"><h2>Like any of these?</h2><p>Give the DJ a spin. It helps keep the site running, and it’s totally optional.</p><a class="btn save" data-kofi="bsides" href="https://ko-fi.com/djspinthat0613" target="_blank" rel="noopener">Give the DJ a spin on Ko-fi</a><button class="wide" data-share="">Share the B-Sides page</button><p class="msg" role="status"></p><button class="wide" data-share="site">Share djspinthat.net</button><p class="msg" role="status"></p></section>
 </main>
 <footer>Fan-made by djspinthat.net. Not affiliated with BTS, HYBE or BIGHIT MUSIC.</footer>
 <script>
@@ -255,29 +257,35 @@ const GSHELVES=[['hot','Hot Ones'],['run','Run BTS'],['core','BTS core'],['butte
 // ROTATION. UP: GIF groups showing now. BACK: when each resting group returns.
 const UP=['hot','butter'],UNTIL='January 14',BACK={run:'January 15',core:'January 15',fan:'January 29'};
 const rests=i=>i?.gif&&!UP.includes(i.shelf);
-const FEW=6; // tiles per GIF group before "Show all"
+const FEW=4,more=new Set(); // tiles per shelf before "Show all". more: B-Side shelves opened up
 const LIVE='https://djspinthat.net/bsides.html#';
 const vid=i=>i.file.endsWith('.mp4'),$=s=>document.querySelector(s),blobs={};
 let who='All',grp='all',tab='sides',lastY=0;
 const get=(i,u=i.file)=>blobs[u]??=fetch(u).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()}).catch(e=>{delete blobs[u];throw e});
+// Opens the phone's share menu. If there isn't one, copies the link.
+async function share(url,title,say){
+ if(navigator.share&&matchMedia('(pointer:coarse)').matches)try{await navigator.share({title,url});return}catch(x){if(x.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(url);say('Link copied.')}catch{say(url)}
+}
 const open=()=>ITEMS.find(x=>x.id===location.hash.slice(1));
-const big=i=>`<button id="back">Close</button><article class="item" data-id="${i.id}">${vid(i)?`<video src="${i.file}" poster="${i.poster}" controls playsinline loop preload="metadata"></video>`:`<img src="${i.file}" alt="${i.title}">`}<div class="in"><h2>${i.title}</h2><p class="cr">${[i.gif?'GIF, no sound':i.secs?i.secs+' seconds, with sound':'Picture',i.credit].filter(Boolean).join('. ')}</p><div class="row"><button class="save">Save ${i.gif?'GIF':vid(i)?'video':'picture'}</button>${i.video?'<button class="save vid">Save for Instagram or TikTok</button>':''}<button class="copy">Copy link</button></div>${i.gif?'<p class="cr">GIF: for texts and Threads. The other one is a video, sized for Reels and TikTok. It has no sound, so add a song in the app.</p>':''}<p class="msg" role="status"></p></div></article>`;
+const big=i=>`<button id="back">Close</button><article class="item" data-id="${i.id}">${vid(i)?`<video src="${i.file}" poster="${i.poster}" controls playsinline loop preload="metadata"></video>`:`<img src="${i.file}" alt="${i.title}">`}<div class="in"><h2>${i.title}</h2><p class="cr">${[i.gif?'GIF, no sound':i.secs?i.secs+' seconds, with sound':'Picture',i.credit].filter(Boolean).join('. ')}</p><div class="row"><button class="save">Save ${i.gif?'GIF':vid(i)?'video':'picture'}</button>${i.video?'<button class="save vid">Save for Instagram or TikTok</button>':''}<button class="share">Share link</button></div>${i.gif?'<p class="cr">GIF: for texts and Threads. The other one is a video, sized for Reels and TikTok. It has no sound, so add a song in the app.</p>':''}<p class="msg" role="status"></p></div></article>`;
 const tiles=(its,now)=>`<div class="grid">${its.map(i=>`<a class="tile" href="#${i.id}"${i===now?' aria-current="true"':''}><img src="${i.poster}" alt="" loading="lazy"><span>${i.name}</span></a>`).join('')}</div>`;
 function list(){
  const now=open(),g=tab==='gifs';
- $('#tabs').innerHTML=[['sides','B-Sides'],['gifs','GIFs']].map(([k,t])=>`<button data-tab="${k}" aria-pressed="${k===tab}">${t}</button>`).join('');
+ $('#tabs').innerHTML=[['sides','B-Sides'],['gifs','GIFs'],['pals','Friends']].map(([k,t])=>`<button data-tab="${k}" aria-pressed="${k===tab}">${t}</button>`).join('');
+ const pals=tab==='pals';$('#friends').hidden=!pals;$('#pick').hidden=$('#who').hidden=$('#shelves').hidden=pals;if(pals)return;
  $('#pick').textContent=g?'Pick a group':'Pick your member';
  $('#who').innerHTML=g?[['all','All'],...GSHELVES.filter(([k])=>UP.includes(k))].map(([k,t])=>`<button data-grp="${k}" aria-pressed="${k===grp}">${t}</button>`).join(''):WHO.map(w=>`<button data-who="${w}" aria-pressed="${w===who}">${w}</button>`).join('');
  $('#shelves').innerHTML=(g?GSHELVES.filter(([k])=>UP.includes(k)):SHELVES).map(([k,t,fresh])=>{
   if(g&&grp!=='all'&&grp!==k)return'';
   const its=ITEMS.filter(i=>i.shelf===k&&!!i.gif===g&&(g||who==='All'||i.who===who));
-  const cut=g&&grp==='all'&&its.length>FEW;
-  return its.length?`<section class="shelf"><h2>${t}${fresh?'<span class="new">New</span>':''}</h2>${tiles(cut?its.slice(0,FEW):its,now)}${cut?`<button class="all" data-grp="${k}">Show all ${its.length}</button>`:''}</section>`:'';
+  const long=its.length>FEW&&(g?grp==='all':who==='All'),cut=long&&!more.has(k);
+  return its.length?`<section class="shelf"><h2>${t}${fresh?'<span class="new">New</span>':''}</h2>${tiles(cut?its.slice(0,FEW):its,now)}${long?`<button class="all" ${g?'data-grp':'data-more'}="${k}">${cut?`Show all ${its.length}`:'Show fewer'}</button>`:''}</section>`:'';
  }).join('')+(g?`<section class="crate"><h2>Resting in the crate</h2><p>New GIFs drop every other Friday. This set is up until ${UNTIL}.</p><ul>${GSHELVES.filter(([k])=>!UP.includes(k)).map(([k,t])=>`<li><b>${t}</b><span>Back ${BACK[k]}</span></li>`).join('')}</ul></section>`:'');
 }
 const resting=i=>`<button id="back">Close</button><article class="item"><img class="nap" src="${i.poster}" alt=""><div class="in"><h2>Back in the crate</h2><p class="cr">“${i.title}” is taking a break. It returns ${BACK[i.shelf]}.</p></div></article>`;
 function show(){
- const i=open(),o=$('#one');if(location.hash==='#friends')setTimeout(()=>$('#friends').scrollIntoView(),60);if(i)tab=i.gif?'gifs':'sides';
+ const i=open(),o=$('#one');if(location.hash==='#friends'){tab='pals';setTimeout(()=>$('#tabs').scrollIntoView(),60)}if(i)tab=i.gif?'gifs':'sides';
  o.hidden=!i;o.innerHTML=i?rests(i)?resting(i):big(i):'';list();
  if(i&&!rests(i)){get(i).catch(()=>{});if(i.video)get(i,i.video).catch(()=>{})} // ready before the tap, so iPhone allows the share menu
 }
@@ -295,12 +303,14 @@ document.addEventListener('click',async e=>{
  if(e.target.closest('.ask')){e.preventDefault();const d=$('#request');d.open=true;d.scrollIntoView();$('#request summary').focus({preventScroll:true});return}
  if(e.target.closest('.tile')){if(!open())lastY=scrollY;return}
  const b=e.target.closest('button');if(!b)return;
- if(b.dataset.tab){tab=b.dataset.tab;if(open())history.replaceState(null,'',location.pathname+location.search);show();$(`[data-tab="${tab}"]`).focus({preventScroll:true});return}
+ if(b.dataset.share!=null){const h=b.dataset.share;share(h==='site'?'https://djspinthat.net/':h?LIVE+h:LIVE.slice(0,-1),h==='site'?'DJ Spin That':h?'Meme friends on DJ Spin That':'B-Sides by DJ Spin That',t=>b.nextElementSibling.textContent=t);return}
+ if(b.dataset.tab){tab=b.dataset.tab;if(open()||location.hash==='#friends')history.replaceState(null,'',location.pathname+location.search);show();$(`[data-tab="${tab}"]`).focus({preventScroll:true});return}
  if(b.dataset.grp){const far=b.className==='all';grp=b.dataset.grp;list();$(`#who [data-grp="${grp}"]`).focus({preventScroll:!far});if(far)$('#pick').scrollIntoView();return}
+ if(b.dataset.more){const k=b.dataset.more,shut=more.has(k);shut?more.delete(k):more.add(k);list();const n=$(`[data-more="${k}"]`);n.focus({preventScroll:true});if(shut)n.closest('.shelf').scrollIntoView();return}
  if(b.dataset.who){who=b.dataset.who;list();$(`[data-who="${who}"]`).focus({preventScroll:true});return}
  if(b.id==='back'){location.hash='';return}
  const c=b.closest('.item'),i=ITEMS.find(x=>x.id===c.dataset.id),say=t=>c.querySelector('.msg').textContent=t;
- if(b.className==='copy'){try{await navigator.clipboard.writeText(LIVE+i.id);say('Link copied. Paste it in your first comment.')}catch{say(LIVE+i.id)}return}
+ if(b.className==='share'){share(LIVE+i.id,i.title,say);return}
  const u=b.classList.contains('vid')?i.video:i.file,isV=u.endsWith('.mp4'),name='djspinthat-'+i.id+u.slice(u.lastIndexOf('.'));
  try{
   say('Getting it ready…');
