@@ -2213,22 +2213,6 @@
    "found": "2026-12-24"
   },
   {
-   "show": "2026-0160-las-vegas-n1",
-   "moment": "jimin-hip-rolls",
-   "url": "https://www.youtube.com/watch?v=-RMHSasvwFU",
-   "credit": "YouTube fancam · 2.0",
-   "found": "2026-12-25",
-   "check": true
-  },
-  {
-   "show": "2026-0160-las-vegas-n1",
-   "moment": "jk-sings-arirang",
-   "url": "https://www.youtube.com/watch?v=UVRIT1nFLcA",
-   "credit": "YouTube fancam · Body to Body",
-   "found": "2026-12-25",
-   "check": true
-  },
-  {
    "show": "2026-0155-stanford-n3",
    "moment": "hobi-mic-drop-intro",
    "url": "https://www.youtube.com/watch?v=oQ-ZsZVXJZ8",
@@ -3209,6 +3193,16 @@
    "show": "2026-0190-busan-n2",
    "moment": "who-says-dj-spin-that",
    "url": "https://www.youtube.com/watch?v=wNJhJKJd7e8"
+  },
+  {
+   "show": "2026-0160-las-vegas-n1",
+   "moment": "jimin-hip-rolls",
+   "url": "https://www.youtube.com/watch?v=-RMHSasvwFU"
+  },
+  {
+   "show": "2026-0160-las-vegas-n1",
+   "moment": "jk-sings-arirang",
+   "url": "https://www.youtube.com/watch?v=UVRIT1nFLcA"
   }
  ],
  "finderLastRun": {
