@@ -2214,43 +2214,24 @@
   },
   {
    "show": "2026-0155-stanford-n3",
-   "moment": "hobi-mic-drop-intro",
-   "url": "https://www.youtube.com/watch?v=oQ-ZsZVXJZ8",
-   "credit": "YouTube fancam · MIC Drop",
-   "found": "2026-12-25",
-   "check": true
-  },
-  {
-   "show": "2026-0155-stanford-n3",
-   "moment": "jimin-hip-rolls",
-   "url": "https://www.youtube.com/watch?v=oQ-ZsZVXJZ8",
-   "credit": "YouTube fancam · 2.0",
-   "found": "2026-12-25",
-   "check": true
-  },
-  {
-   "show": "2026-0155-stanford-n3",
    "moment": "swim-wave",
    "url": "https://www.youtube.com/watch?v=rANfmAr7Bm8",
    "credit": "YouTube fancam · SWIM (Jimin focus)",
-   "found": "2026-12-25",
-   "check": true
+   "found": "2026-12-25"
   },
   {
    "show": "2026-0155-stanford-n3",
    "moment": "jk-sings-arirang",
    "url": "https://www.youtube.com/watch?v=qJCJyZDqYVw",
    "credit": "YouTube fancam · Body to Body",
-   "found": "2026-12-25",
-   "check": true
+   "found": "2026-12-25"
   },
   {
    "show": "2026-0155-stanford-n3",
    "moment": "who-says-dj-spin-that",
    "url": "https://www.youtube.com/watch?v=U3ZXBiyCYZU",
    "credit": "YouTube fancam · Surprise song: No More Dream",
-   "found": "2026-12-25",
-   "check": true
+   "found": "2026-12-25"
   },
   {
    "show": "2026-0150-stanford-n2",
@@ -3203,6 +3184,16 @@
    "show": "2026-0160-las-vegas-n1",
    "moment": "jk-sings-arirang",
    "url": "https://www.youtube.com/watch?v=UVRIT1nFLcA"
+  },
+  {
+   "show": "2026-0155-stanford-n3",
+   "moment": "hobi-mic-drop-intro",
+   "url": "https://www.youtube.com/watch?v=oQ-ZsZVXJZ8"
+  },
+  {
+   "show": "2026-0155-stanford-n3",
+   "moment": "jimin-hip-rolls",
+   "url": "https://www.youtube.com/watch?v=oQ-ZsZVXJZ8"
   }
  ],
  "finderLastRun": {
