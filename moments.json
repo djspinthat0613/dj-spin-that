@@ -2235,43 +2235,10 @@
   },
   {
    "show": "2026-0150-stanford-n2",
-   "moment": "jimin-hip-rolls",
-   "url": "https://www.youtube.com/watch?v=UFpcZ7WjjwI",
-   "credit": "YouTube fancam · 2.0",
-   "found": "2026-12-25",
-   "check": true
-  },
-  {
-   "show": "2026-0150-stanford-n2",
-   "moment": "butter-trio",
-   "url": "https://www.youtube.com/watch?v=3wSFe6CDLS0",
-   "credit": "YouTube fancam · Butter",
-   "found": "2026-12-25",
-   "check": true
-  },
-  {
-   "show": "2026-0150-stanford-n2",
-   "moment": "dynamite-dance-break",
-   "url": "https://www.youtube.com/watch?v=3wSFe6CDLS0",
-   "credit": "YouTube fancam · Dynamite",
-   "found": "2026-12-25",
-   "check": true
-  },
-  {
-   "show": "2026-0150-stanford-n2",
-   "moment": "who-says-dj-spin-that",
-   "url": "https://www.youtube.com/watch?v=4J_DwZMWQWo",
-   "credit": "YouTube fancam · Surprise songs: Dope + Blood Sweat & Tears",
-   "found": "2026-12-25",
-   "check": true
-  },
-  {
-   "show": "2026-0150-stanford-n2",
    "moment": "into-the-sun-adlibs",
    "url": "https://www.youtube.com/watch?v=bAoEEeKY5V4",
    "credit": "YouTube fancam · Into the Sun",
-   "found": "2026-12-25",
-   "check": true
+   "found": "2026-12-25"
   },
   {
    "show": "2026-0140-stanford-n1",
@@ -3202,6 +3169,26 @@
    "show": "2026-0155-stanford-n3",
    "moment": "jimin-hip-rolls",
    "url": "https://www.youtube.com/watch?v=oQ-ZsZVXJZ8"
+  },
+  {
+   "show": "2026-0150-stanford-n2",
+   "moment": "jimin-hip-rolls",
+   "url": "https://www.youtube.com/watch?v=UFpcZ7WjjwI"
+  },
+  {
+   "show": "2026-0150-stanford-n2",
+   "moment": "butter-trio",
+   "url": "https://www.youtube.com/watch?v=3wSFe6CDLS0"
+  },
+  {
+   "show": "2026-0150-stanford-n2",
+   "moment": "dynamite-dance-break",
+   "url": "https://www.youtube.com/watch?v=3wSFe6CDLS0"
+  },
+  {
+   "show": "2026-0150-stanford-n2",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=4J_DwZMWQWo"
   }
  ],
  "finderLastRun": {
