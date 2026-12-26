@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-26",
  "shows": [
   {
    "city": "Goyang",
@@ -2095,9 +2095,29 @@
    "date": "2026-12-26",
    "disputed": false,
    "night": "Night 1",
+   "notes": {
+    "If I Ruled the World": "Tour debut: the first time If I Ruled the World was played on the ARIRANG tour.",
+    "Save Me": "Its fourth play on the ARIRANG tour, after Tokyo Night 1, London Night 2 and Santiago Night 1."
+   },
    "order": 650,
-   "songs": [],
-   "status": "upcoming",
+   "songs": [
+    {
+     "album": "O!RUL8,2?",
+     "title": "If I Ruled the World",
+     "unit": "OT7",
+     "year": 2013
+    },
+    {
+     "album": "The Most Beautiful Moment in Life: Young Forever",
+     "title": "Save Me",
+     "unit": "OT7",
+     "year": 2016
+    }
+   ],
+   "sources": [
+    "Reported live by the site owner (Dec 26, 2026)"
+   ],
+   "status": "played",
    "tentative": false,
    "venue": "Gelora Bung Karno Main Stadium",
    "id": "2026-0650-jakarta-n1"
