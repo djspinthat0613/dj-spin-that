@@ -234,7 +234,9 @@ function xmLinks(s){const q=encodeURIComponent,full=`${s.who==="OT7"?"BTS":s.who
   return `<div class="xm-links">${h}</div>`}
 function xmSongLi(s){return `<li class="xm-song"><span class="t">${esc(s.t)}</span><span class="m">${esc(s.who)} · ${s.yr}${s.note?" · "+esc(s.note):""}${s.st||s.perf?"":` · <em>only on ${s.id?"YouTube &amp; ":""}SoundCloud</em>`}</span>${xmLinks(s)}</li>`}
 function holidayLayers(day){const H=document.documentElement;if(day<7)return;
-  const xmas=day===24||day===25,santa=day>=14&&day<=25,after=day>=26;
+  const xmas=day===24||day===25,OFF=Date.UTC(2026,11,26,6)-Date.now(),gone=OFF<=0&&new Date().getFullYear()===2026&&!/holDate=/.test(location.href),santa=day>=14&&day<=25&&!gone,after=day>=26;
+  /* 2026: Santa leaves at 8 PM Hawaii time on Christmas Day, even on a page that's already open */
+  if(OFF>0&&OFF<864e5)setTimeout(()=>H.classList.remove("xm-santa"),OFF);
   H.classList.add("xm-tree");if(santa)H.classList.add("xm-santa");if(xmas)H.classList.add("xm-xmas");
   const chip=document.getElementById("xmChip"),sleeps=25-day;
   const cnt=document.getElementById("xmCount");

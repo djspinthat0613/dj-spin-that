@@ -3891,7 +3891,9 @@ function xmLinks(s){const q=encodeURIComponent,full=`${s.who==="OT7"?"BTS":s.who
   return `<div class="xm-links">${h}</div>`}
 function xmSongLi(s){return `<li class="xm-song"><span class="t">${esc(s.t)}</span><span class="m">${esc(s.who)} · ${s.yr}${s.note?" · "+esc(s.note):""}${s.st||s.perf?"":` · <em>only on YouTube &amp; SoundCloud</em>`}</span>${xmLinks(s)}</li>`}
 function holidayLayers(day){const H=document.documentElement;if(day<7)return;
-  const xmas=day===24||day===25,santa=day>=14&&day<=25,after=day>=26;
+  const xmas=day===24||day===25,OFF=Date.UTC(2026,11,26,6)-Date.now(),gone=OFF<=0&&new Date().getFullYear()===2026&&!/holDate=/.test(location.href),santa=day>=14&&day<=25&&!gone,after=day>=26;
+  /* 2026: Santa leaves at 8 PM Hawaii time on Christmas Day, even on a page that's already open */
+  if(OFF>0&&OFF<864e5)setTimeout(()=>H.classList.remove("xm-santa"),OFF);
   H.classList.add("xm-tree");if(santa){H.classList.add("xm-santa");const sc=()=>H.classList.toggle("xm-scrolled",scrollY>120);addEventListener("scroll",sc,{passive:true});sc()}if(xmas)H.classList.add("xm-xmas");
   const chip=document.getElementById("xmChip"),sleeps=25-day;
   const cnt=document.getElementById("xmCount");
@@ -4671,7 +4673,7 @@ fetch("streams.json?v="+Date.now().toString(36).slice(0,-4),{cache:"no-cache"}).
 /* ---------- Mirror ball on the front page (from launch to Jan 7, 2027; bottom left until Dec 25): opens newyear.html ---------- */
 (function(){let hd=(location.href.match(/holDate=(\d{4}-\d{2}-\d{2})/)||[])[1];if(!hd)try{hd=sessionStorage.getItem("holDate")}catch(_){}
   const now=()=>/^\d{4}-\d{2}-\d{2}$/.test(hd||"")?+new Date(hd+"T12:00:00"):Date.now();
-  const FROM=+new Date(2026,11,22),SWAP=+new Date(2026,11,26),TO=+new Date(2027,0,8),SEOUL=Date.UTC(2026,11,31,15),MINE=+new Date(2027,0,1),H=document.documentElement,a=document.getElementById("nyBallGo");
+  const FROM=+new Date(2026,11,22),SWAP=Math.min(+new Date(2026,11,26),Date.UTC(2026,11,26,6)),TO=+new Date(2027,0,8),SEOUL=Date.UTC(2026,11,31,15),MINE=+new Date(2027,0,1),H=document.documentElement,a=document.getElementById("nyBallGo");
   if(now()<FROM||now()>=TO||!window.discoBall)return;H.classList.add("ny-ball");H.classList.toggle("ny-left",now()<SWAP);
   const cv=a.querySelector("canvas"),x=cv.getContext("2d"),lb=a.querySelector("span"),calm=matchMedia("(prefers-reduced-motion: reduce)").matches;cv.width=264;cv.height=300;
   const label=()=>{const t=now();H.classList.toggle("ny-left",t<SWAP);const nx=t<SEOUL?["Seoul",SEOUL]:t<MINE?["You",MINE]:null,s=nx?Math.ceil((nx[1]-t)/1000):0;
