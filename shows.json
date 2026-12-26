@@ -2093,7 +2093,7 @@
    "city": "Jakarta",
    "country": "Indonesia",
    "date": "2026-12-26",
-   "disputed": true,
+   "disputed": false,
    "night": "Night 1",
    "notes": {
     "If I Ruled the World": "Tour debut: the first time If I Ruled the World was played on the ARIRANG tour.",
@@ -2115,7 +2115,8 @@
     }
    ],
    "sources": [
-    "Reported live by the site owner (Dec 26, 2026)"
+    "Reported live by the site owner (Dec 26, 2026)",
+    "https://www.medcom.id/hiburan/konserphoria/Dkq1zxZk-bts-bawakan-lagu-kejutan-if-i-ruled-the-world-dan-save-me"
    ],
    "status": "played",
    "tentative": false,
