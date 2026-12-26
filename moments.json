@@ -2418,8 +2418,7 @@
    "moment": "who-says-dj-spin-that",
    "url": "https://www.youtube.com/shorts/Qos9lxqy63c",
    "credit": "YouTube fancam · Surprise song: Outro: Wings",
-   "found": "2026-12-26",
-   "check": true
+   "found": "2026-12-26"
   },
   {
    "show": "2026-0080-tampa-n3",
@@ -2442,16 +2441,7 @@
    "moment": "who-says-dj-spin-that",
    "url": "https://www.youtube.com/shorts/Dx2HZ9QaH7Y",
    "credit": "YouTube fancam · Surprise song: Life Goes On",
-   "found": "2026-12-26",
-   "check": true
-  },
-  {
-   "show": "2026-0080-tampa-n3",
-   "moment": "into-the-sun-adlibs",
-   "url": "https://www.youtube.com/watch?v=YYNY_SkPric",
-   "credit": "YouTube fancam · Into the Sun",
-   "found": "2026-12-26",
-   "check": true
+   "found": "2026-12-26"
   }
  ],
  "featured": [],
@@ -3368,6 +3358,11 @@
    "show": "2026-0155-stanford-n3",
    "moment": "hobi-mic-drop-intro",
    "url": "https://www.youtube.com/watch?v=YDsZeZK9_s0"
+  },
+  {
+   "show": "2026-0080-tampa-n3",
+   "moment": "into-the-sun-adlibs",
+   "url": "https://www.youtube.com/watch?v=YYNY_SkPric"
   }
  ],
  "finderLastRun": {
