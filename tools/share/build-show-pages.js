@@ -118,7 +118,7 @@ ${FOOT}</body></html>
  // preview images for the Remix and Moments pages
  if(ALL||!fs.existsSync(path.join(ROOT,'og-remix.jpg')))await shot(path.join(ROOT,'og-remix.jpg'),{kick:'BTS ARIRANG Tour · ARMY edition',city:'Remix the set',night:'Move any song · add one of your own',songs:['Your song','after Butter?'],note:'Spin the 2 surprise songs too'});
  if(ALL||!fs.existsSync(path.join(ROOT,'og-moments.jpg'))){let m=[];try{m=JSON.parse(fs.readFileSync(path.join(ROOT,'moments.json'),'utf8')).moments.map(x=>x.label)}catch(e){}
-  await shot(path.join(ROOT,'og-moments.jpg'),{kick:'BTS ARIRANG Tour · fancams',city:'Tour scrapbook',night:'The moments ARMY waits for, city by city',songs:m.slice(0,3).length?['Hooligan outfits','The monitor spin']:['Every show','every moment'],note:'Send your fancam'})}
+  await shot(path.join(ROOT,'og-moments.jpg'),{kick:'BTS ARIRANG Tour · fancams',city:'Journal: Arirang',night:'The moments ARMY waits for, city by city',songs:m.slice(0,3).length?['Hooligan outfits','The monitor spin']:['Every show','every moment'],note:'Send your fancam'})}
 
  // sitemap + robots
  const urls=[[`${SITE}/`,today,'daily','1.0'],[`${SITE}/s/`,today,'daily','0.9'],[`${SITE}/remix.html`,today,'weekly','0.7'],[`${SITE}/mixtape.html`,today,'weekly','0.7'],[`${SITE}/newyear.html`,today,'weekly','0.7'],[`${SITE}/bsides.html`,today,'weekly','0.7'],[`${SITE}/moments.html`,today,'weekly','0.7'],[`${SITE}/played/`,today,'daily','0.8'],...played.map(s=>[`${SITE}/s/${slugOf(s)}.html`,s.date,'monthly','0.8'])];

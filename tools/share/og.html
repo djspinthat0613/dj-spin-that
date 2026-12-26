@@ -27,7 +27,7 @@ html,body{width:1200px;height:630px;overflow:hidden;background:#0c0a12;color:#ff
 <div class="foot"><span class="url">djspinthat.net</span><span class="note" id="note"></span></div>
 </div>
 <script>
-window.fill=function(d){
+window.fill=function(d){document.querySelector(".city").style.marginTop=/[\u00C0-\u017F]/.test(d.city||"")?"32px":"";
  document.getElementById('kick').textContent=d.kick;
  document.getElementById('city').innerHTML=d.city.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))+'<small>'+d.night.replace(/[&<>]/g,'')+'</small>';
  const s=document.getElementById('songs');s.innerHTML=d.songs.map(t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))).join('<span class="x">×</span>');
