@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kilo Kai">
+<meta name="theme-color" content="#0f5f8f">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="apple-touch-icon.png">
+<title>Kilo Kai</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(#0f5f8f,#0b2545);color:#fff;font:700 24px/1.4 ui-rounded,system-ui,-apple-system,sans-serif;text-align:center}
+main{width:100%;max-width:560px}
+img{width:140px;border-radius:32px}
+h1{font-size:44px;margin:14px 0 6px}
+label{display:block;margin-bottom:14px}
+input,button{width:100%;font:inherit;font-size:26px;border-radius:18px;padding:18px;min-height:72px;border:4px solid #ffc94a}
+input{background:#fff;color:#12324a;text-align:center}
+button{margin-top:14px;background:#ffc94a;color:#12324a;font-weight:800}
+input:focus-visible,button:focus-visible{outline:5px solid #fff;outline-offset:3px}
+#msg{min-height:70px;margin:16px 0 0}
+</style>
+</head>
+<body>
+<main>
+<img src="apple-touch-icon.png" alt="">
+<h1>Kilo Kai</h1>
+<form id="f" hidden>
+<label for="w">Type the secret words</label>
+<input id="w" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
+<button id="go">Dive in</button>
+</form>
+<p id="msg" role="status">Opening…</p>
+</main>
+<script>
+(function(){
+  var ITER=600000, f=document.getElementById('f'), w=document.getElementById('w'), msg=document.getElementById('msg'), file;
+  function idb(mode, fn){ return new Promise(function(ok,no){ var r=indexedDB.open('kilokai-lock',1);
+    r.onupgradeneeded=function(){ r.result.createObjectStore('k'); }; r.onerror=function(){ no(r.error); };
+    r.onsuccess=function(){ var t=r.result.transaction('k',mode), q=fn(t.objectStore('k')); t.oncomplete=function(){ r.result.close(); ok(q.result); }; t.onerror=t.onabort=function(){ no(t.error); }; }; }); }
+  function load(){ return file || (file=fetch('game.bin',{cache:'no-cache'}).then(function(r){ if(!r.ok) throw new Error('net'); return r.arrayBuffer(); }).catch(function(e){ file=null; e.net=true; throw e; })); }
+  function clean(s){ return s.toLowerCase().replace(/[^a-z]+/g,' ').trim(); }
+  function derive(s, salt){ return crypto.subtle.importKey('raw', new TextEncoder().encode(clean(s)), 'PBKDF2', false, ['deriveKey'])
+    .then(function(k){ return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:salt,iterations:ITER}, k, {name:'AES-GCM',length:256}, false, ['decrypt']); }); }
+  function unlock(key, b){ return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(16,28)}, key, b.slice(28)).then(function(p){ return new TextDecoder().decode(p); }); }
+  function show(html){ document.open(); document.write(html); document.close(); }
+  function ask(t){ f.hidden=false; msg.textContent=t||''; w.focus(); }
+  f.addEventListener('submit', function(e){ e.preventDefault(); msg.textContent='Checking…';
+    load().then(function(b){ return derive(w.value, b.slice(0,16)).then(function(key){ return unlock(key,b).then(function(html){
+      return idb('readwrite',function(s){ return s.put(key,'key'); }).catch(function(){}).then(function(){ show(html); }); }); }); })
+    .catch(function(x){ ask(x.net ? 'No internet. Check the Wi-Fi and try again.' : 'Those words didn\u2019t match. Check the spelling and try again.'); }); });
+  load().then(function(b){ return idb('readonly',function(s){ return s.get('key'); }).then(function(k){ if(!k) throw 0; return unlock(k,b); }); })
+    .then(show, function(x){ ask(x && x.net ? 'No internet. Check the Wi-Fi and try again.' : ''); });
+})();
+</script>
+</body>
+</html>
