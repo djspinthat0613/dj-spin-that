@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "about": "Moments to watch for at every ARIRANG show, in concert order (live moments and all-night ones last). Moments with top: true show on every show; the rest sit under More moments. Moments with special: true (fireworks) only show in a show's Only at this show card, when that show has a clip for them. Add a clip to clips: show = the show id from shows.json, moment = a moment id below, url = link to the fan's own post, credit = their handle, first = true if it happened for the first time at that show. check = true marks a new find the owner hasn't looked at yet.",
  "moments": [
   {
@@ -2211,6 +2211,158 @@
    "url": "https://www.youtube.com/watch?v=IjCK9lTMp6s",
    "credit": "@powdrrrpuff on YouTube · Surprise song: Black Swan",
    "found": "2026-12-24"
+  },
+  {
+   "show": "2026-0160-las-vegas-n1",
+   "moment": "jimin-hip-rolls",
+   "url": "https://www.youtube.com/watch?v=-RMHSasvwFU",
+   "credit": "YouTube fancam · 2.0",
+   "found": "2026-12-25",
+   "check": true
+  },
+  {
+   "show": "2026-0160-las-vegas-n1",
+   "moment": "jk-sings-arirang",
+   "url": "https://www.youtube.com/watch?v=UVRIT1nFLcA",
+   "credit": "YouTube fancam · Body to Body",
+   "found": "2026-12-25",
+   "check": true
+  },
+  {
+   "show": "2026-0155-stanford-n3",
+   "moment": "hobi-mic-drop-intro",
+   "url": "https://www.youtube.com/watch?v=oQ-ZsZVXJZ8",
+   "credit": "YouTube fancam · MIC Drop",
+   "found": "2026-12-25",
+   "check": true
+  },
+  {
+   "show": "2026-0155-stanford-n3",
+   "moment": "jimin-hip-rolls",
+   "url": "https://www.youtube.com/watch?v=oQ-ZsZVXJZ8",
+   "credit": "YouTube fancam · 2.0",
+   "found": "2026-12-25",
+   "check": true
+  },
+  {
+   "show": "2026-0155-stanford-n3",
+   "moment": "swim-wave",
+   "url": "https://www.youtube.com/watch?v=rANfmAr7Bm8",
+   "credit": "YouTube fancam · SWIM (Jimin focus)",
+   "found": "2026-12-25",
+   "check": true
+  },
+  {
+   "show": "2026-0155-stanford-n3",
+   "moment": "jk-sings-arirang",
+   "url": "https://www.youtube.com/watch?v=qJCJyZDqYVw",
+   "credit": "YouTube fancam · Body to Body",
+   "found": "2026-12-25",
+   "check": true
+  },
+  {
+   "show": "2026-0155-stanford-n3",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=U3ZXBiyCYZU",
+   "credit": "YouTube fancam · Surprise song: No More Dream",
+   "found": "2026-12-25",
+   "check": true
+  },
+  {
+   "show": "2026-0150-stanford-n2",
+   "moment": "jimin-hip-rolls",
+   "url": "https://www.youtube.com/watch?v=UFpcZ7WjjwI",
+   "credit": "YouTube fancam · 2.0",
+   "found": "2026-12-25",
+   "check": true
+  },
+  {
+   "show": "2026-0150-stanford-n2",
+   "moment": "butter-trio",
+   "url": "https://www.youtube.com/watch?v=3wSFe6CDLS0",
+   "credit": "YouTube fancam · Butter",
+   "found": "2026-12-25",
+   "check": true
+  },
+  {
+   "show": "2026-0150-stanford-n2",
+   "moment": "dynamite-dance-break",
+   "url": "https://www.youtube.com/watch?v=3wSFe6CDLS0",
+   "credit": "YouTube fancam · Dynamite",
+   "found": "2026-12-25",
+   "check": true
+  },
+  {
+   "show": "2026-0150-stanford-n2",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=4J_DwZMWQWo",
+   "credit": "YouTube fancam · Surprise songs: Dope + Blood Sweat & Tears",
+   "found": "2026-12-25",
+   "check": true
+  },
+  {
+   "show": "2026-0150-stanford-n2",
+   "moment": "into-the-sun-adlibs",
+   "url": "https://www.youtube.com/watch?v=bAoEEeKY5V4",
+   "credit": "YouTube fancam · Into the Sun",
+   "found": "2026-12-25",
+   "check": true
+  },
+  {
+   "show": "2026-0140-stanford-n1",
+   "moment": "swim-wave",
+   "url": "https://www.youtube.com/watch?v=ga2h0gJsoIo",
+   "credit": "YouTube fancam · SWIM",
+   "found": "2026-12-25",
+   "check": true
+  },
+  {
+   "show": "2026-0140-stanford-n1",
+   "moment": "jk-sings-arirang",
+   "url": "https://www.youtube.com/watch?v=LY1GRZg7SJE",
+   "credit": "YouTube fancam · Body to Body",
+   "found": "2026-12-25",
+   "check": true
+  },
+  {
+   "show": "2026-0140-stanford-n1",
+   "moment": "butter-trio",
+   "url": "https://www.youtube.com/watch?v=4j7-9AjmTiU",
+   "credit": "YouTube fancam · Butter",
+   "found": "2026-12-25",
+   "check": true
+  },
+  {
+   "show": "2026-0140-stanford-n1",
+   "moment": "dynamite-dance-break",
+   "url": "https://www.youtube.com/watch?v=w752GX0XCfM",
+   "credit": "YouTube fancam · Dynamite",
+   "found": "2026-12-25",
+   "check": true
+  },
+  {
+   "show": "2026-0130-mexico-city-n3",
+   "moment": "dynamite-dance-break",
+   "url": "https://www.youtube.com/watch?v=TTNJ0T_RBMI",
+   "credit": "YouTube fancam · Dynamite",
+   "found": "2026-12-25",
+   "check": true
+  },
+  {
+   "show": "2026-0130-mexico-city-n3",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=I3MmsP0vfBM",
+   "credit": "YouTube fancam · Surprise song: Spring Day",
+   "found": "2026-12-25",
+   "check": true
+  },
+  {
+   "show": "2026-0130-mexico-city-n3",
+   "moment": "into-the-sun-adlibs",
+   "url": "https://www.youtube.com/watch?v=HbYczKrKhfw",
+   "credit": "YouTube fancam · Into the Sun",
+   "found": "2026-12-25",
+   "check": true
   }
  ],
  "featured": [],
@@ -2455,7 +2607,7 @@
   "2026-0620-singapore-n2": "2026-12-22",
   "2026-0630-singapore-n3": "2026-12-23",
   "2026-0300-baltimore-n1": "2026-12-21",
-  "2026-0640-singapore-n4": "2026-12-24",
+  "2026-0640-singapore-n4": "2026-12-25",
   "2026-0292-east-rutherford-n1": "2026-12-22",
   "2026-0294-east-rutherford-n2": "2026-12-22",
   "2026-0280-paris-n1": "2026-12-22",
@@ -2474,7 +2626,12 @@
   "2026-0180-busan-n1": "2026-12-24",
   "2026-0176-las-vegas-n4": "2026-12-24",
   "2026-0175-las-vegas-n3": "2026-12-24",
-  "2026-0170-las-vegas-n2": "2026-12-24"
+  "2026-0170-las-vegas-n2": "2026-12-24",
+  "2026-0160-las-vegas-n1": "2026-12-25",
+  "2026-0155-stanford-n3": "2026-12-25",
+  "2026-0150-stanford-n2": "2026-12-25",
+  "2026-0140-stanford-n1": "2026-12-25",
+  "2026-0130-mexico-city-n3": "2026-12-25"
  },
  "about_rejected": "rejected: clips the owner reviewed and removed. Never add these again (same show + moment + url).",
  "rejected": [
@@ -3055,8 +3212,8 @@
   }
  ],
  "finderLastRun": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "mode": "full",
-  "added": 11
+  "added": 19
  }
 }
