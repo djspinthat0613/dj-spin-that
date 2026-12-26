@@ -2378,40 +2378,35 @@
    "moment": "hobi-mic-drop-intro",
    "url": "https://www.youtube.com/watch?v=zTAwx3GTp8o",
    "credit": "YouTube fancam · MIC Drop",
-   "found": "2026-12-26",
-   "check": true
+   "found": "2026-12-26"
   },
   {
    "show": "2026-0120-mexico-city-n2",
    "moment": "dynamite-dance-break",
    "url": "https://www.youtube.com/watch?v=dqFniCRhSaI",
    "credit": "YouTube fancam · Dynamite",
-   "found": "2026-12-26",
-   "check": true
+   "found": "2026-12-26"
   },
   {
    "show": "2026-0120-mexico-city-n2",
    "moment": "jk-sings-arirang",
    "url": "https://www.youtube.com/watch?v=Vd-gR77bXDQ",
    "credit": "YouTube fancam · Body to Body",
-   "found": "2026-12-26",
-   "check": true
+   "found": "2026-12-26"
   },
   {
    "show": "2026-0120-mexico-city-n2",
    "moment": "jimin-hip-rolls",
    "url": "https://www.youtube.com/watch?v=qtmQEEMqeeA",
    "credit": "YouTube fancam · 2.0",
-   "found": "2026-12-26",
-   "check": true
+   "found": "2026-12-26"
   },
   {
    "show": "2026-0110-mexico-city-n1",
    "moment": "who-says-dj-spin-that",
    "url": "https://www.youtube.com/watch?v=TX7zxzc_qi0",
    "credit": "YouTube fancam · Surprise songs: Boy In Luv + So What",
-   "found": "2026-12-26",
-   "check": true
+   "found": "2026-12-26"
   },
   {
    "show": "2026-0090-el-paso-n1",
@@ -2419,22 +2414,6 @@
    "url": "https://www.youtube.com/shorts/Qos9lxqy63c",
    "credit": "YouTube fancam · Surprise song: Outro: Wings",
    "found": "2026-12-26"
-  },
-  {
-   "show": "2026-0080-tampa-n3",
-   "moment": "butter-trio",
-   "url": "https://www.youtube.com/watch?v=ngtUZjp-bBw",
-   "credit": "YouTube fancam · Butter + Dynamite",
-   "found": "2026-12-26",
-   "check": true
-  },
-  {
-   "show": "2026-0080-tampa-n3",
-   "moment": "dynamite-dance-break",
-   "url": "https://www.youtube.com/watch?v=ngtUZjp-bBw",
-   "credit": "YouTube fancam · Butter + Dynamite",
-   "found": "2026-12-26",
-   "check": true
   },
   {
    "show": "2026-0080-tampa-n3",
@@ -2448,8 +2427,7 @@
    "moment": "into-the-sun-adlibs",
    "url": "https://www.youtube.com/watch?v=5GfSOD5On4Y",
    "credit": "YouTube fancam · Please + Into the Sun",
-   "found": "2026-12-26",
-   "check": true
+   "found": "2026-12-26"
   }
  ],
  "featured": [],
@@ -3371,6 +3349,16 @@
    "show": "2026-0080-tampa-n3",
    "moment": "into-the-sun-adlibs",
    "url": "https://www.youtube.com/watch?v=YYNY_SkPric"
+  },
+  {
+   "show": "2026-0080-tampa-n3",
+   "moment": "butter-trio",
+   "url": "https://www.youtube.com/watch?v=ngtUZjp-bBw"
+  },
+  {
+   "show": "2026-0080-tampa-n3",
+   "moment": "dynamite-dance-break",
+   "url": "https://www.youtube.com/watch?v=ngtUZjp-bBw"
   }
  ],
  "finderLastRun": {
