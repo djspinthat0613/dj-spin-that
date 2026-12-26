@@ -56,6 +56,11 @@ h1{font-size:clamp(44px,11vw,76px);margin:8px 0}header p{margin:0;font-size:20px
 select,textarea{width:100%;min-height:56px;padding:12px 14px;border-radius:14px;border:2px solid #a98bd8;background:#100a18;color:#fff;font:400 20px/1.4 Geist,system-ui,sans-serif}
 .spin{padding:22px}.spin h2{font-size:28px}.spin p{margin:10px 0 16px;font-size:20px}.spin .btn{width:100%}
 .btn{text-align:center}
+.thanks{padding:22px}.thanks h2{font-size:28px}.thanks p{margin:12px 0 0;font-size:20px}.names{overflow-wrap:anywhere}
+.friends{margin-bottom:36px}.friends h2{font-size:30px}.lead{margin:10px 0 14px;font-size:20px}
+.palgrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}
+.pal{background:#1e142b;border-radius:20px;overflow:hidden}.tape{height:22px;background:repeating-linear-gradient(-45deg,#ffd84d 0 18px,#100a18 18px 36px)}
+.palin{padding:20px;display:grid;gap:12px}.pal h3{font-size:25px;color:#ffd84d;overflow-wrap:anywhere}.pal p{margin:0;font-size:20px}
 /* shelves */
 .shelf{margin-bottom:36px}.shelf h2{font-size:30px;margin-bottom:14px}
 .new{display:inline-block;vertical-align:middle;margin-left:10px;padding:5px 12px;border-radius:99px;background:#ffd84d;color:#1c1024;font:700 18px Geist,system-ui,sans-serif}
@@ -78,12 +83,18 @@ footer{text-align:center;font-size:17px;color:#d6cae6;padding:10px 16px 40px}
 <h2 class="pick" id="pick">Pick your member</h2>
 <div id="who" role="group" aria-labelledby="pick"></div>
 <div id="shelves"></div>
+<section class="friends" id="friends"><h2>Meme friends</h2><p class="lead">Friends who make BTS memes with us. Each one gets her own spot.</p>
+<div class="palgrid"><article class="pal"><div class="tape" aria-hidden="true"></div><div class="palin"><h3>@gofilipinaflow</h3><p><b>Under construction.</b> Her memes are on the way.</p><a class="btn" href="https://www.threads.com/@gofilipinaflow" target="_blank" rel="noopener">Follow her on Threads</a></div></article>
+<article class="pal"><div class="tape" aria-hidden="true"></div><div class="palin"><h3>@positivefeelings.borahae</h3><p><b>Under construction.</b> Her memes are on the way.</p><a class="btn" href="https://www.threads.com/@positivefeelings.borahae" target="_blank" rel="noopener">Follow her on Threads</a></div></article></div></section>
 <details class="box" id="request"><summary>Request a B-Side</summary>
 <div class="form"><label for="rWho">Who is it for?</label><select id="rWho"><option>OT7</option><option>RM</option><option>Jin</option><option>SUGA</option><option>J-Hope</option><option>Jimin</option><option>V</option><option>Jung Kook</option></select>
 <label for="rWhat">What’s the moment or meme?</label><textarea id="rWhat" rows="4" maxlength="500" placeholder="Tell us the moment, and paste a link if you have one"></textarea>
 <a class="btn save" id="rDm" href="https://ig.me/m/djspinthat0613" target="_blank" rel="noopener">Copy it and DM us on Instagram</a>
 <a class="btn" id="rMail" href="mailto:djspinthat0613@gmail.com" target="_blank" rel="noopener">Email it</a>
 <p class="msg" id="rMsg" role="status"></p><p class="cr">If you know who filmed the clip, tell us so we can credit them.</p></div></details>
+<section class="box thanks"><h2>Thank you</h2>
+<p><b>Clips and photos on this page</b></p><p class="names">@fellypuff22, @mikhathv73, @bities.bangtan, @min_febri23, @__.xiexie, aorukana, JJooSG93, House of Army and Hot Ones</p>
+<p>Go give them a follow. Did we miss you? Tag us @djspinthat0613.</p></section>
 <section class="box spin"><h2>Like any of these?</h2><p>Give the DJ a spin. It helps keep the site running, and it’s totally optional.</p><a class="btn save" data-kofi="bsides" href="https://ko-fi.com/djspinthat0613" target="_blank" rel="noopener">Give the DJ a spin on Ko-fi</a></section>
 </main>
 <footer>Fan-made by djspinthat.net. Not affiliated with BTS, HYBE or BIGHIT MUSIC.</footer>
@@ -266,11 +277,11 @@ function list(){
 }
 const resting=i=>`<button id="back">Close</button><article class="item"><img class="nap" src="${i.poster}" alt=""><div class="in"><h2>Back in the crate</h2><p class="cr">“${i.title}” is taking a break. It returns ${BACK[i.shelf]}.</p></div></article>`;
 function show(){
- const i=open(),o=$('#one');if(i)tab=i.gif?'gifs':'sides';
+ const i=open(),o=$('#one');if(location.hash==='#friends')setTimeout(()=>$('#friends').scrollIntoView(),60);if(i)tab=i.gif?'gifs':'sides';
  o.hidden=!i;o.innerHTML=i?rests(i)?resting(i):big(i):'';list();
  if(i&&!rests(i)){get(i).catch(()=>{});if(i.video)get(i,i.video).catch(()=>{})} // ready before the tap, so iPhone allows the share menu
 }
-addEventListener('hashchange',()=>{show();scrollTo(0,open()?$('#one').offsetTop-12:lastY)});show();
+addEventListener('hashchange',()=>{show();if(location.hash!=='#friends')scrollTo(0,open()?$('#one').offsetTop-12:lastY)});show();
 const ask=()=>`B-Side request for ${$('#rWho').value}: ${$('#rWhat').value.trim()}`;
 const fill=()=>$('#rMail').href='mailto:djspinthat0613@gmail.com?subject='+encodeURIComponent('B-Side request: '+$('#rWho').value)+'&body='+encodeURIComponent(ask());
 $('#rWho').onchange=$('#rWhat').oninput=()=>{fill();$('#rMsg').textContent=''};fill();
