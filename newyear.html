@@ -47,6 +47,12 @@ footer{border-top:2px solid var(--rule);padding-top:20px;font-size:17px;color:va
 #ten.on{display:grid;place-content:center;justify-items:center;position:fixed;inset:0;z-index:9;background:rgba(5,5,6,.9);pointer-events:none;text-align:center}#ten{display:none}
 #ten b{font:700 min(70vw,56vh)/.95 var(--sans);letter-spacing:-.06em;font-variant-numeric:tabular-nums}#ten span{font:700 28px/1.3 var(--sans);color:var(--gold)}
 #sky{display:none;position:fixed;inset:0;width:100%;height:100%;z-index:8;pointer-events:none}#sky.on{display:block}
+#ring{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 40px;align-items:center}#bell{appearance:none;background:none;border:0;padding:0;cursor:pointer;width:100%;max-width:420px;margin:0 auto;border-radius:16px;-webkit-tap-highlight-color:transparent}#bell svg{display:block;width:100%;height:auto;overflow:visible}
+#ring .n{font:700 clamp(30px,7vw,40px)/1.15 var(--sans);letter-spacing:-.02em;color:var(--gold);margin:4px 0 18px;font-variant-numeric:tabular-nums}#ring .row{display:flex;flex-wrap:wrap;gap:12px}#ring .btn{background:none;cursor:pointer;width:auto;min-width:0}
+#waves ellipse{opacity:0;transform-box:fill-box;transform-origin:center}#bellBody{transform-origin:252px 40px}#log{transform-origin:73px -160px}
+@media(prefers-reduced-motion:no-preference){.hit #log{animation:logHit .62s cubic-bezier(.4,0,.5,1)}.hit #bellBody{animation:bellSway 1.7s .16s ease-out}.hit #waves ellipse{animation:wave 1.5s .16s ease-out}.hit #waves ellipse+ellipse{animation-delay:.42s}}
+@keyframes logHit{0%{transform:rotate(0)}26%{transform:rotate(-3deg)}100%{transform:rotate(0)}}@keyframes bellSway{0%{transform:rotate(0)}12%{transform:rotate(-1.6deg)}35%{transform:rotate(1.1deg)}60%{transform:rotate(-.6deg)}100%{transform:rotate(0)}}@keyframes wave{0%{opacity:.9;transform:scale(.92)}100%{opacity:0;transform:scale(1.5)}}
+#sun .btn{background:none;cursor:pointer}@media(min-width:760px){#ring{grid-template-columns:minmax(0,1fr) minmax(0,420px)}}
 @media(min-width:760px){#mix{grid-template-columns:minmax(0,1fr) auto}.btn{min-width:300px}}
 @media(max-width:759px){.btn{width:100%}}
 </style>
@@ -58,6 +64,17 @@ footer{border-top:2px solid var(--rule);padding-top:20px;font-size:17px;color:va
 <div class="hero"><h1 id="h">Count down to 2027</h1><p class="lead" id="p"></p></div>
 <div class="clocks"><div class="clock" id="a"><h2>Midnight in Seoul</h2><div class="body"></div><p class="when"></p></div><div class="clock" id="b"><h2>Your midnight</h2><div class="body"></div><p class="when"></p></div></div>
 <div class="play"><button class="btn" id="boom" type="button" data-t="fireworks">Set off fireworks</button><button class="btn" id="hold" type="button">Pause the sky</button></div>
+<section id="ring"><div><h2>Ring the bell 33 times</h2><p>In Seoul, the big Bosingak bell is rung 33 times at midnight to bring in the new year. Tap this one to ring in 2027 with all seven.</p><p class="n" id="ringN" role="status">0 of 33</p><div class="row"><button class="btn" id="mute" type="button" aria-pressed="false">Turn sound off</button><button class="btn" id="again" type="button" hidden>Ring it again</button></div></div><button id="bell" type="button" aria-label="Ring the bell"><svg id="bellArt" viewBox="0 0 400 380" aria-hidden="true"><defs><linearGradient id="bz" x1="0" x2="1"><stop offset="0" stop-color="#2c3a34"/><stop offset=".22" stop-color="#6f8a78"/><stop offset=".42" stop-color="#a9bfa6"/><stop offset=".7" stop-color="#55705f"/><stop offset="1" stop-color="#1e2925"/></linearGradient><linearGradient id="wd" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#b98455"/><stop offset=".5" stop-color="#8a5a35"/><stop offset="1" stop-color="#4f301b"/></linearGradient></defs>
+<rect width="400" height="27" rx="3" fill="url(#wd)"/><path d="M0 29H400" stroke="#2f7d6b" stroke-width="5"/><g fill="#d6574a"><path d="M20 24h26v9H20zM354 24h26v9h-26z"/></g>
+<g id="waves" fill="none" stroke="#e6c577" stroke-width="3"><ellipse cx="252" cy="212" rx="112" ry="122"/><ellipse cx="252" cy="212" rx="112" ry="122"/></g>
+<g id="bellBody"><path d="M238 30v30M266 30v30" stroke="#c9b27a" stroke-width="5"/><path d="M226 84c-4-26 12-34 26-34s30 8 26 34" fill="none" stroke="url(#bz)" stroke-width="13" stroke-linecap="round"/><path d="M264 80V52h15v28z" fill="url(#bz)"/>
+<path d="M182 104c4-20 34-27 70-27s66 7 70 27c12 50 25 116 20 206-1 14-8 22-20 25-42 9-98 9-140 0-12-3-19-11-20-25-5-90 8-156 20-206z" fill="url(#bz)"/>
+<path d="M180 110c40 12 104 12 144 0l4 18c-44 13-108 13-152 0z" fill="#17211d" opacity=".45"/><path d="M161 302c48 15 134 15 182 0l-1 22c-50 14-130 14-180 0z" fill="#17211d" opacity=".45"/>
+<g fill="none" stroke="#d8dfba" stroke-width="2" opacity=".75"><path d="M180 110c40 12 104 12 144 0M176 128c44 13 108 13 152 0M161 302c48 15 134 15 182 0M162 324c50 14 130 14 180 0"/><path d="M190 142l44 6v46l-51-6zM314 142l-44 6v46l51-6z"/></g>
+<g fill="#d8dfba" opacity=".8" id="studs"></g>
+<g transform="translate(252 246)" fill="none" stroke="#e6d69a" stroke-width="2.5"><circle r="27"/><circle r="9" fill="#e6d69a"/><g id="petal"></g></g></g>
+<g id="log"><path d="M34 30L46 236M112 30L100 236" stroke="#c9b27a" stroke-width="4"/><rect x="4" y="230" width="134" height="32" rx="7" fill="url(#wd)"/><path d="M40 230v32M106 230v32" stroke="#e6c577" stroke-width="6"/><ellipse cx="138" cy="246" rx="7" ry="16" fill="#d9a873"/></g></svg></button></section>
+<section id="sun"><h2>First sunrise of 2027</h2><p id="sunP"></p><p class="when" id="sunW"></p><button class="btn" id="sunGo" type="button" data-t="sunrise" hidden>Watch the sunrise</button></section>
 <section id="mik"><h2>Mikrokosmos to #1</h2><p id="mikP"></p><div class="body" style="max-width:480px"></div><p class="when"></p><a class="btn" href="https://mikrokosmos27.carrd.co" target="_blank" rel="noopener" data-t="mikrokosmos">See the ARMY project</a><a class="btn" href="https://www.youtube.com/watch?v=FVOFycytFDE" target="_blank" rel="noopener" data-t="mikrokosmos-stage">Watch the 2019 space stage</a></section>
 <section id="ago" hidden><h2>One year ago tonight</h2><p>With 12 minutes left in 2025, all seven went live on Weverse and counted down to midnight in Korea with us. It was their first New Year's greeting as seven since the army.</p><p>Their handwritten postcards had just reached ARMY with a date on them: March 20, 2026. On January 1, BIGHIT made the comeback official.</p><a class="btn" href="https://weverse.io/bts/live/0-168276423" target="_blank" rel="noopener" data-t="replay">Watch the replay on Weverse</a></section>
 <section id="wv" hidden><h2>Will they go live again?</h2><p>We don't know. If they do, it'll be on Weverse, so it's worth a look.</p><a class="btn" href="https://weverse.io/bts" target="_blank" rel="noopener" data-t="weverse">Check Weverse</a></section>
@@ -84,6 +101,28 @@ let shift=0,timer=0,shown={},done={};
 const sky=nySky({room:$("room"),stars:$("stars"),front:$("sky"),calm,show:()=>parseInt(getComputedStyle(document.documentElement).getPropertyValue("--show"))});
 const hold=v=>{sky.pause(v);$("hold").textContent=v?"Play the sky":"Pause the sky"};
 $("boom").onclick=()=>{hold(false);sky.party();if(scrollY>120)scrollTo({top:0,behavior:"smooth"})};$("hold").onclick=()=>hold(!sky.paused());
+/* ---------- ring the bell: 33 rings, like Bosingak in Seoul. The sound is made here, no audio file ---------- */
+{const bell=$("bell"),art=$("bellArt"),N=33;let n=0,mute=false,ac=null,out=null,live=[];
+let st="";for(const[x0,y0,dx]of[[200,158,11],[282,158,11]])for(let r=0;r<3;r++)for(let c=0;c<3;c++)st+=`<circle cx="${x0+c*dx}" cy="${y0+r*12}" r="3.2"/>`;$("studs").innerHTML=st;
+$("petal").innerHTML=Array.from({length:8},(_,i)=>`<ellipse cx="0" cy="-18" rx="6" ry="8.5" transform="rotate(${i*45})"/>`).join("");
+function toll(){if(mute)return;try{ac=ac||new(window.AudioContext||webkitAudioContext)();if(ac.state==="suspended")ac.resume();
+  if(!out){out=ac.createDynamicsCompressor();out.connect(ac.destination)}
+  const t=ac.currentTime+.16,g=ac.createGain();g.gain.value=.5;g.connect(out);live.push(g);if(live.length>4){const o=live.shift();o.gain.setTargetAtTime(0,ac.currentTime,.15)}
+  /* pairs of close notes beat against each other, which gives a big bronze bell its slow "wah" */
+  for(const[f,v,d]of[[131,.5,6],[132.3,.45,6],[199,.3,4.5],[263,.34,4],[264.8,.28,4],[352,.2,2.8],[447,.15,2],[598,.09,1.2],[811,.06,.7]]){const o=ac.createOscillator(),a=ac.createGain();o.frequency.value=f;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(v,t+.008);a.gain.exponentialRampToValueAtTime(.0004,t+d);o.connect(a);a.connect(g);o.start(t);o.stop(t+d+.05)}
+}catch(e){}}
+const say=()=>{$("ringN").textContent=n<N?`${n} of ${N}`:now()>=Math.min(SEOUL,MINE)?"All 33. Happy New Year, ARMY":"All 33. You're ready for midnight";$("again").hidden=n<N};
+bell.onclick=()=>{if(n>=N)n=0;n++;art.classList.remove("hit");void art.getBoundingClientRect();art.classList.add("hit");toll();say();if(n===1)track("bell/start");if(n===N){track("bell/33");sky.finale()}};
+$("again").onclick=()=>{n=0;say();bell.focus({preventScroll:true})};
+$("mute").onclick=()=>{mute=!mute;$("mute").textContent=mute?"Turn sound on":"Turn sound off";if(mute)live.splice(0).forEach(g=>g.gain.setTargetAtTime(0,ac.currentTime,.05))};}
+/* ---------- first sunrise: 7:47 AM on Jan 1 in Seoul. The sky follows it for real, and the button plays it in half a minute ---------- */
+const SUN=SEOUL+467*MIN;let showing=0;
+function realDawn(t){if(MINE>SUN-75*MIN&&MINE<SUN+150*MIN)return 0; /* their own midnight falls then: keep the night sky */
+  const u=(t-SUN)/MIN;return u<-75||u>135?0:u<60?(u+75)/135:u<105?1:1-(u-105)/30}
+function playSun(){const me=++showing;hold(false);scrollTo({top:0,behavior:calm.matches?"auto":"smooth"});
+  if(calm.matches){sky.dawn(.85);setTimeout(()=>{if(me===showing){showing=0;tick()}},15000);return}
+  const t0=performance.now();(function f(n){if(me!==showing)return;const s=(n-t0)/1000;if(s>30){showing=0;tick();return}sky.dawn(s<18?Math.max(0,s/18):s<25?1:Math.max(realDawn(now()),1-(s-25)/5));requestAnimationFrame(f)})(t0)}
+$("sunGo").onclick=playSun;
 const now=()=>Date.now()+shift,put=(k,el,h)=>{if(shown[k]!==h){shown[k]=h;el.innerHTML=h}};
 const parts=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60]};
 function clock(k,at,t,msg){const el=$(k).querySelector(".body");if(t>=at){put(k,el,`<p class="in">${msg}</p>`);return}const[d,h,m,s]=parts(at-t);
@@ -99,6 +138,9 @@ function tick(){clearTimeout(timer);const t=now(),s=t>=SEOUL,m=t>=MINE,big=(k,v)
   $("mik").hidden=t>=+new Date(YEAR,0,3);clock("mik",MIK,t,"It's time. Buy it on iTunes now");
   put("mp",$("mikP"),t>=MIK?"ARMY everywhere is buying Mikrokosmos on iTunes to start 2027 at #1 worldwide.":"ARMY everywhere is buying Mikrokosmos on iTunes at the same moment, to start 2027 at #1 worldwide. Wait for the clock, so it all counts together.");
   put("mw",$("mik").querySelector(".when"),t>=MIK?"":"For you, that's "+new Date(MIK).toLocaleString("en-US",{weekday:"long",month:"long",day:"numeric",hour:"numeric",minute:"2-digit"}));
+  if(!showing)sky.dawn(realDawn(t));$("sunGo").hidden=!s;
+  put("sp",$("sunP"),t>=SUN?"The sun is up on 2027 in Seoul. Make a wish, the way many people there do.":"In Korea, many people get up early on January 1 to watch the first sunrise and make a wish. In Seoul, it comes up at 7:47 AM."+(s?"":" Come back after Seoul's midnight to watch it in the sky above."));
+  put("sw",$("sunW"),t>=SUN?"":"For you, that's "+new Date(SUN).toLocaleString("en-US",{weekday:"long",month:"long",day:"numeric",hour:"numeric",minute:"2-digit"}));
   $("wv").hidden=!(t>=SEOUL-DAY&&t<Math.max(SEOUL,MINE));$("ago").hidden=!(t>=SEOUL-12*MIN&&t<+new Date(YEAR,0,2));
   const n=[["in Seoul",SEOUL],["for you",MINE]].find(a=>a[1]>t&&a[1]-t<=1e4);$("ten").classList.toggle("on",!!n);if(n)put("t",$("ten"),`<b>${Math.ceil((n[1]-t)/1000)}</b><span>to 2027 ${SAME?"in Seoul and for you":n[0]}</span>`);
   midnight("s",SEOUL,t);if(!SAME)midnight("m",MINE,t);timer=setTimeout(tick,1005-now()%1000)}

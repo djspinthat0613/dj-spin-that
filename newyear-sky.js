@@ -40,7 +40,7 @@ function ball(r){const p=[];for(let i=0;i<N;i++){const y=1-2*(i+.5)/N;p.push([i*
 
 window.nySky=function(o){
   const room=o.room,x=room.getContext("2d"),sx=o.stars.getContext("2d"),fx=o.front.getContext("2d"),calm=o.calm;
-  let W=0,SH=0,HH=0,R=1,back=null,tw=[],F=[],box={},still=false,last=0,T=0,partyT=0,nextShell=1.5;
+  let W=0,SH=0,HH=0,R=1,back=null,city=null,dawn=0,tw=[],F=[],box={},still=false,last=0,T=0,partyT=0,nextShell=1.5;
   const near=shells(),big=shells();
   const HOLD=7.5,MOVE=3.2,STEP=HOLD+MOVE,NAMES=["year","ball","dipper","heart"],COL={year:"#ffc23d",ball:"#fff1cf",dipper:"#8fb6ff",heart:"#a45cff"};
   /* the still parts (sky glow, far stars, skyline) are drawn once per size */
@@ -49,7 +49,7 @@ window.nySky=function(o){
     back=document.createElement("canvas");back.width=room.width;back.height=room.height;const b=back.getContext("2d");b.scale(R,R);
     let g=b.createLinearGradient(0,0,0,SH);g.addColorStop(0,"#07060d");g.addColorStop(.55,"#150f2b");g.addColorStop(.86,"#3a2250");g.addColorStop(1,"#5e3557");b.fillStyle=g;b.fillRect(0,0,W,SH);
     for(let i=0;i<W*SH/1500;i++){b.globalAlpha=(.25+.6*seed(i+7))*(1-Math.pow(seed(i*3+2),2)*.75);b.fillStyle=seed(i+5)>.8?"#ffe9b0":"#fff";b.beginPath();b.arc(seed(i)*W,Math.pow(seed(i*3+2),1.25)*SH*.82,.5+seed(i+9)*.8,0,7);b.fill()}b.globalAlpha=1;
-    skyline(b);
+    city=document.createElement("canvas");city.width=room.width;city.height=room.height;const c=city.getContext("2d");c.scale(R,R);skyline(c);
     tw=[];for(let i=0;i<Math.min(46,W/14);i++)tw.push([seed(i+300)*W,seed(i+400)*SH*.66,3+seed(i+500)*6,seed(i+600)*TAU,.5+seed(i+700)*1.1]);
     /* faint stars all the way down the page */
     const VH=Math.max(innerHeight,screen.height||0);o.stars.width=W*R;o.stars.height=VH*R;o.stars.style.height=VH+"px";sx.setTransform(R,0,0,R,0,0);sx.fillStyle="#fff";for(let i=0;i<W*VH/5200;i++){sx.globalAlpha=.12+.33*seed(i+41);sx.beginPath();sx.arc(seed(i+11)*W,seed(i*5+3)*VH,.5+seed(i+21)*.7,0,7);sx.fill()}
@@ -62,23 +62,30 @@ window.nySky=function(o){
     for(let layer=0;layer<2;layer++){let px=-8,i=layer*200;while(px<W){const w=(14+seed(i+1)*26)*u,h=(layer?12+seed(i+2)*30:20+seed(i+2)*44)*u*(Math.abs(px-nx)<70*u?.45:1);b.fillStyle=layer?"#0d0818":"#1a1030";b.fillRect(px,base-h,w+1,h);
       for(let yy=base-h+5;yy<base-4;yy+=6*u)for(let xx=px+4;xx<px+w-3;xx+=5.5*u)if(seed(xx*3.1+yy*7.7+i)>.62){b.globalAlpha=.35+.5*seed(xx+yy);b.fillStyle=seed(xx*yy)>.75?"#d9b3ff":"#ffd98a";b.fillRect(xx,yy,1.8,2.2)}b.globalAlpha=1;px+=w+(layer?seed(i+3)*8*u:0);i+=3}}}
   function pos(name,i,t){const p=F[name][i];if(name!=="ball")return[p[0],p[1],p[2]||1];const a=p[0]+t*.45,z=Math.cos(a);const flash=Math.pow(Math.max(0,Math.sin(a*1+p[1]*.09+.6)),14);return[Math.sin(a)*p[2],p[1],(z>0?.42+.4*z:.1)+flash*.9*(z>0)]}
-  function drones(t,frozen){const n=Math.floor(t/STEP),u=t-n*STEP,A=NAMES[n%4],B=NAMES[(n+1)%4],m=frozen?0:Math.max(0,(u-HOLD)/MOVE),s=dot(COL[A]),s2=dot(COL[B]);
+  function drones(t,frozen,nite=1){const n=Math.floor(t/STEP),u=t-n*STEP,A=NAMES[n%4],B=NAMES[(n+1)%4],m=frozen?0:Math.max(0,(u-HOLD)/MOVE),s=dot(COL[A]),s2=dot(COL[B]);
     const rise=frozen?1:Math.min(1,T/2.6),z0=Math.max(8,Math.min(13,box.h/16));x.globalCompositeOperation="lighter";
     for(let i=0;i<N;i++){const a=pos(A,i,t);let px=a[0],py=a[1],v=a[2],sp=s;
       if(m>0){const d=seed(i+50)*.3,k=Math.min(1,Math.max(0,(m-d)/.7)),e=k*k*(3-2*k),b=pos(B,i,t),lift=Math.sin(e*Math.PI)*(seed(i)-.5)*box.h*.4;px+=(b[0]-px)*e;py+=(b[1]-py)*e+lift;v=(v+(b[2]-v)*e)*(1-.35*Math.sin(e*Math.PI));if(e>.5)sp=s2}
       if(rise<1){const k=Math.min(1,Math.max(0,(rise-seed(i+80)*.35)/.65)),e=1-Math.pow(1-k,3);py=(SH-box.cy)*(1-e)+py*e;v*=e}
-      const q=z0*(.75+.35*Math.min(1.4,v));px+=box.cx+Math.sin(t*1.1+i)*.7;py+=box.cy+Math.cos(t*.9+i*1.7)*.7;x.globalAlpha=Math.min(1,v);x.drawImage(sp,px-q/2,py-q/2,q,q)}
+      const q=z0*(.75+.35*Math.min(1.4,v));px+=box.cx+Math.sin(t*1.1+i)*.7;py+=box.cy+Math.cos(t*.9+i*1.7)*.7;x.globalAlpha=Math.min(1,v)*nite;x.drawImage(sp,px-q/2,py-q/2,q,q)}
     x.globalCompositeOperation="source-over";x.globalAlpha=1;return m}
+  /* first sunrise: dawn 0 = night, about .5 = sun at the rooftops, 1 = golden morning */
+  function sunrise(){const d=dawn,mix=(a,cols)=>{const g=x.createLinearGradient(0,0,0,SH);cols.forEach((c,i)=>g.addColorStop(i/(cols.length-1),c));x.globalAlpha=Math.max(0,Math.min(1,a));x.fillStyle=g;x.fillRect(0,0,W,SH)};
+    mix(d*2.4,["#1b1a45","#4a2c6b","#b0476f","#ff8a4f"]);mix((d-.42)*1.9,["#4f78bd","#a9a3c9","#ffc18f","#ffe0a3"]);
+    const s=Math.max(0,(d-.3)/.7),r=Math.min(46,W*.085),cx=W*.36,cy=SH+r-s*(SH*.5+r);if(s>0){x.globalAlpha=Math.min(1,s*2.5);x.globalCompositeOperation="lighter";
+      let g=x.createRadialGradient(cx,cy,r*.5,cx,cy,r*6);g.addColorStop(0,"rgba(255,206,120,.85)");g.addColorStop(.3,"rgba(255,150,80,.32)");g.addColorStop(1,"rgba(255,120,70,0)");x.fillStyle=g;x.fillRect(0,0,W,SH);
+      x.globalCompositeOperation="source-over";g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,"#fffbe8");g.addColorStop(.75,"#ffe9a8");g.addColorStop(1,"#ffcf6b");x.fillStyle=g;x.beginPath();x.arc(cx,cy,r,0,7);x.fill()}
+    x.globalAlpha=1}
   function shoot(kind){/* keep to the sides so the drone picture stays readable */const side=rnd()<.5?rnd()*.24:.76+rnd()*.24;near.launch(W*side,SH-20,SH*(.18+rnd()*.34),Math.min(W,900)*(.13+rnd()*.09)+30,kind)}
-  function paint(){x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,room.width,room.height);x.drawImage(back,0,0);x.setTransform(R,0,0,R,0,0);
-    for(const s of tw){const k=calm.matches?.6:.35+.65*Math.pow(.5+.5*Math.sin(T*s[4]+s[3]),2),z=s[2];x.globalAlpha=k;x.fillStyle="#fff";x.beginPath();x.moveTo(s[0],s[1]-z);x.quadraticCurveTo(s[0],s[1],s[0]+z,s[1]);x.quadraticCurveTo(s[0],s[1],s[0],s[1]+z);x.quadraticCurveTo(s[0],s[1],s[0]-z,s[1]);x.quadraticCurveTo(s[0],s[1],s[0],s[1]-z);x.fill()}x.globalAlpha=1;
-    near.draw(x,partyT>0?1:.8);drones(T,calm.matches);
+  function paint(){x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,room.width,room.height);x.drawImage(back,0,0);x.setTransform(R,0,0,R,0,0);if(dawn>0){x.save();x.beginPath();x.rect(0,0,W,SH);x.clip();sunrise();x.restore()}x.drawImage(city,0,0,W,HH);const nite=Math.max(0,1-dawn*2.4);
+    for(const s of tw){const k=calm.matches?.6:.35+.65*Math.pow(.5+.5*Math.sin(T*s[4]+s[3]),2),z=s[2];x.globalAlpha=k*nite;x.fillStyle="#fff";x.beginPath();x.moveTo(s[0],s[1]-z);x.quadraticCurveTo(s[0],s[1],s[0]+z,s[1]);x.quadraticCurveTo(s[0],s[1],s[0],s[1]+z);x.quadraticCurveTo(s[0],s[1],s[0]-z,s[1]);x.quadraticCurveTo(s[0],s[1],s[0],s[1]-z);x.fill()}x.globalAlpha=1;
+    near.draw(x,partyT>0?1:.8);if(nite>0)drones(T,calm.matches,nite);
     /* the river: the sky again, upside down and squashed, fading out under the title */
     const rh=110;x.save();x.globalAlpha=.5;x.translate(0,SH);x.scale(1,-1);x.drawImage(room,0,(SH-rh*2.4)*R,W*R,rh*2.4*R,0,-rh,W,rh);x.restore();
     const g=x.createLinearGradient(0,SH,0,SH+rh);g.addColorStop(0,"rgba(11,10,13,.35)");g.addColorStop(.5,"rgba(11,10,13,.86)");g.addColorStop(1,"#0b0a0d");x.fillStyle=g;x.fillRect(0,SH,W,rh+1);
     x.globalCompositeOperation="destination-out";const f=x.createLinearGradient(0,SH+rh-20,0,HH);f.addColorStop(0,"rgba(0,0,0,0)");f.addColorStop(1,"#000");x.fillStyle=f;x.fillRect(0,SH+rh-20,W,HH);x.globalCompositeOperation="source-over"}
   function loop(n){requestAnimationFrame(loop);if(document.hidden||calm.matches||still||scrollY>HH||n-last<15)return;const dt=Math.min(.05,(n-last)/1000);last=n;step(dt);paint()}
-  function step(dt){T+=dt;partyT-=dt;nextShell-=dt;if(nextShell<=0){if(partyT>0){shoot();nextShell=.42+rnd()*.2}else{shoot();nextShell=2.6+rnd()*2.4}}near.step(dt)}
+  function step(dt){T+=dt;partyT-=dt;nextShell-=dt;if(nextShell<=0){if(partyT>0){shoot();nextShell=.42+rnd()*.2}else{if(dawn<.2)shoot();nextShell=2.6+rnd()*2.4}}near.step(dt)}
   /* midnight: about 20 seconds of fireworks in front of the whole page */
   let run=0;
   function finale(){const me=++run;T=0;if(calm.matches)return;const w=innerWidth,h=innerHeight,cv=o.front;cv.width=w*R;cv.height=h*R;fx.setTransform(R,0,0,R,0,0);cv.classList.add("on");let t0=performance.now(),l=t0,next=t0;
@@ -90,5 +97,6 @@ window.nySky=function(o){
   if(document.fonts)document.fonts.load('800 100px Geist',"2027").then(size,()=>{});
   calm.addEventListener&&calm.addEventListener("change",paint);
   return{finale,stop(){run++;o.front.classList.remove("on")},party(){partyT=5;nextShell=0},pause(v){still=v},paused:()=>still,
+    dawn(v){v=Math.max(0,Math.min(1,v));if(v===dawn)return;dawn=v;if(calm.matches||still)paint()},
     /* testing only: jump the show to a moment */ seek(s){while(T<s)step(1/30);paint()}}};
 })();
