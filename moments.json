@@ -2277,22 +2277,6 @@
    "check": true
   },
   {
-   "show": "2026-0130-mexico-city-n3",
-   "moment": "who-says-dj-spin-that",
-   "url": "https://www.youtube.com/watch?v=I3MmsP0vfBM",
-   "credit": "YouTube fancam · Surprise song: Spring Day",
-   "found": "2026-12-25",
-   "check": true
-  },
-  {
-   "show": "2026-0130-mexico-city-n3",
-   "moment": "into-the-sun-adlibs",
-   "url": "https://www.youtube.com/watch?v=HbYczKrKhfw",
-   "credit": "YouTube fancam · Into the Sun",
-   "found": "2026-12-25",
-   "check": true
-  },
-  {
    "show": "2026-0155-stanford-n3",
    "moment": "hobi-mic-drop-intro",
    "url": "https://www.youtube.com/watch?v=YDsZeZK9_s0",
@@ -3193,6 +3177,16 @@
    "show": "2026-0150-stanford-n2",
    "moment": "who-says-dj-spin-that",
    "url": "https://www.youtube.com/watch?v=4J_DwZMWQWo"
+  },
+  {
+   "show": "2026-0130-mexico-city-n3",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=I3MmsP0vfBM"
+  },
+  {
+   "show": "2026-0130-mexico-city-n3",
+   "moment": "into-the-sun-adlibs",
+   "url": "https://www.youtube.com/watch?v=HbYczKrKhfw"
   }
  ],
  "finderLastRun": {
