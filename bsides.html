@@ -38,9 +38,9 @@ h1{font-size:clamp(44px,11vw,76px);margin:8px 0}header p{margin:0;font-size:20px
 #back{margin-bottom:14px}
 /* member buttons */
 .pick{font-size:24px;margin-bottom:12px}
-#who{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
-#who button{min-height:52px;padding:8px 18px}
-#who button[aria-pressed=true]{background:#fff;border-color:#fff;color:#1c1024}
+#who,.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+#who button,.chips button{min-height:52px;padding:8px 18px}
+#who button[aria-pressed=true],.chips button[aria-pressed=true]{background:#fff;border-color:#fff;color:#1c1024}
 #tabs{display:grid;grid-template-columns:repeat(3,auto);gap:8px;margin-bottom:26px}
 #tabs button{min-height:64px;font-size:22px;padding:8px}#tabs button[aria-pressed=true]{background:#ffd84d;border-color:#ffd84d;color:#1c1024}
 .all,.wide{width:100%;margin-top:14px}.wide+.msg{margin-top:10px;overflow-wrap:anywhere}
@@ -59,7 +59,7 @@ select,textarea{width:100%;min-height:56px;padding:12px 14px;border-radius:14px;
 .note{padding:22px}.note h2{font-size:28px}.note p{margin:10px 0 0;font-size:20px;overflow-wrap:anywhere}
 .ty{padding:0 22px 22px}.thanks p{margin:12px 0 0;font-size:20px}.names{overflow-wrap:anywhere}
 .friends{margin-bottom:36px}.friends h2{font-size:30px}.lead{margin:10px 0 14px;font-size:20px}
-.palgrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}
+.palgrid{display:grid;gap:16px}.chips{margin-bottom:0!important}#ppick{margin:18px 0 12px}#pf .shelf{margin:22px 0 0}#pf .shelf h2{font-size:27px;margin-bottom:12px}#pf .tile{background:#100a18}
 .pal{background:#1e142b;border-radius:20px;overflow:hidden}.tape{height:22px;background:repeating-linear-gradient(-45deg,#ffd84d 0 18px,#100a18 18px 36px)}
 .palin{padding:20px;display:grid;gap:12px}.pal h3{font-size:25px;color:#ffd84d;overflow-wrap:anywhere}.pal p{margin:0;font-size:20px}.soc{display:flex;flex-wrap:wrap;gap:8px}.soc b{flex-basis:100%;font-size:20px}.soc .btn{flex:1 1 auto;padding:10px 8px;font-size:19px}
 /* shelves */
@@ -67,9 +67,10 @@ select,textarea{width:100%;min-height:56px;padding:12px 14px;border-radius:14px;
 .new{display:inline-block;vertical-align:middle;margin-left:10px;padding:5px 12px;border-radius:99px;background:#ffd84d;color:#1c1024;font:700 18px Geist,system-ui,sans-serif}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(min-width:680px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}}
+@media(min-width:900px){.grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}.tile span{font-size:18px;padding:10px}.all,.wide,.spin .btn{width:auto;min-width:300px;display:flex}.soc .btn{flex:0 1 auto;min-width:160px}#tabs{grid-template-columns:repeat(3,220px)}}
 .tile{display:block;background:#1e142b;border-radius:16px;overflow:hidden;color:#fff;text-decoration:none}
 .tile img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#000}
-.tile span{display:block;padding:12px;font-weight:700;font-size:20px;line-height:1.25}
+.tile span{display:block;overflow-wrap:anywhere;padding:12px;font-weight:700;font-size:20px;line-height:1.25}
 .tile[aria-current]{outline:4px solid #ffd84d}
 footer{text-align:center;font-size:17px;color:#d6cae6;padding:10px 16px 40px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -85,8 +86,9 @@ footer{text-align:center;font-size:17px;color:#d6cae6;padding:10px 16px 40px}
 <div id="who" role="group" aria-labelledby="pick"></div>
 <div id="shelves"></div>
 <section class="friends" id="friends" hidden><h2>Meme friends</h2><p class="lead">Friends who make BTS memes with us. Each one gets her own spot.</p>
-<div class="palgrid"><article class="pal"><div class="tape" aria-hidden="true"></div><div class="palin"><h3>@gofilipinaflow</h3><p><b>Under construction.</b> Her memes are on the way.</p><div class="soc"><b>Follow her on</b><a class="btn" href="https://www.threads.com/@gofilipinaflow" target="_blank" rel="noopener" aria-label="Follow @gofilipinaflow on Threads">Threads</a></div></div></article>
-<article class="pal"><div class="tape" aria-hidden="true"></div><div class="palin"><h3>@positivefeelings.borahae</h3><p><b>Under construction.</b> Her memes are on the way.</p><div class="soc"><b>Follow her on</b><a class="btn" href="https://www.instagram.com/positivefeelings.borahae/" target="_blank" rel="noopener" aria-label="Follow @positivefeelings.borahae on Instagram">Instagram</a><a class="btn" href="https://www.tiktok.com/@positivefeelings.borahae" target="_blank" rel="noopener" aria-label="Follow @positivefeelings.borahae on TikTok">TikTok</a><a class="btn" href="https://www.threads.com/@positivefeelings.borahae" target="_blank" rel="noopener" aria-label="Follow @positivefeelings.borahae on Threads">Threads</a></div></div></article></div><button class="wide" data-share="friends">Share this section</button><p class="msg" role="status"></p></section>
+<div class="palgrid"><article class="pal"><div class="palin"><h3>@positivefeelings.borahae</h3><p>All of these memes are hers. Tap one to open it and save it.</p><div class="soc"><b>Follow her on</b><a class="btn" href="https://www.instagram.com/positivefeelings.borahae/" target="_blank" rel="noopener" aria-label="Follow @positivefeelings.borahae on Instagram">Instagram</a><a class="btn" href="https://www.tiktok.com/@positivefeelings.borahae" target="_blank" rel="noopener" aria-label="Follow @positivefeelings.borahae on TikTok">TikTok</a><a class="btn" href="https://www.threads.com/@positivefeelings.borahae" target="_blank" rel="noopener" aria-label="Follow @positivefeelings.borahae on Threads">Threads</a><b>See all her memes</b><a class="btn" href="https://sites.google.com/view/btsmemes/home" target="_blank" rel="noopener">Her site</a><a class="btn" href="https://giphy.com/channel/positivefeelingsborahae" target="_blank" rel="noopener">Her Giphy</a></div><div id="pf"></div></div></article>
+<article class="pal"><div class="tape" aria-hidden="true"></div><div class="palin"><h3>@gofilipinaflow</h3><p><b>Under construction.</b> Her memes are on the way.</p><div class="soc"><b>Follow her on</b><a class="btn" href="https://www.threads.com/@gofilipinaflow" target="_blank" rel="noopener" aria-label="Follow @gofilipinaflow on Threads">Threads</a></div></div></article>
+</div><button class="wide" data-share="friends">Share this section</button><p class="msg" role="status"></p></section>
 <section class="box note"><h2>Yes, you can share these</h2><p>Save and share these anywhere. Please keep the credits on.</p><p>Is something here yours? Tag us @djspinthat0613 and we’ll fix the credit or take it down.</p></section>
 <details class="box" id="request"><summary>Request a B-Side</summary>
 <div class="form"><label for="rWho">Who is it for?</label><select id="rWho"><option>OT7</option><option>RM</option><option>Jin</option><option>SUGA</option><option>J-Hope</option><option>Jimin</option><option>V</option><option>Jung Kook</option></select>
@@ -97,7 +99,7 @@ footer{text-align:center;font-size:17px;color:#d6cae6;padding:10px 16px 40px}
 <details class="box thanks"><summary>Thank you</summary>
 <div class="ty"><p><b>Clips and photos on this page</b></p><p class="names">@fellypuff22, @mikhathv73, @bities.bangtan, @min_febri23, @__.xiexie, aorukana, JJooSG93, House of Army and Hot Ones</p>
 <p>Go give them a follow. Did we miss you? Tag us @djspinthat0613.</p></div></details>
-<section class="box spin"><h2>Like any of these?</h2><p>Give the DJ a spin. It helps keep the site running, and it’s totally optional.</p><a class="btn save" data-kofi="bsides" href="https://ko-fi.com/djspinthat0613" target="_blank" rel="noopener">Give the DJ a spin on Ko-fi</a><button class="wide" data-share="">Share the B-Sides page</button><p class="msg" role="status"></p><button class="wide" data-share="site">Share djspinthat.net</button><p class="msg" role="status"></p></section>
+<section class="box spin"><div id="tip"><h2>Like any of these?</h2><p>Give the DJ a spin. It helps keep the site running, and it’s totally optional.</p><a class="btn save" data-kofi="bsides" href="https://ko-fi.com/djspinthat0613" target="_blank" rel="noopener">Give the DJ a spin on Ko-fi</a></div><button class="wide" data-share="">Share the B-Sides page</button><p class="msg" role="status"></p><button class="wide" data-share="site">Share djspinthat.net</button><p class="msg" role="status"></p></section>
 </main>
 <footer>Fan-made by djspinthat.net. Not affiliated with BTS, HYBE or BIGHIT MUSIC.</footer>
 <script>
@@ -253,11 +255,75 @@ const GIFS=[[2,"hot","Come on, wing! (no words)","Clip: Hot Ones"],
 [262,"butter","Butter 7","Clip: BTS, Butter"],
 [263,"butter","Butter 8","Clip: BTS, Butter"]].map(([n,shelf,title,credit])=>{const f='bsides/gifs/g'+String(n).padStart(3,'0');return{id:'gif-'+n,gif:1,shelf,name:title,title,credit,file:f+'.gif',video:f+'.mp4',poster:f+'.jpg'}});
 ITEMS.push(...GIFS);
+// @positivefeelings.borahae's memes: [number, g for GIF or p for picture, title, 1 if the filmer's name is on it]. Files are bsides/pf/pf##.
+const PF=[
+[24,'g','Gather ’round, ARMY',1],
+[6,'g','Do you know BTS?',1],
+[4,'g','My bias, my wrecker, my problem',0],
+[57,'g','Ten out of ten',0],
+[16,'g','Hello!',0],
+[19,'g','I love you!',1],
+[1,'g','And I’m out',0],
+[3,'g','BTS content vs my to-do list 1',0],
+[30,'g','BTS content vs my to-do list 2',1],
+[9,'g','Enough internet for 5 minutes',0],
+[13,'g','Get out',1],
+[14,'g','Stomp',1],
+[15,'g','Haters hatin’, meanwhile BTS',0],
+[23,'g','Wait a minute',0],
+[29,'g','Stealing your meme',0],
+[32,'g','One of us!',1],
+[35,'g','Posting and reposting',0],
+[37,'g','Really?',0],
+[38,'g','You?',0],
+[40,'g','My last two braincells',1],
+[44,'g','That is correct',0],
+[50,'g','Which ARMY brought you here?',1],
+[52,'g','Yep. Uh huh. Yes.',1],
+[53,'g','Yesssss!',0],
+[56,'g','ㅋㅋㅋㅋㅋ',0],
+[41,'g','Oh no: Jung Kook',0],
+[31,'g','Oh no: RM',0],
+[12,'g','Jimin has a word',1],
+[54,'g','They know',0],
+[48,'g','Me trying to act normal',1],
+[39,'g','Sanity vs thoughts',0],
+[21,'g','Self-respect vs thoughts',1],
+[5,'p','Can I have two? No.',0],
+[47,'p','Touch grass',0],
+[2,'p','ARMY dropped me off here',0],
+[26,'p','I’ll allow it',0],
+[43,'p','Y’all talking about BTS in here?',0],
+[8,'p','Just here to drop off Jimin',0],
+[36,'p','Welcome to the rabbit hole',0],
+[27,'p','Let’s hug',0],
+[7,'p','Double trusfrated',0],
+[18,'p','I cannot',1],
+[22,'p','Staring respectfully',0],
+[25,'p','Impatiently waiting',0],
+[28,'p','I love this post',0],
+[33,'p','Openly judging you',0],
+[34,'p','Please',0],
+[45,'p','The audacity',0],
+[49,'p','What the hell is happening now?',1],
+[51,'p','Why are you like this?',0],
+[55,'p','You’re welcome',1],
+[46,'p','This is fine',0],
+[10,'p','Around. Find out.',0],
+[20,'p','Namjoon, you seeing this?',0],
+[17,'p','Go to the corner',0],
+[42,'p','So many thoughts',0],
+[11,'p','This guy: V',0]].map(([n,k,title,by])=>{const f='bsides/pf/pf'+String(n).padStart(2,'0'),g=k==='g';return{id:'positive-'+n,pal:1,gif:g?1:0,shelf:'pf'+k,name:title,title,credit:'Meme: @positivefeelings.borahae'+(by?`. ${g?'Clip':'Photo'}: name shown on it`:''),file:f+(g?'.gif':'-full.jpg'),video:g?f+'.mp4':'',poster:f+'.jpg'}});
+ITEMS.push(...PF);
+// Who is in each of her memes, from her own file names. R RM, N Jin, S SUGA, H J-Hope, M Jimin, V V, K Jung Kook. Not listed = Group and more.
+const PWHO=[['R','RM'],['N','Jin'],['S','SUGA'],['H','J-Hope'],['M','Jimin'],['V','V'],['K','Jung Kook'],['G','Group and more']],IN={1:'K',2:'NK',5:'HM',6:'M',7:'VK',8:'M',9:'M',10:'SH',11:'V',12:'M',13:'H',14:'RNV',15:'HVK',16:'K',17:'M',18:'M',19:'M',20:'R',25:'V',26:'V',27:'S',28:'M',29:'VK',30:'RM',31:'R',32:'HM',33:'H',34:'S',35:'K',36:'S',37:'K',38:'R',39:'SV',41:'K',42:'S',44:'SK',45:'M',46:'K',47:'V',48:'V',49:'N',50:'H',51:'M',52:'K',53:'R',54:'M',55:'S',57:'R'};
+for(const i of PF)i.in=IN[i.id.slice(9)]||'G';
+let pwho='A';
 const GSHELVES=[['hot','Hot Ones'],['run','Run BTS'],['core','BTS core'],['butter','Butter'],['fan','Fan clips and concerts']];
 // ROTATION. UP: GIF groups showing now. BACK: when each resting group returns.
-const UP=['hot','butter'],UNTIL='January 14',BACK={run:'January 15',core:'January 15',fan:'January 29'};
-const rests=i=>i?.gif&&!UP.includes(i.shelf);
-const FEW=4,more=new Set(); // tiles per shelf before "Show all". more: B-Side shelves opened up
+const UP=['hot','run','butter'],UNTIL='January 14',BACK={core:'January 15',fan:'January 29'};
+const rests=i=>i?.gif&&!i.pal&&!UP.includes(i.shelf);
+const wide=matchMedia("(min-width:900px)"),mid=matchMedia("(min-width:680px)"),few=()=>wide.matches?6:4,more=new Set(); // tiles per shelf before "Show all". more: B-Side shelves opened up
 const LIVE='https://djspinthat.net/bsides.html#';
 const vid=i=>i.file.endsWith('.mp4'),$=s=>document.querySelector(s),blobs={};
 let who='All',grp='all',tab='sides',lastY=0;
@@ -273,23 +339,28 @@ const tiles=(its,now)=>`<div class="grid">${its.map(i=>`<a class="tile" href="#$
 function list(){
  const now=open(),g=tab==='gifs';
  $('#tabs').innerHTML=[['sides','B-Sides'],['gifs','GIFs'],['pals','Friends']].map(([k,t])=>`<button data-tab="${k}" aria-pressed="${k===tab}">${t}</button>`).join('');
- const pals=tab==='pals';$('#friends').hidden=!pals;$('#pick').hidden=$('#who').hidden=$('#shelves').hidden=pals;if(pals)return;
+ const pals=tab==='pals';$('#friends').hidden=!pals;$('#tip').hidden=pals;$('#pick').hidden=$('#who').hidden=$('#shelves').hidden=pals;if(pals){
+  const pfew=wide.matches?6:mid.matches?4:2,first=i=>PWHO.findIndex(([k])=>i.in.includes(k)),pick=PF.filter(i=>pwho==='A'||i.in.includes(pwho)).sort((x,y)=>first(x)-first(y));
+  const box=(t,its,k)=>{const long=k&&its.length>pfew,cut=long&&!more.has(k);return its.length?`<section class="shelf"><h2>${t}</h2>${tiles(cut?its.slice(0,pfew):its,now)}${long?`<button class="all" data-more="${k}">${cut?`Show all ${its.length}`:'Show fewer'}</button>`:''}</section>`:''};
+  $('#pf').innerHTML=`<h2 class="pick" id="ppick">Pick your member</h2><div class="chips" role="group" aria-labelledby="ppick">${[['A','All'],...PWHO].map(([k,t])=>`<button data-pal="${k}" aria-pressed="${k===pwho}">${t}</button>`).join('')}</div>`+(pwho==='A'?PWHO.map(([k,t])=>box(t,PF.filter(i=>first(i)===PWHO.findIndex(p=>p[0]===k)),'pf'+k)).join(''):box(PWHO.find(p=>p[0]===pwho)[1],pick));
+  return}
  $('#pick').textContent=g?'Pick a group':'Pick your member';
  $('#who').innerHTML=g?[['all','All'],...GSHELVES.filter(([k])=>UP.includes(k))].map(([k,t])=>`<button data-grp="${k}" aria-pressed="${k===grp}">${t}</button>`).join(''):WHO.map(w=>`<button data-who="${w}" aria-pressed="${w===who}">${w}</button>`).join('');
  $('#shelves').innerHTML=(g?GSHELVES.filter(([k])=>UP.includes(k)):SHELVES).map(([k,t,fresh])=>{
   if(g&&grp!=='all'&&grp!==k)return'';
   const its=ITEMS.filter(i=>i.shelf===k&&!!i.gif===g&&(g||who==='All'||i.who===who));
-  const long=its.length>FEW&&(g?grp==='all':who==='All'),cut=long&&!more.has(k);
-  return its.length?`<section class="shelf"><h2>${t}${fresh?'<span class="new">New</span>':''}</h2>${tiles(cut?its.slice(0,FEW):its,now)}${long?`<button class="all" ${g?'data-grp':'data-more'}="${k}">${cut?`Show all ${its.length}`:'Show fewer'}</button>`:''}</section>`:'';
+  const long=its.length>few()&&(g?grp==='all':who==='All'),cut=long&&!more.has(k);
+  return its.length?`<section class="shelf"><h2>${t}${fresh?'<span class="new">New</span>':''}</h2>${tiles(cut?its.slice(0,few()):its,now)}${long?`<button class="all" ${g?'data-grp':'data-more'}="${k}">${cut?`Show all ${its.length}`:'Show fewer'}</button>`:''}</section>`:'';
  }).join('')+(g?`<section class="crate"><h2>Resting in the crate</h2><p>New GIFs drop every other Friday. This set is up until ${UNTIL}.</p><ul>${GSHELVES.filter(([k])=>!UP.includes(k)).map(([k,t])=>`<li><b>${t}</b><span>Back ${BACK[k]}</span></li>`).join('')}</ul></section>`:'');
 }
 const resting=i=>`<button id="back">Close</button><article class="item"><img class="nap" src="${i.poster}" alt=""><div class="in"><h2>Back in the crate</h2><p class="cr">“${i.title}” is taking a break. It returns ${BACK[i.shelf]}.</p></div></article>`;
 function show(){
- const i=open(),o=$('#one');if(location.hash==='#friends'){tab='pals';setTimeout(()=>$('#tabs').scrollIntoView(),60)}if(i)tab=i.gif?'gifs':'sides';
+ const i=open(),o=$('#one');if(location.hash==='#friends'){tab='pals';setTimeout(()=>$('#tabs').scrollIntoView(),60)}if(i)tab=i.pal?'pals':i.gif?'gifs':'sides';
  o.hidden=!i;o.innerHTML=i?rests(i)?resting(i):big(i):'';list();
  if(i&&!rests(i)){get(i).catch(()=>{});if(i.video)get(i,i.video).catch(()=>{})} // ready before the tap, so iPhone allows the share menu
 }
 addEventListener('hashchange',()=>{show();if(location.hash!=='#friends')scrollTo(0,open()?$('#one').offsetTop-12:lastY)});show();
+for(const m of[wide,mid])m.addEventListener('change',list);
 const ask=()=>`B-Side request for ${$('#rWho').value}: ${$('#rWhat').value.trim()}`;
 const fill=()=>$('#rMail').href='mailto:djspinthat0613@gmail.com?subject='+encodeURIComponent('B-Side request: '+$('#rWho').value)+'&body='+encodeURIComponent(ask());
 $('#rWho').onchange=$('#rWhat').oninput=()=>{fill();$('#rMsg').textContent=''};fill();
@@ -306,12 +377,13 @@ document.addEventListener('click',async e=>{
  if(b.dataset.share!=null){const h=b.dataset.share;share(h==='site'?'https://djspinthat.net/':h?LIVE+h:LIVE.slice(0,-1),h==='site'?'DJ Spin That':h?'Meme friends on DJ Spin That':'B-Sides by DJ Spin That',t=>b.nextElementSibling.textContent=t);return}
  if(b.dataset.tab){tab=b.dataset.tab;if(open()||location.hash==='#friends')history.replaceState(null,'',location.pathname+location.search);show();$(`[data-tab="${tab}"]`).focus({preventScroll:true});return}
  if(b.dataset.grp){const far=b.className==='all';grp=b.dataset.grp;list();$(`#who [data-grp="${grp}"]`).focus({preventScroll:!far});if(far)$('#pick').scrollIntoView();return}
+ if(b.dataset.pal){pwho=b.dataset.pal;list();$(`[data-pal="${pwho}"]`).focus({preventScroll:true});return}
  if(b.dataset.more){const k=b.dataset.more,shut=more.has(k);shut?more.delete(k):more.add(k);list();const n=$(`[data-more="${k}"]`);n.focus({preventScroll:true});if(shut)n.closest('.shelf').scrollIntoView();return}
  if(b.dataset.who){who=b.dataset.who;list();$(`[data-who="${who}"]`).focus({preventScroll:true});return}
  if(b.id==='back'){location.hash='';return}
  const c=b.closest('.item'),i=ITEMS.find(x=>x.id===c.dataset.id),say=t=>c.querySelector('.msg').textContent=t;
  if(b.className==='share'){share(LIVE+i.id,i.title,say);return}
- const u=b.classList.contains('vid')?i.video:i.file,isV=u.endsWith('.mp4'),name='djspinthat-'+i.id+u.slice(u.lastIndexOf('.'));
+ const u=b.classList.contains('vid')?i.video:i.file,isV=u.endsWith('.mp4'),name=(i.pal?'positivefeelings-borahae-'+i.id.slice(9):'djspinthat-'+i.id)+u.slice(u.lastIndexOf('.'));
  try{
   say('Getting it ready…');
   window.goatcounter?.count?.({path:'bsides-save/'+i.id+(isV&&i.gif?'-video':''),title:'B-Sides save',event:true});
