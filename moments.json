@@ -2668,6 +2668,15 @@
    "label": "If I Ruled the World tour debut",
    "note": "First time on the ARIRANG tour, as a surprise song on Jakarta Night 1",
    "q": "If I Ruled the World"
+  },
+  {
+   "id": "first-yet-to-come",
+   "show": "2026-0660-jakarta-n2",
+   "kind": "first",
+   "emoji": "✨",
+   "label": "Yet To Come tour debut",
+   "note": "First time on the ARIRANG tour, as a surprise song on Jakarta Night 2",
+   "q": "Yet To Come"
   }
  ],
  "about_searched": "fancamSearched: show id -> date the daily fancam finder last searched that show. Shows not listed still need a backfill search.",

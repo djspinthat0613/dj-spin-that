@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "shows": [
   {
    "city": "Goyang",
@@ -2129,9 +2129,32 @@
    "date": "2026-12-27",
    "disputed": false,
    "night": "Night 2",
+   "notes": {
+    "ON": "Its third play on the ARIRANG tour, after El Paso Night 1 and Brussels Night 2.",
+    "Yet To Come": "Tour debut: the first time Yet To Come was played on the ARIRANG tour."
+   },
    "order": 660,
-   "songs": [],
-   "status": "upcoming",
+   "songs": [
+    {
+     "album": "Map of the Soul: 7",
+     "title": "ON",
+     "unit": "OT7",
+     "year": 2020
+    },
+    {
+     "album": "Proof",
+     "title": "Yet To Come",
+     "unit": "OT7",
+     "year": 2022
+    }
+   ],
+   "sources": [
+    "Reported by the site owner (Dec 27, 2026)",
+    "https://www.instagram.com/reel/DhdPUhHhH0R/",
+    "https://www.antaranews.com/berita/5939099/on-dan-yet-to-come-jadi-lagu-kejutan-hari-kedua-konser-bts",
+    "https://investortrust.id/lifestyle/126753/gbk-bergetar-army-dibakar-dua-lagu-kejutan"
+   ],
+   "status": "played",
    "tentative": false,
    "venue": "Gelora Bung Karno Main Stadium",
    "id": "2026-0660-jakarta-n2"
