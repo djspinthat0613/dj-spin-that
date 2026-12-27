@@ -97,7 +97,7 @@ footer{text-align:center;font-size:17px;color:#d6cae6;padding:10px 16px 40px}
 <a class="btn" id="rMail" href="mailto:djspinthat0613@gmail.com" target="_blank" rel="noopener">Email it</a>
 <p class="msg" id="rMsg" role="status"></p><p class="cr">If you know who filmed the clip, tell us so we can credit them.</p></div></details>
 <details class="box thanks"><summary>Thank you</summary>
-<div class="ty"><p><b>Clips and photos on this page</b></p><p class="names">@fellypuff22, @mikhathv73, @bities.bangtan, @min_febri23, @__.xiexie, aorukana, JJooSG93, House of Army and Hot Ones</p>
+<div class="ty"><p><b>Clips and photos on this page</b></p><p class="names">@fellypuff22, @mikhathv73, @bities.bangtan, @min_febri23, @__.xiexie, aorukana, JJooSG93, agusttaeee, House of Army and Hot Ones</p>
 <p>Go give them a follow. Did we miss you? Tag us @djspinthat0613.</p></div></details>
 <section class="box spin"><div id="tip"><h2>Like any of these?</h2><p>Give the DJ a spin. It helps keep the site running, and it’s totally optional.</p><a class="btn save" data-kofi="bsides" href="https://ko-fi.com/djspinthat0613" target="_blank" rel="noopener">Give the DJ a spin on Ko-fi</a></div><button class="wide" data-share="">Share the B-Sides page</button><p class="msg" role="status"></p><button class="wide" data-share="site">Share djspinthat.net</button><p class="msg" role="status"></p></section>
 </main>
@@ -105,7 +105,7 @@ footer{text-align:center;font-size:17px;color:#d6cae6;padding:10px 16px 40px}
 <script>
 {
 // Shelves show in this order. Put the newest first.
-const SHELVES=[['pop','Popping Up',1],['jail','Immediate Jail'],['scream','Hajima and AHHHH'],['wootteo','Jin and Wootteo']];
+const SHELVES=[['wootteo','Jin and Wootteo',1],['pop','Popping Up',1],['jail','Immediate Jail'],['scream','Hajima and AHHHH']];
 const WHO=['All','OT7','RM','Jin','SUGA','J-Hope','Jimin','V','Jung Kook'];
 const pop=(id,who)=>({id:'pop-'+id,shelf:'pop',who,name:who,title:`Popping Up: ${who==='OT7'?'BTS':who}`,secs:13,credit:'Clip: @fellypuff22 on TikTok. Drawing: name shown on the card'});
 const S={shelf:'jail',who:'SUGA'},A={shelf:'scream',who:'SUGA'},W={shelf:'wootteo',who:'Jin'};
@@ -125,6 +125,11 @@ const ITEMS=[
  {...A,id:'calm-down',title:'Calm down, my daughter',secs:8,credit:'Clip: House of Army'},
  {...A,id:'shibal',title:'Shhiibballlll',secs:15,credit:'Clip: @bities.bangtan on TikTok'},
  {...A,id:'ahhhh',title:'AHHHH!!',secs:16,credit:'Clip: @min_febri23 on Instagram'},
+ {...W,id:'jin-harder',name:'Why does it get harder?',title:'Jin and Wootteo: But why does it get harder?',secs:38,credit:'Clip: agusttaeee, name shown on the clip'},
+ {...W,id:'jin-yummy',name:'MM YUMMY',title:'Jin and Wootteo: MM YUMMY',secs:13,credit:'Clip: maker unknown. Is it yours? Tag us @djspinthat0613'},
+ {...W,id:'jin-yummy-long',name:'MM YUMMY, long',title:'Jin and Wootteo: MM YUMMY, long',secs:24,credit:'Clip: maker unknown. Is it yours? Tag us @djspinthat0613'},
+ {...W,id:'jin-yemmy',name:'MMMM YEMMY',title:'Jin and Wootteo: MMMM YEMMY',secs:13,credit:'Clip: maker unknown. Is it yours? Tag us @djspinthat0613'},
+ {...W,id:'jin-yemmy-long',name:'MMMM YEMMY, long',title:'Jin and Wootteo: MMMM YEMMY, long',secs:24,credit:'Clip: maker unknown. Is it yours? Tag us @djspinthat0613'},
  {...W,id:'jin-ahhh',name:'AHHH!!!',title:'Jin and Wootteo: AHHH!!!',secs:27,credit:'Clip: Hot Ones'},
  {...W,id:'jin-wootteo',name:'No words',title:'Jin and Wootteo',secs:27,credit:'Clip: Hot Ones'}
 ].map(i=>({name:i.title,file:`bsides/${i.id}.${i.secs?'mp4':'png'}`,poster:`bsides/${i.id}.${i.secs?'jpg':'png'}`,...i}));
