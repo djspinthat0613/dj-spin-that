@@ -2,6 +2,7 @@
 
 - [ ] **Fan edits:** recut the ARIRANG "Dynamite" edit to the Tropical Remix.
 - [ ] **Fan edits (on hold):** new edit to Jung Kook's "Euphoria". Still to decide: whose footage (SUGA, JK or mix), which clips, and versions (full song for the Fan edits page + silent 1-min and short cuts for Reels/TikTok). Send an audio copy of the song to time cuts to the beat.
+- [x] **After Hours · The Spec Check:** new glasses and shades corner with 167 cams from all seven members, record lenses, a crossfader for Glasses / Both / Shades, and share links (#spec-check, #spec-check-suga). Live 2026-12-27.
 - [x] **Surprise songs:** Jakarta Night 2, ON × Yet To Come, with show page, share picture, GIF and video. Live 2026-12-27.
 - [x] **Tour tab:** Soundcheck Jakarta Day 2 countdown card at the top, with each visitor's own local time. Live 2026-12-26.
 - [x] **Fan edits:** "Love Is Blind" recut with new-haircut clips from Singapore Night 4, a new cover, a stray promo card removed, and new filmer credits. Live 2026-12-25.

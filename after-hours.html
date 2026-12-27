@@ -136,6 +136,12 @@ a.pst .tx{min-height:128px;padding:12px 12px 14px}
 .cups svg{display:block;width:62px;height:84px;margin:0 auto 4px;overflow:visible}
 .cups .sip{stroke-dasharray:14 8;animation:sipup 1s linear infinite}@keyframes sipup{to{stroke-dashoffset:-22}}
 .bar7 .rail{margin-top:14px}
+/* The Spec Check: every cam with glasses or shades. Same shelf as the Straw Bar, its own colors. */
+#eye7{scroll-margin-top:78px;background:linear-gradient(180deg,#1b1a3a,#0f0d20) padding-box,linear-gradient(100deg,#ffd166,#b48cff) border-box}#eye7 h2{text-shadow:0 0 16px rgba(255,209,102,.55)}#eye7 .cups{border-bottom-color:#4a4468}#eye7 .cups svg{width:84px;height:48px;max-width:100%;margin:8px auto 8px}
+.lens{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:20px;max-width:520px}.lens button{min-height:98px;padding:12px 4px 56px;border:0;border-radius:10px;background:none;box-shadow:none;color:#d9cfe8;font:800 21px/1.2 "Geist",sans-serif;text-align:center;cursor:pointer}.lens [aria-pressed=true]{color:#ffd166}
+.lens::before{content:"";position:absolute;left:16.6%;right:16.6%;bottom:18px;height:8px;border-radius:4px;background:#05040c;box-shadow:inset 0 1px 3px #000,0 0 0 2px #4a4468;pointer-events:none}.lens::after{content:"";position:absolute;left:16.6%;right:16.6%;bottom:4px;height:36px;pointer-events:none;background:linear-gradient(#8a80b0,#8a80b0) 0 0/2px 100% no-repeat,linear-gradient(#8a80b0,#8a80b0) 50% 0/2px 100% no-repeat,linear-gradient(#8a80b0,#8a80b0) 100% 0/2px 100% no-repeat;opacity:.6}
+.knob{position:absolute;z-index:1;bottom:2px;left:50%;width:30px;height:40px;margin-left:-15px;border-radius:6px;pointer-events:none;background:linear-gradient(90deg,transparent 13px,#ffd166 13px,#ffd166 17px,transparent 17px),linear-gradient(#5b5670,#221f33);box-shadow:0 3px 8px #000,inset 0 1px 0 #a9a2c8}.lens[data-at=clear] .knob{left:16.6%}.lens[data-at=shades] .knob{left:83.4%}
+#eye7 [aria-pressed=true] .rec{animation:recspin 2.4s linear infinite}.rec{transform-box:fill-box;transform-origin:center}@keyframes recspin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){#eye7 .rec{animation:none!important}}
 #pick h2 small{display:block;font:600 18px/1.35 "Geist",sans-serif;color:#d3d8e6;margin-top:4px}
 
 .ph{display:none}
@@ -325,7 +331,7 @@ a.pst .m{font-size:15px;line-height:1.25;margin-top:3px}a.pst .m.by,a.pst .by{di
 </style>
  <section id="vFind" hidden><h2 id="fN" role="status"></h2><div id="fOut"></div></section>
  <section id="vMember">
-  <div id="pick"><div id="floor"></div><div id="mybias"></div><h2>Pick a room<small>Eight doors, one for each member and one for all 7.</small></h2><div class="chs" id="chs"></div><section class="bar7" id="bar7" aria-labelledby="b7h" hidden></section></div>
+  <div id="pick"><div id="floor"></div><div id="mybias"></div><h2>Pick a room<small>Eight doors, one for each member and one for all 7.</small></h2><div class="chs" id="chs"></div><section class="bar7" id="bar7" aria-labelledby="b7h" hidden></section><section class="bar7" id="eye7" aria-labelledby="e7h" hidden></section></div>
   <div id="room"></div>
  </section>
  <section id="vShow" hidden></section>
@@ -570,7 +576,7 @@ const shorty=s=>SHORT[s]||(s.split(/\s+/).length>3?s.split(/ · |, /)[0]:s);
 const siteOf=s=>s.replace(/ on Instagram$/," ·\u00a0IG").replace(/ on TikTok$/," ·\u00a0TT").replace(/ on YouTube$/," ·\u00a0YT").replace(/ on Threads$/," ·\u00a0Threads");
 const phoneTx=(c,r,t,foc,inNight,who,bar)=>{const m=bar?(c.member==="ot7"?(c.what.split(" · ")[1]||r.name).replace("Jung Kook","JK"):r.name):[who?r.name:"",inNight?"":where(c)].filter(Boolean).join(" · ");return `<span class="ph"><b>${c.check?'<span class="off new">NEW</span>':""}${esc(foc&&!bar?shorty(t):t)}</b>${m?`<span class="m">${esc(m)}</span>`:""}<span class="m by"><span class="sr">Filmed by </span>${esc(siteOf(c.credit))}</span></span>`};
 // One cam = one tap: title, night, filmer. "Which act" and "Report" sit behind the ... button.
-const trk=(c,i,inNight,who,bar)=>{const r=R.find(x=>x.id===c.member)||{},foc=c.song==="Focus cam",s=SH[c.show],t=bar?(s?night(s):c.place||"ARIRANG tour"):foc?c.what:c.song,sub=(bar?[c.member==="ot7"?c.what.split(" · ")[1]||r.name:r.name,s?fmt(s.date):""]:[who?r.name:"",foc||/ focus$/.test(c.what)?"":c.what,inNight?"":where(c)]).filter(Boolean).join(" · ");return `<li style="--mc:${r.id?col(r):"#b48cff"}"><a class="trk pst" href="${esc(c.url)}" target="_blank" rel="noopener" data-tr="${esc(c.member)}">${art(c,r,'<span class="pl" aria-hidden="true">▶</span>')}<span class="tx">${phoneTx(c,r,t,foc,inNight,who,bar)}<span class="wd"><b>${c.check?'<span class="off new">NEW · TO REVIEW</span>':""}${c.official?'<span class="off">OFFICIAL</span>':""}${esc(t)}</b>${sub?`<span class="m">${esc(sub)}</span>`:""}<span class="m by"><span class="sr">Filmed by </span>${esc(c.credit)}</span></span></span></a><button type="button" class="mo" data-mo aria-expanded="false" aria-label="More about ${esc(t)}">⋯</button><div class="mop" hidden>${vote(c)}<a class="rep" href="${esc(repHref(c,r))}">Report this cam</a></div></li>`};
+const trk=(c,i,inNight,who,bar,pic)=>{const r=R.find(x=>x.id===c.member)||{},foc=c.song==="Focus cam",s=SH[c.show],t=bar?(s?night(s):c.place||"ARIRANG tour"):foc?c.what:c.song,sub=(bar?[c.member==="ot7"?c.what.split(" · ")[1]||r.name:r.name,s?fmt(s.date):""]:[who?r.name:"",foc||/ focus$/.test(c.what)?"":c.what,inNight?"":where(c)]).filter(Boolean).join(" · ");return `<li style="--mc:${r.id?col(r):"#b48cff"}"><a class="trk pst" href="${esc(c.url)}" target="_blank" rel="noopener" data-tr="${esc(c.member)}">${art(c,r,'<span class="pl" aria-hidden="true">▶</span>',pic)}<span class="tx">${phoneTx(c,r,t,foc,inNight,who,bar)}<span class="wd"><b>${c.check?'<span class="off new">NEW · TO REVIEW</span>':""}${c.official?'<span class="off">OFFICIAL</span>':""}${esc(t)}</b>${sub?`<span class="m">${esc(sub)}</span>`:""}<span class="m by"><span class="sr">Filmed by </span>${esc(c.credit)}</span></span></span></a><button type="button" class="mo" data-mo aria-expanded="false" aria-label="More about ${esc(t)}">⋯</button><div class="mop" hidden>${vote(c)}<a class="rep" href="${esc(repHref(c,r))}">Report this cam</a></div></li>`};
 // Poster pictures: a neon drawing per song, or the member's own sign. The lights move a little from poster to poster.
 const PIC={
  fire:'<path d="M50 8c4 15 21 21 21 41a21 21 0 0 1-42 0c0-10 6-15 8-23 5 3 7 7 8 12 5-8 7-18 5-30z"/><path d="M50 66c-8 0-11-6-9-13 2-5 7-8 9-14 3 6 9 9 9 16 0 6-3 11-9 11z"/>',
@@ -593,6 +599,8 @@ const PIC={
  drop:'<path d="M50 6c14 20 24 31 24 45a24 24 0 0 1-48 0C26 37 36 26 50 6z"/><path d="M37 52a13 13 0 0 0 11 13"/>',
  smile:'<circle cx="50" cy="40" r="32"/><path d="M34 46c6 14 26 14 32 0M39 29v5M61 29v5"/>',
  specs:'<circle cx="28" cy="42" r="17"/><circle cx="72" cy="42" r="17"/><path d="M45 40c3-4 7-4 10 0M12 36L6 24M88 36l6-12"/>',
+ vspecs:'<circle cx="27" cy="43" r="19"/><circle cx="73" cy="43" r="19"/><g stroke-width="1.5"><circle cx="27" cy="43" r="12.5"/><circle cx="73" cy="43" r="12.5"/></g><g fill="currentColor" stroke="none"><circle cx="27" cy="43" r="6"/><circle cx="73" cy="43" r="6"/></g><path d="M46 39c2-4 6-4 8 0M8 38L3 25M92 38l5-13"/>',
+ vshades:'<g fill="#0b0814"><circle cx="27" cy="43" r="19"/><circle cx="73" cy="43" r="19"/></g><g stroke-width="1.5"><circle cx="27" cy="43" r="12.5"/><circle cx="73" cy="43" r="12.5"/></g><g fill="currentColor" stroke="none"><circle cx="27" cy="43" r="6"/><circle cx="73" cy="43" r="6"/></g><path d="M46 39c2-4 6-4 8 0M8 38L3 25M92 38l5-13"/>',
  cut:'<circle cx="30" cy="62" r="10"/><circle cx="70" cy="62" r="10"/><path d="M36 54L68 6M64 54L32 6"/>',
  fit:'<path d="M34 10L12 22l7 18 9-4v36h44V36l9 4 7-18-22-12c-4 9-28 9-32 0z"/>',
  note:'<path d="M38 60V16l36-8v44"/><ellipse cx="29" cy="61" rx="10" ry="8"/><ellipse cx="65" cy="53" rx="10" ry="8"/>',
@@ -604,7 +612,7 @@ const isSip=c=>!!c.straw||!!c.splash||/water break|^water\b|cool-down|\bstraws?\
 const KW=[[/splash|water fight|water spray/i,"drop"],[/water break|^water\b|cool-down|\bstraws?\b/i,"cup"],[/water|sweat|soak|drip|ice\b/i,"drop"],[/hair|haircut/i,"cut"],[/glasses|specs/i,"specs"],[/smil|happy|laugh|giggl/i,"smile"],[/outfit|vest|jacket|tee\b|hat\b|sleeve|shirt|suit|dressed|black\b/i,"fit"],[/danc|moves|hips?\b|jump/i,"note"],[/fire|burn|hot\b/i,"fire"]];
 const picOf=c=>PIC[SP[songOf(c)]]||(k=>k&&PIC[k[1]])(KW.find(k=>k[0].test(c.what||"")));
 const seed=c=>{let n=7;for(const x of String(c.url))n=(n*31+x.charCodeAt(0))>>>0;return n};
-const art=(c,r,extra)=>{const p=picOf(c),n=seed(c);return `<span class="art" aria-hidden="true" style="--x:${14+n%30}%;--y:${58+(n>>5)%32}%;--t:${(n>>9)%15-7}deg"><svg class="pic" viewBox="0 0 100 ${p?80:100}" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">${p||(LOOK[r.id]||LOOK.ot7)[2]}</svg>${extra||""}</span>`};
+const art=(c,r,extra,pic)=>{const p=pic||picOf(c),n=seed(c);return `<span class="art" aria-hidden="true" style="--x:${14+n%30}%;--y:${58+(n>>5)%32}%;--t:${(n>>9)%15-7}deg"><svg class="pic" viewBox="0 0 100 ${p?80:100}" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">${p||(LOOK[r.id]||LOOK.ot7)[2]}</svg>${extra||""}</span>`};
 // The stage: one cam on the big screen. "Spin again" lets the DJ pick another.
 let deck={};
 const spin=(key,l)=>{const d=deck[key]||(deck[key]={q:[]});if(!d.q.length){d.q=l.slice();for(let i=d.q.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[d.q[i],d.q[j]]=[d.q[j],d.q[i]]}}return d.now=d.q.pop()};
@@ -629,7 +637,7 @@ function drawPick(){
  const n=r=>C.filter(c=>c.member===r.id).length,b=R.find(r=>r.id===bias());
  $("mybias").innerHTML=b?`<button class="mine" type="button" data-id="${esc(b.id)}" style="--mc:${col(b)}">${SIGN(b)}<span><small>Your bias</small><b>${esc(b.name)}</b><small>${nCams(n(b))}</small></span><i aria-hidden="true">▶</i></button>`:"";
  if(!$("floor").firstChild)$("floor").innerHTML=stage("floor",C,true);
- drawBar();
+ drawBar();drawEye();
  $("chs").innerHTML=R.map(r=>`<button class="ch" type="button" data-id="${esc(r.id)}" style="--mc:${col(r)}">${SIGN(r)}<span class="ko" lang="ko" aria-hidden="true">${esc(r.ko)}</span><span class="nm${r.name.length>6?" lg":""}">${esc(r.name)}</span><span class="meta"><span>${nCams(n(r))}</span><span>${MICS(r,24)}</span></span></button>`).join("");
 }
 // The Straw Bar: any cam about a water break, or one marked "straw": true (drinking) or "splash": true (throwing water). Tap a cup to see one member. Cards show just the tour stop and night.
@@ -656,6 +664,34 @@ function goBar(h){
 }
 $("bar7").addEventListener("click",e=>{if(e.target.closest("#barShare"))shareBar()});
 $("bar7").addEventListener("click",e=>{const b=e.target.closest("[data-cup]");if(!b)return;const id=b.dataset.cup;sipper=id===sipper?"":id;drawBar();const f=$("bar7").querySelector(sipper?`[data-cup="${sipper}"]`:"[data-cup]:not(:disabled)");if(f)f.focus({preventScroll:true})});
+// The Spec Check: any cam marked "specs": "clear" (glasses) or "shades" (sunglasses). A group cam can say who is wearing them with "specsWho": ["suga","jhope"].
+let eyeWho="",eyeKind="";
+const eyes=(c,r)=>c.specsWho?c.specsWho.includes(r.id):c.member===r.id||c.member==="ot7";
+const eyeKinds={clear:"Glasses","":"Both",shades:"Shades"};
+function drawEye(){
+ const all=newest(C.filter(c=>c.specs)),e=$("eye7");e.hidden=!all.length;if(!all.length)return;
+ const l=all.filter(c=>!eyeKind||c.specs===eyeKind),seven=R.filter(r=>r.id!=="ot7"),of=r=>l.filter(c=>eyes(c,r)),w=seven.find(r=>r.id===eyeWho),now=w?of(w):l;
+ const pair=r=>{const k=of(r).length,c=col(r);return `<li><button type="button" data-eye="${esc(r.id)}" aria-pressed="${r===w}" style="--mc:${c}"${k||r===w?"":" disabled"}><svg viewBox="0 0 84 48" fill="none" stroke="${c}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${[21,63].map(x=>k?`<g class="rec"><circle cx="${x}" cy="26" r="17" fill="${eyeKind==="shades"?"#05040c":c}" fill-opacity="${eyeKind==="shades"?1:.16}"/><circle cx="${x}" cy="26" r="11.5" stroke-width="1.2" stroke-opacity=".75" stroke-dasharray="26 10"/><circle cx="${x}" cy="26" r="6" fill="${c}" stroke="none"/><circle cx="${x}" cy="26" r="1.6" fill="#0f0d20" stroke="none"/></g>`:`<circle cx="${x}" cy="26" r="17" stroke-dasharray="5 7"/>`).join("")}<path d="M38 23c2-4 6-4 8 0M4 22L1 13M80 22l3-9"/></svg>${esc(r.name)}<small>${k?nCams(k):"none yet"}</small></button></li>`};
+ e.innerHTML=`<h2 id="e7h">The Spec Check</h2><p>Mic check, one two. Spec check, two lenses. Bangtan in glasses and shades, and every pair is a hit. Tap a pair to pick your member.</p><button type="button" class="barshare" id="eyeShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>${w?`Share ${esc(w.name)}’s glasses`:"Share the Spec Check"}</button><p class="barmsg" id="eyeMsg" role="status"></p><div class="lens" role="group" aria-label="Crossfader: glasses or shades" data-at="${eyeKind||"all"}"><i class="knob" aria-hidden="true"></i>${Object.keys(eyeKinds).map(k=>`<button type="button" data-lens="${k}" aria-pressed="${k===eyeKind}">${eyeKinds[k]}</button>`).join("")}</div><ul class="cups">${seven.map(pair).join("")}</ul><div class="shelf"><div><h3 role="status">${eyeKind==="shades"?"Shades on":eyeKind?"Glasses on":"Now spinning"}${w?`: ${esc(w.name)}`:""}</h3><p>${nCams(now.length)}</p></div>${ARR("the Spec Check")}</div>${w?`<button type="button" class="allsip" data-eye="">Show all 7</button>`:""}<ol class="rail">${now.map((c,i)=>trk(c,i,false,true,true,PIC[c.specs==="shades"?"vshades":"vspecs"])).join("")}</ol>`;rails()}
+// Share: the link opens right at the Spec Check (after the rope): #spec-check or #spec-check-suga.
+async function shareEye(){
+ const w=R.find(r=>r.id===eyeWho),url="https://djspinthat.net/after-hours.html#spec-check"+(w?"-"+w.id:""),m=$("eyeMsg");
+ const text=w?`${w.name} at The Spec Check 👓 BTS in glasses, 18+`:"The Spec Check 👓 BTS in glasses and shades, 18+";
+ tr("after-hours/share/spec-check"+(w?"-"+w.id:""));
+ if(navigator.share)try{await navigator.share({title:"The Spec Check · DJ Spin That",text,url});return}catch(e){if(e&&e.name==="AbortError")return}
+ try{await navigator.clipboard.writeText(url);m.textContent="Link copied! Paste it anywhere."}
+ catch(e){m.innerHTML=`Press and hold to copy: <a href="${esc(url)}">${esc(url)}</a>`}
+}
+function goEye(h){
+ const m=/^spec-check(?:-(\w+))?$/.exec(h);if(!m)return false;
+ goHome();view("member");eyeKind="";eyeWho=R.some(r=>r.id===m[1]&&r.id!=="ot7")?m[1]:"";drawEye();
+ const go=()=>{if(!cur)$("eye7").scrollIntoView({block:"start"})};go();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);return true;
+}
+$("eye7").addEventListener("click",e=>{
+ if(e.target.closest("#eyeShare"))return shareEye();
+ const k=e.target.closest("[data-lens]"),b=e.target.closest("[data-eye]");if(!k&&!b)return;
+ if(k)eyeKind=k.dataset.lens;else{const id=b.dataset.eye;eyeWho=id===eyeWho?"":id}
+ drawEye();const f=$("eye7").querySelector(k?`[data-lens="${eyeKind}"]`:eyeWho?`[data-eye="${eyeWho}"]`:"[data-eye]:not(:disabled)");if(f)f.focus({preventScroll:true})});
 function goHome(){cur="";$("inside").classList.remove("inroom");$("room").innerHTML="";drawPick();window.scrollTo(0,0)}
 // Picking a member opens their own page, so the name is always at the top and Back works.
 function goRoom(id,push){act="all";more={};openRoom(id);if(push)try{history.pushState(null,"","#"+id)}catch(e){}window.scrollTo(0,0);const h=$("room").querySelector("h2");if(h)h.focus({preventScroll:true})}
@@ -724,13 +760,13 @@ async function build(){
  drawNights();
  const h=(location.hash||"").slice(1);
  heads();
- if(goBar(h))return;
+ if(goBar(h)||goEye(h))return;
  if(R.some(r=>r.id===h)){view("member");goRoom(h)}else view(h==="by-night"?"show":"member");
 }
 // Search: every word typed must match the start of a word on the cam (member and nicknames, song, act, city, night, date, filmer).
 const NICK={rm:"rm namjoon joon joonie leader",jin:"jin seokjin worldwide handsome",suga:"suga yoongi agust d min pd",jhope:"jhope hope hobi hoseok",jimin:"jimin jiminie chim mochi",v:"v taehyung tae taetae tiger",jk:"jk jungkook jeon kook kookie golden maknae",ot7:"ot7 bts bangtan group"};
 const norm=t=>String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").normalize("NFC").replace(/\b2\.0\b/g,"twopointoh").replace(/[\u2019'.]/g,"").replace(/\bj[\s-]?hope\b/g,"jhope").replace(/\bsound check\b/g,"soundcheck").replace(/\bb2b\b/g,"body to body").replace(/\bbst\b/g,"blood sweat tears").replace(/\b(?:night|day|n|d)\s?(\d)\b/g,"night$1").replace(/\bact\s?([123])\b/g,"act$1").replace(/[^\p{L}\p{N}]+/gu," ").trim();
-const hay=c=>c._h||(c._h=(()=>{const s=SH[c.show],r=R.find(x=>x.id===c.member)||{},a=ACTS.find(x=>x[0]===actOf(c));return norm([NICK[c.member],r.name,r.ko,c.song,c.what,where(c),s&&s.city,s&&String(s.night||"").replace(/\D+/g," "),a&&a[0]!=="x"?a[1]:"",c.credit].join(" | ")).split(" ")})());
+const hay=c=>c._h||(c._h=(()=>{const s=SH[c.show],r=R.find(x=>x.id===c.member)||{},a=ACTS.find(x=>x[0]===actOf(c));return norm([NICK[c.member],r.name,r.ko,c.song,c.what,where(c),s&&s.city,s&&String(s.night||"").replace(/\D+/g," "),a&&a[0]!=="x"?a[1]:"",c.specs?"glasses specs"+(c.specs==="shades"?" sunglasses shades":""):"",c.credit].join(" | ")).split(" ")})());
 const hit=(c,w)=>w.every(t=>hay(c).some(h=>/^\d+$/.test(t)||t.length===1?h===t:h.startsWith(t)||(/[가-힣]/.test(t)&&h.includes(t))));
 let qAll=false;
 function find(keep){
@@ -747,7 +783,7 @@ $("q").addEventListener("keydown",e=>{if(e.key==="Enter")$("q").blur()});
 $("qx").addEventListener("click",()=>{noFind();$("q").focus()});
 $("vFind").addEventListener("click",e=>{if(e.target.id!=="fAll")return;const y=scrollY;qAll=true;find(true);scrollTo(0,y);const f=$("fOut").querySelectorAll("a.trk")[12];if(f)f.focus({preventScroll:true})});
 $("pick").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b){goRoom(b.dataset.id,true);tr("after-hours/room/"+b.dataset.id)}});
-addEventListener("popstate",()=>{if(!built)return;const h=(location.hash||"").slice(1);if(goBar(h))return;if(R.some(r=>r.id===h)){view("member");goRoom(h)}else{goHome();view(h==="by-night"?"show":"member")}});
+addEventListener("popstate",()=>{if(!built)return;const h=(location.hash||"").slice(1);if(goBar(h)||goEye(h))return;if(R.some(r=>r.id===h)){view("member");goRoom(h)}else{goHome();view(h==="by-night"?"show":"member")}});
 $("room").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
  if(b.id==="swb"){const p=$("swp");p.hidden=!p.hidden;b.setAttribute("aria-expanded",String(!p.hidden))}
  else if(b.dataset.go){goRoom(b.dataset.go,true);tr("after-hours/room/"+b.dataset.go)}
