@@ -683,7 +683,7 @@ function rankFor(p){let r=RANKS[0];RANKS.forEach(x=>{if(p>=x.min)r=x});return r}
 let lastRank=null;
 function updateHeader(){const p=points(),r=rankFor(p);$('#pts').textContent=p;$('#rankName').innerHTML=`${r.emo} <span class="kr">${r.kr}</span> ${r.en}`;
  $('#avatarBtn').textContent=MEM[state.bias]?MEM[state.bias].e:'💜';
- $('#title').textContent=state.name?`${state.name}'s Little DJ Studio`:'Little DJ Studio';
+ $('#title').textContent='Little DJ Studio';
  if(lastRank&&lastRank!==r.en){modal(`<div class="pop" style="font-size:80px">${r.emo}</div><h2>You leveled up!</h2><p style="font-size:20px">You are now a <b class="kr">${r.kr}</b> (${r.rom}): <b>${r.en}</b>!</p><button class="btn" onclick="closeModal()">Yay! 💜</button>`)}
  lastRank=r.en}
 
