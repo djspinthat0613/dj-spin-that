@@ -2275,6 +2275,7 @@ $('scC').hidden=n>=T;$('scC').style.display=n>=T?'none':'';$('scS').textContent=
       <button type="button" class="az-story" data-az="dj" aria-pressed="false"><i>p.10</i><b>Be the DJ</b><small>Remix the ARIRANG setlist</small></button>
       <button type="button" class="az-story" data-az="crowd" aria-pressed="false"><i>p.12</i><b>Be the crowd</b><small>Learn the fan chants</small></button>
       <a class="az-story" href="bsides.html" style="text-decoration:none"><i>p.14</i><b>B-Sides</b><small>Memes to save and send</small></a>
+      <a class="az-story" href="side-bar.html" style="text-decoration:none"><i>p.16</i><b>The Side Bar</b><small>Glasses and water breaks</small></a>
     </div>
   </nav>
 
@@ -2982,7 +2983,7 @@ document.addEventListener("click",e=>{
   else if(e.target.closest("[data-kofi]"))track("kofi/"+e.target.closest("[data-kofi]").dataset.kofi);
   else if(e.target.closest("#spinBtn"))track("spin");
   else if(e.target.closest("#tabbar button"))track("tab/"+e.target.closest("#tabbar button").dataset.tab);
-  else if(e.target.closest('a[href^="moments.html"],a[href^="remix.html"],a[href^="mixtape.html"],a[href^="bsides.html"]'))track("go/"+e.target.closest("a").getAttribute("href").replace(".html",""));
+  else if(e.target.closest('a[href^="moments.html"],a[href^="remix.html"],a[href^="mixtape.html"],a[href^="bsides.html"],a[href^="side-bar.html"]'))track("go/"+e.target.closest("a").getAttribute("href").replace(".html",""));
   else if(e.target.closest("#shareShow"))track("share/"+citySel.value+"/"+(nightSel.selectedOptions[0]||{}).textContent);
   else if(e.target.closest("#findGo"))track("find/"+$("#findSel").value);
   else{const c=e.target.closest(".chip");if(c)track("bias/"+c.textContent.trim())}

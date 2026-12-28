@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Side Bar · DJ Spin That</title>
+<meta name="description" content="BTS in glasses and BTS drinking water, from the ARIRANG tour. Pick your member and watch the fancams, each on the filmer's own post.">
+<meta property="og:title" content="The Side Bar · DJ Spin That"><meta property="og:description" content="Bangtan in glasses. Bangtan drinking water. Pick your member."><meta property="og:url" content="https://djspinthat.net/side-bar.html">
+<link rel="canonical" href="https://djspinthat.net/side-bar.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;800&family=Outfit:wght@600;800&family=JetBrains+Mono:wght@600;700&family=Black+Han+Sans&display=swap">
+<!-- Glasses and water breaks, no rope. Uses the same afterhours.json as After Hours. A cam marked "afterHours": true stays behind the rope and never shows here. -->
+<style>
+:root{color-scheme:dark;--bg:#07080D;--panel:#0E111A;--rim:#2D374D;--ink:#F4EFFF;--muted:#B8BFD3;--red:#FF2A4B;--vio:#A855F7;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--head:Outfit,"Geist",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Geist",system-ui,sans-serif;overflow-x:clip;background-image:radial-gradient(120% 60% at 50% -10%,rgba(255,42,75,.16),transparent 60%),radial-gradient(80% 50% at 100% 10%,rgba(168,85,247,.12),transparent 60%);background-attachment:fixed}
+a{color:inherit}
+[hidden]{display:none!important}
+button,.btn{font:700 18px/1.2 var(--head);min-height:52px;padding:12px 20px;border-radius:12px;border:1px solid var(--rim);background:#141824;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;touch-action:manipulation}
+button:hover,.btn:hover{border-color:#4a5878}
+button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.go{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 0 22px rgba(255,42,75,.45)}
+.go:hover{background:#ff4a65;border-color:#ff4a65}
+.lab{font:700 16px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.rig{background:linear-gradient(180deg,#232938 0%,#141824 2%,var(--panel) 100%);border:1px solid var(--rim);border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06)}
+.onair{display:inline-flex;align-items:center;gap:8px;font:700 14px/1 var(--mono);letter-spacing:.14em;color:#ff8a98;border:1px solid rgba(255,42,75,.5);border-radius:999px;padding:8px 12px;background:rgba(255,42,75,.08);white-space:nowrap}
+.onair i{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red);animation:blink 1.4s steps(1) infinite}
+.tc{font:700 15px/1 var(--mono);color:#d9c2ff;background:#05060a;border:1px solid var(--rim);border-radius:8px;padding:8px 10px;letter-spacing:.06em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mic{flex:none}
+@keyframes blink{50%{opacity:.25}}
+@keyframes eq{0%{height:16%}100%{height:92%}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#inside{outline:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tl li{grid-template-columns:minmax(0,1fr) 52px;align-items:center;border-bottom:1px solid var(--rim)}
+.tl a.trk{display:flex;gap:14px;border:0;border-radius:0;background:none;padding:14px 0}
+.tl a.trk .play{flex:none;display:grid;place-items:center;width:52px;height:52px;padding:0 0 0 3px;border-radius:50%;border:2px solid var(--mc);background:none;color:var(--mc);font-size:19px}
+.tl a.trk:hover .play{background:var(--mc);color:#07080d}
+.tl a.trk .by{color:#fff;font-weight:600;overflow-wrap:anywhere}
+.mo{padding:0;min-height:52px;border:0;background:none;font-size:28px;color:var(--muted)}
+.mop{grid-column:1/-1;padding:0 0 12px}.mop .rep{font-size:18px}
+.star{flex:none;width:52px;padding:0;font-size:26px;border:0;background:none;color:#ffd166}
+#inside .acts{grid-template-columns:repeat(4,minmax(0,1fr))}
+#inside .acts button{min-height:60px;padding:6px 4px;font-size:19px}#inside .acts button small{font-size:16px}
+#lock{border:0;background:none;text-decoration:underline;text-underline-offset:4px;color:var(--muted)}
+.rl b{color:#fff}
+
+/* The club: a lit stage with one cam on the big screen, then posters to swipe, night by night. */
+.stage{position:relative;overflow:hidden;isolation:isolate;margin:14px 0 0;border-radius:20px;border:2px solid color-mix(in srgb,var(--mc) 55%,#0b0d14);background:radial-gradient(90% 60% at 50% 108%,color-mix(in srgb,var(--mc) 55%,transparent),transparent 70%),linear-gradient(#0a0712,#07080d);padding:16px 14px 14px;display:grid;gap:14px;justify-items:center;text-align:center}
+.inroom .stage{margin-top:14px}
+.ball{width:58px;height:74px;margin-top:-16px;filter:drop-shadow(0 0 14px color-mix(in srgb,var(--mc) 80%,transparent))}
+.ball g{animation:glint 2.4s steps(2) infinite}
+@keyframes glint{50%{opacity:.45}}
+.led{width:min(560px,100%);border-radius:14px;border:3px solid #1f2638;box-shadow:0 0 0 2px #05060a,0 0 44px color-mix(in srgb,var(--mc) 48%,transparent);background:#05060a;overflow:hidden}
+.led .art{height:clamp(150px,38vw,220px)}
+.led .cap{padding:12px 14px 14px;border-top:2px solid color-mix(in srgb,var(--mc) 60%,transparent)}
+.led h3{font:800 clamp(27px,7vw,38px)/1.08 var(--head);margin:0;color:#fff;text-wrap:balance;overflow-wrap:anywhere}
+.led p{margin:5px 0 0;font-size:18px;line-height:1.35;color:#e6e9f2;overflow-wrap:anywhere}
+.led .on{display:inline-flex;align-items:center;gap:8px;font:700 17px/1 var(--head);color:var(--mc);margin-bottom:8px}
+.led .on i{width:10px;height:10px;border-radius:50%;background:var(--red);animation:blink 1.4s steps(1) infinite}
+/* Poster art, drawn from the song. No fan footage is copied. */
+.art{position:relative;display:block;overflow:hidden;background:radial-gradient(80% 60% at 50% 110%,color-mix(in srgb,var(--mc) 70%,transparent),transparent 75%),conic-gradient(from calc(168deg + var(--t,0deg)) at var(--x,30%) -14%,transparent 0 5deg,color-mix(in srgb,var(--mc) 48%,transparent) 14deg,transparent 25deg),conic-gradient(from calc(172deg - var(--t,0deg)) at var(--y,74%) -14%,transparent 0 5deg,color-mix(in srgb,var(--mc) 36%,transparent) 13deg,transparent 24deg),#07080d}
+.art::after{content:"";position:absolute;inset:auto 0 0;height:26px;background:radial-gradient(circle at 50% 100%,#020205 0 10px,transparent 11px) 0 4px/22px 26px,radial-gradient(circle at 50% 100%,#020205 0 8px,transparent 9px) 11px 8px/26px 26px}
+.art svg.pic{position:absolute;inset:8% 0 16%;width:100%;height:76%;color:#fff;filter:drop-shadow(0 0 4px var(--mc)) drop-shadow(0 0 12px var(--mc))}
+.art .pic *{vector-effect:non-scaling-stroke}
+.shelf{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:26px 0 10px}
+.shelf h3{font:800 25px/1.12 var(--head);color:#fff;margin:0;display:flex;align-items:center;gap:10px}.shelf h3 .sign{width:36px;height:36px}
+.shelf p{margin:3px 0 0;font-size:18px;color:#d3d8e6}
+.arr{display:none;gap:8px}.arr button{width:52px;padding:0;font-size:20px}
+@media (min-width:760px){.arr.need{display:flex}}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:236px;gap:12px;align-items:start;margin:0 -16px;padding:2px 16px 12px;list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--mc) 60%,#1b2030) transparent}
+.rail li,.pgrid li{scroll-snap-align:start;position:relative;border-radius:16px;overflow:hidden;background:#10131d;border:1px solid var(--rim)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px;margin:0;padding:0;list-style:none;align-items:start}
+a.trk.pst{display:block;text-decoration:none;color:#fff;padding:0;border:0;border-radius:0;background:none;min-height:0}
+a.pst .art{height:138px}
+a.pst .pl{position:absolute;left:10px;bottom:10px;z-index:1;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;padding-left:3px;background:var(--mc);color:#07080d;font-size:18px;box-shadow:0 3px 14px #000}
+a.pst .tx{display:block;padding:12px 14px 14px;min-height:134px}
+a.pst b{display:block;font:700 21px/1.22 var(--head);color:#fff;overflow-wrap:anywhere}
+a.pst .m{display:block;margin-top:4px;font-size:17px;line-height:1.35;color:#d3d8e6}
+a.pst .by{color:#fff;font-weight:600;overflow-wrap:anywhere}
+a.pst:hover .art{filter:brightness(1.25)}a.pst:focus-visible{outline:4px solid #fff;outline-offset:-4px;border-radius:16px}
+.rail .mo,.pgrid .mo{position:absolute;top:6px;right:6px;z-index:2;width:48px;min-height:48px;border-radius:50%;background:rgba(5,6,10,.72);color:#fff}
+.rail .mop,.pgrid .mop{padding:0 14px 12px}
+.off.new{display:block;width:max-content;margin:0 0 7px;background:#4ade80}
+#room .acts{margin-top:16px}
+#inside .night .set,#vShow .set{padding-bottom:20px}
+/* Same booth as the front page: plum night, red pad, two decks, records in sleeves. */
+:root{--bg:#110a1d;--panel:#1a1129;--rim:rgba(255,255,255,.14);--muted:#c3b8d9;--red:#ff5468;--vio:#b48cff;--hf:"Black Han Sans","Geist",system-ui,sans-serif}
+body{background-image:linear-gradient(180deg,rgba(150,16,48,.42),transparent 420px),radial-gradient(80% 50% at 100% 30%,rgba(120,60,220,.22),transparent 65%)}
+.top{background:rgba(17,10,29,.93)}
+.logo{position:relative;padding-bottom:7px;text-decoration:none}.logo::before{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:2px;background:linear-gradient(90deg,#ff5468,#b48cff)}.logo::after{content:"";position:absolute;left:56%;bottom:-3px;width:7px;height:10px;border-radius:2px;background:#fff}
+.logo em{margin-bottom:-2px}
+.rig,.deck.rig{background:linear-gradient(180deg,#232836,#151823);border-color:rgba(255,255,255,.1)}
+.dtitle,.deck .drow h1,#pick h2,.shelf h3,.led h3,.rrow h2,.night h3,#rev h1,#vFind h2,.ch .nm,a.pst b{font-family:var(--hf)!important;font-weight:400!important}
+.go,.pad{background:linear-gradient(180deg,#ff8a98,#ff5468 45%,#e8384f);color:#2a0812}
+.club .go{border:0;box-shadow:0 6px 0 #8f1a30,0 10px 20px rgba(255,84,104,.35),inset 0 2px 0 rgba(255,255,255,.5)}
+.club .go:active{transform:translateY(5px);box-shadow:0 1px 0 #8f1a30}
+/* The real stage: the site's own concert photo, with the cam's name up on the big screen. */
+.stage.real{display:block;padding:0;border:1px solid rgba(255,255,255,.16);border-radius:20px;background:#07060b;text-align:center}
+.real .ph{position:absolute;inset:0;z-index:-2;background:url(stage.jpg?v=2) 50% -118px/auto 136% no-repeat;filter:saturate(.75) brightness(.9)}
+.real .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,6,11,.3) 0,transparent 22% 58%,rgba(7,6,11,.62) 78%,rgba(7,6,11,.92)),color-mix(in srgb,var(--mc) 13%,transparent)}
+.real .face{display:grid;justify-items:center;align-content:space-between;gap:20px;min-height:520px;padding:150px 14px 20px}
+.real .led{width:min(600px,100%);border:1px solid rgba(255,255,255,.2);border-radius:4px;background:rgba(5,5,9,.93);box-shadow:0 0 60px color-mix(in srgb,var(--mc) 38%,transparent)}
+.real .led .cap{border:0;min-height:176px;padding:16px 14px;display:grid;align-content:center;justify-items:center}
+.real .led h3{font-size:clamp(28px,7.6vw,42px)}
+.real .led p{font-size:19px}
+.real .led a{display:flex;align-items:center;justify-content:center;min-height:60px;border-top:1px solid rgba(255,255,255,.2);font:700 22px/1 "Geist",sans-serif;color:#fff;text-decoration:none}
+.real .led a:hover{background:rgba(255,255,255,.12)}.real .led a:focus-visible{outline:4px solid #fff;outline-offset:-4px}
+.real .spinb{width:min(420px,100%);min-height:76px;border:0;border-radius:999px;background:#ff5468;color:#1d050b;font:800 25px/1.1 "Geist",sans-serif;box-shadow:0 10px 34px rgba(0,0,0,.6)}
+.real .spinb:hover{background:#ff7383}.real .spinb:active{transform:scale(.98)}.real .spinb:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.real .cap{transition:opacity .25s,filter .25s}.real.spinning .cap{opacity:.12;filter:blur(7px)}
+.real .ph{transition:filter .3s}.real.spinning .ph{filter:saturate(1) brightness(1.35)}
+@media (min-width:760px){.real .ph{background-size:cover;background-position:50% 0}.real .face{min-height:500px;padding:204px 20px 26px}}
+/* Posters are records in sleeves, like the crate on the front page. */
+.rail{padding-top:4px;grid-auto-columns:222px;gap:16px}
+.rail li,.pgrid li{overflow:visible;background:none;border:0;padding-top:52px}
+.rail li::before,.pgrid li::before{content:"";position:absolute;z-index:0;top:4px;left:50%;width:min(84%,190px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;transition:transform .35s cubic-bezier(.2,.9,.3,1.2);background:conic-gradient(from 200deg,transparent 0 15deg,rgba(255,255,255,.25) 30deg,transparent 50deg 195deg,rgba(255,255,255,.18) 215deg,transparent 235deg),radial-gradient(circle,#fff 0 3%,var(--mc) 3.5% 17%,#1a1724 17.5% 19%,transparent 19.5%),repeating-radial-gradient(circle,#2a2636 0 1.5px,#3d3850 1.5px 3px);box-shadow:0 0 0 2px var(--mc),0 0 16px color-mix(in srgb,var(--mc) 40%,transparent)}
+.rail li:hover::before,.pgrid li:hover::before,.rail li:focus-within::before{transform:translate(-50%,-4px) rotate(40deg)}
+a.trk.pst{position:relative;z-index:1;border-radius:8px;overflow:hidden;background:#1a1129;box-shadow:0 14px 28px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.14)}
+a.pst .art{height:128px;background:radial-gradient(circle at 104% -6%,transparent 0 62px,rgba(255,255,255,.16) 63px 65px,transparent 66px 80px,rgba(255,255,255,.1) 81px 83px,transparent 84px),conic-gradient(from calc(168deg + var(--t,0deg)) at var(--x,30%) -14%,transparent 0 5deg,rgba(255,255,255,.2) 14deg,transparent 25deg),linear-gradient(150deg,color-mix(in srgb,var(--mc) 62%,#2a1038),color-mix(in srgb,var(--mc) 26%,#1a0b2c))}
+a.pst .art svg.pic{filter:drop-shadow(0 2px 5px rgba(0,0,0,.55))}
+a.pst .art::after{display:none}a.pst .art svg.pic{inset:10% 0;height:80%}
+a.pst .tx{min-height:128px;padding:12px 12px 14px}
+.rail .mo,.pgrid .mo{top:56px;right:4px}
+.rail .mop,.pgrid .mop{position:relative;z-index:1;padding:8px 4px 0}
+.shelf{margin:24px 0 0}
+.rbar{background:#110a1d}
+/* The Straw Bar: a joke corner for water breaks. */
+.bar7{margin-top:30px;padding:18px 16px 8px;border-radius:20px;border:1px solid transparent;background:linear-gradient(180deg,#241433,#130b20) padding-box,linear-gradient(100deg,#3fe0e6,#ff8fc8) border-box}
+.bar7 h2{font:400 clamp(30px,8vw,42px)/1.05 var(--hf);margin:0;color:#fff;text-shadow:0 0 16px rgba(63,224,230,.6)}
+.bar7>p{margin:6px 0 0;font-size:19px;color:#e6dff2}
+.cups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 6px;margin:16px 0 0;padding:0 0 12px;list-style:none;border-bottom:8px solid #5a3420}
+@media (min-width:760px){.cups{grid-template-columns:repeat(7,minmax(0,1fr))}}
+.cups li{text-align:center;font:700 19px/1.2 "Geist",sans-serif;color:#fff}.cups small{display:block;font:600 17px/1.25 "Geist",sans-serif;color:#d9cfe8}
+.cups button{display:block;width:100%;min-height:0;padding:8px 2px;border:2px solid transparent;border-radius:14px;background:none;box-shadow:none;font:inherit;color:inherit;text-align:center}.cups button:disabled{cursor:default}#bar7{scroll-margin-top:78px}.barshare{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;margin:14px 0 0;padding:10px 22px;border:0;border-radius:14px;background:#D0193B;color:#fff;font:800 21px/1.2 "Geist",sans-serif;cursor:pointer}.barshare svg{width:24px;height:24px;flex:none}.barmsg{margin:10px 0 0;font-size:19px;font-weight:700;color:#fff}.barmsg:empty{display:none}.barmsg a{word-break:break-all}@media (max-width:520px){.barshare{width:100%}}
+.cups [aria-pressed=true]{border-color:var(--mc);background:color-mix(in srgb,var(--mc) 22%,transparent)}.allsip{margin-top:10px}
+.cups svg{display:block;width:62px;height:84px;margin:0 auto 4px;overflow:visible}
+.cups .sip{stroke-dasharray:14 8;animation:sipup 1s linear infinite}@keyframes sipup{to{stroke-dashoffset:-22}}
+.bar7 .rail{margin-top:14px}
+/* The Spec Check: every cam with glasses or shades. Same shelf as the Straw Bar, its own colors. */
+#eye7{scroll-margin-top:78px;background:linear-gradient(180deg,#1b1a3a,#0f0d20) padding-box,linear-gradient(100deg,#ffd166,#b48cff) border-box}#eye7 h2{text-shadow:0 0 16px rgba(255,209,102,.55)}#eye7 .cups{border-bottom-color:#4a4468}#eye7 .cups svg{width:84px;height:48px;max-width:100%;margin:8px auto 8px}
+.offst{margin:18px 0 10px;padding:16px;border-radius:16px;background:#0b0918;border:2px solid #4a4468}.offst h3{margin:0;font:400 28px/1.15 var(--hf);color:#ffd166}.offst p{margin:6px 0 0;font-size:19px;line-height:1.4;color:#e6dff2}.offst .eps{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.offst .eps a{display:inline-flex;align-items:center;justify-content:center;flex:1 1 180px;min-height:56px;padding:8px 18px;border-radius:14px;background:#ffd166;color:#14101f;font:800 20px/1.2 "Geist",sans-serif;text-decoration:none}
+.lens{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:20px;max-width:520px}.lens button{min-height:98px;padding:12px 4px 56px;border:0;border-radius:10px;background:none;box-shadow:none;color:#d9cfe8;font:800 21px/1.2 "Geist",sans-serif;text-align:center;cursor:pointer}.lens [aria-pressed=true]{color:#ffd166}
+.lens::before{content:"";position:absolute;left:16.6%;right:16.6%;bottom:18px;height:8px;border-radius:4px;background:#05040c;box-shadow:inset 0 1px 3px #000,0 0 0 2px #4a4468;pointer-events:none}.lens::after{content:"";position:absolute;left:16.6%;right:16.6%;bottom:4px;height:36px;pointer-events:none;background:linear-gradient(#8a80b0,#8a80b0) 0 0/2px 100% no-repeat,linear-gradient(#8a80b0,#8a80b0) 50% 0/2px 100% no-repeat,linear-gradient(#8a80b0,#8a80b0) 100% 0/2px 100% no-repeat;opacity:.6}
+.knob{position:absolute;z-index:1;bottom:2px;left:50%;width:30px;height:40px;margin-left:-15px;border-radius:6px;pointer-events:none;background:linear-gradient(90deg,transparent 13px,#ffd166 13px,#ffd166 17px,transparent 17px),linear-gradient(#5b5670,#221f33);box-shadow:0 3px 8px #000,inset 0 1px 0 #a9a2c8}.lens[data-at=clear] .knob{left:16.6%}.lens[data-at=shades] .knob{left:83.4%}
+#eye7 [aria-pressed=true] .rec{animation:recspin 2.4s linear infinite}.rec{transform-box:fill-box;transform-origin:center}@keyframes recspin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){#eye7 .rec{animation:none!important}}
+#pick h2 small{display:block;font:600 18px/1.35 "Geist",sans-serif;color:#d3d8e6;margin-top:4px}
+
+.ph{display:none}
+/* Phones: little squares, three across, each with its icon. Swipe for more. */
+@media (max-width:760px){
+.rail{grid-auto-columns:calc((100vw - 52px)/3);gap:10px;padding-top:4px}.bar7 .rail{grid-auto-columns:calc((100vw - 88px)/3)}
+.pgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px}
+.rail li,.pgrid li{padding-top:0!important;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}.rail li::before,.pgrid li::before{display:none!important}
+a.trk.pst{display:block;padding:0;height:auto;min-height:0;box-shadow:none!important;border:0!important;background:none!important}
+a.pst .art{aspect-ratio:1!important;height:auto!important;min-height:0!important;border-radius:14px!important;border:1px solid rgba(255,255,255,.22)}a.pst .art::after{display:none!important}
+a.pst .art svg.pic{inset:0;margin:auto;width:52px;height:52px}
+a.pst .art .pl{left:6px!important;bottom:6px!important;width:26px!important;height:26px!important;font-size:10px!important;padding-left:2px;box-shadow:0 1px 6px #000}
+a.pst .tx{padding:7px 1px 0!important;min-height:0!important;background:none!important;border:0!important}
+a.pst b{font-size:17px;line-height:1.15;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+a.pst .m{font-size:15px;line-height:1.25;margin-top:3px}a.pst .m.by,a.pst .by{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ph{display:block}.wd{display:none}
+.rail .mo,.pgrid .mo{top:0;right:0;width:40px;height:40px;min-height:40px;padding:0;background:none!important;box-shadow:none;font-size:18px;text-shadow:0 1px 4px #000}
+.rail .mop,.pgrid .mop{padding:6px 0 0}.mop .vote,.mop .vote>div{display:grid!important;grid-template-columns:1fr!important;gap:8px}.mop .vote button{width:100%;min-width:0;padding:8px 6px;font-size:17px;min-height:46px}.mop .rep{font-size:16px}
+}
+
+
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 16px;background:rgba(7,8,13,.88);border-bottom:1px solid var(--rim);backdrop-filter:blur(8px)}
+.logo{font:400 22px "Black Han Sans",sans-serif;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+.logo .r{color:var(--red)}.logo .p{color:#b48cff}
+.logo em{font:700 13px/1 var(--mono);font-style:normal;letter-spacing:.12em;padding:5px 7px;border-radius:5px;background:var(--vio);color:var(--bg)}
+@media (max-width:520px){.top{flex-wrap:nowrap;padding:6px 14px}.logo{font-size:21px}.logo em{display:none}}
+.top a.back{white-space:nowrap;font:700 18px var(--head);color:var(--muted);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+
+
+.wrap{max-width:1040px;margin:0 auto;padding:18px 16px 50px}
+.deck{padding:14px;display:grid;gap:14px}
+.deck .drow h1{font:800 clamp(30px,6vw,44px)/1 var(--head);margin:0}
+.meter{display:flex;align-items:flex-end;gap:4px;height:28px}
+.meter i{width:6px;height:40%;border-radius:2px;background:linear-gradient(0deg,var(--red),#ff8a98);animation:eq 1s ease-in-out infinite alternate}
+.meter i:nth-child(2){animation-delay:-.4s}.meter i:nth-child(3){animation-delay:-.2s}.meter i:nth-child(4){animation-delay:-.7s}.meter i:nth-child(5){animation-delay:-.1s}
+.np{display:flex;align-items:center;gap:12px}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#05060a;border:1px solid var(--rim);border-radius:14px;padding:6px}
+.sw button{border:0;background:transparent;color:var(--muted);min-height:50px}
+.sw button[aria-pressed=true]{background:#1b2030;color:#fff;box-shadow:inset 0 0 0 1px #4a5878,0 0 0 1px rgba(0,0,0,.4)}
+.sw button[aria-pressed=true]::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red)}
+.hint{color:#dfe3ee;margin:0}
+.sw button{white-space:nowrap;padding:10px 8px}
+@media (max-width:760px){.wrap{padding-top:10px}.deck{padding:12px;gap:10px}.deck .np,.deck .tc{display:none}.deck .drow:first-child{display:none}.deck .hint{display:none}}
+#inside.inroom .deck,#inside.inroom #pick{display:none}
+#inside.finding #vMember,#inside.finding #vShow{display:none}
+.find{position:relative;margin-top:12px}
+.find input{width:100%;box-sizing:border-box;font:600 20px "Geist",sans-serif;min-height:60px;padding:10px 64px 10px 16px;border-radius:14px;border:2px solid #4a5878;background:#05060a;color:#fff;-webkit-appearance:none;appearance:none}
+.find input::placeholder{color:#b9c1d6;opacity:1}.find input::-webkit-search-cancel-button{display:none}
+.find input:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+.find button{position:absolute;right:6px;top:6px;width:48px;min-height:48px;padding:0;border:0;background:transparent;color:#fff;font-size:24px}
+#vFind h2{font:800 clamp(24px,5vw,32px)/1.15 var(--head);margin:18px 0 12px}#vFind .sub{font-size:19px}
+.who{color:var(--mc)!important;font-weight:800;font-size:18px}
+.rem{display:flex;align-items:center;gap:14px;min-height:60px;cursor:pointer;font:700 20px/1.25 var(--head);color:#fff}
+.rem input{flex:none;width:32px;height:32px;min-height:0;margin:0;accent-color:#ff2d4f}.rem small{display:block;font:500 17px/1.3 "Geist",sans-serif;color:#b9c1d6}
+
+
+#pick h2{font:800 clamp(26px,5vw,34px)/1.1 var(--head);margin:18px 0 12px}
+.chs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.chs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#pick h2{margin:14px 0 10px}}
+/* Each member is a neon sign on a lit stage: own color, own sign, own name. */
+.ch{all:unset;box-sizing:border-box;cursor:pointer;position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:184px;padding:12px 14px;border-radius:18px;border:2px solid color-mix(in srgb,var(--mc) 55%,#0b0d14);background:
+ radial-gradient(70% 46% at 50% 104%,color-mix(in srgb,var(--mc) 62%,transparent),transparent 72%),
+ conic-gradient(from 158deg at 22% -12%,transparent 0 6deg,color-mix(in srgb,var(--mc) 30%,transparent) 14deg,transparent 24deg),
+ conic-gradient(from 178deg at 82% -12%,transparent 0 4deg,color-mix(in srgb,var(--mc) 26%,transparent) 14deg,transparent 26deg),#07080d;-webkit-tap-highlight-color:transparent;transition:transform .18s,box-shadow .18s}
+.ch::after{content:"";position:absolute;inset:auto 0 0 0;height:34px;z-index:-1;background:radial-gradient(circle,var(--mc) 0 1.6px,transparent 2.4px) 0 0/17px 12px,radial-gradient(circle,#fff 0 1px,transparent 1.8px) 8px 6px/23px 15px;opacity:.55;-webkit-mask:linear-gradient(transparent,#000);mask:linear-gradient(transparent,#000)}
+.ch:hover{transform:translateY(-3px);box-shadow:0 10px 34px color-mix(in srgb,var(--mc) 38%,transparent)}
+.ch:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.sign{display:block;flex:none;color:var(--mc);filter:drop-shadow(0 0 5px var(--mc)) drop-shadow(0 0 14px color-mix(in srgb,var(--mc) 70%,transparent))}
+.sign *{vector-effect:non-scaling-stroke}
+.ch .sign{width:84px;height:84px;margin:0 auto auto}
+.ch .nm{font:800 32px/1.02 var(--head);color:#fff;text-shadow:0 0 12px color-mix(in srgb,var(--mc) 85%,transparent),0 2px 8px #000;margin-top:8px}
+.ch .nm.lg{font-size:27px}
+.ch .meta{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:5px;font:700 18px/1.2 "Geist",sans-serif;color:#fff;text-shadow:0 1px 5px #000,0 0 3px #000}
+.ch .meta span:last-child{display:flex}
+@media (max-width:760px){.ch{min-height:134px;padding:10px 12px}.ch .sign{position:absolute;right:8px;top:8px;width:58px;height:58px;margin:0}.ch .nm{font-size:29px}.ch .nm.lg{font-size:24px}.ch .ko{position:absolute;left:12px;top:12px}}
+.ch .ko{font:700 18px/1 "Geist",system-ui,sans-serif;color:#fff;opacity:.92;text-shadow:0 1px 4px #000}
+/* My bias shortcut */
+.mine{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:14px;margin-top:14px;padding:12px 16px;min-height:88px;border-radius:18px;border:3px solid var(--mc);background:radial-gradient(80% 160% at 0 50%,color-mix(in srgb,var(--mc) 40%,transparent),transparent 75%),#0a0c13;box-shadow:0 0 24px color-mix(in srgb,var(--mc) 35%,transparent)}
+.mine:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.mine .sign{width:58px;height:58px}.mine b{display:block;font:800 28px/1.1 var(--head);color:#fff}.mine small{font:600 18px/1.3 "Geist",sans-serif;color:#fff}.mine i{margin-left:auto;font:800 30px var(--head);font-style:normal}
+/* Inside a member's page: always see who, always one tap to switch */
+.rbar{position:sticky;top:var(--hh,66px);z-index:4;margin:0 -16px;padding:8px 16px;background:#07080d;border-bottom:3px solid var(--mc)}
+.rrow{display:flex;align-items:center;gap:10px}.rrow .sign{width:44px;height:44px}
+.rrow h2{font:800 clamp(24px,6.5vw,36px)/1.05 var(--head);margin:0;flex:1}
+.rrow button{min-height:52px;padding:8px 14px;font-size:18px}
+.swp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:10px 0 4px;max-height:70vh;overflow:auto}
+@media (max-width:760px){.swp{grid-template-columns:1fr 1fr}}
+.swp button{justify-content:flex-start;gap:8px;min-height:62px;padding:6px 10px;font-size:19px;text-align:left;border:2px solid color-mix(in srgb,var(--mc) 60%,#0b0d14)}
+.swp .sign{width:36px;height:36px}.swp button[aria-current]{background:color-mix(in srgb,var(--mc) 32%,#0a0c13);border-color:#fff}
+.fav[aria-pressed=true]{background:color-mix(in srgb,var(--mc) 30%,#0a0c13);border-color:var(--mc)}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.two2 button{padding:10px 6px;font-size:18px;min-height:60px}
+.showall{width:100%;min-height:60px;font-size:20px;border:2px solid #4a5878;margin-top:4px}
+.backall{margin-top:14px}
+
+
+.set{margin-top:18px;padding:16px;display:grid;gap:12px}
+.set h2{font:800 clamp(28px,6vw,40px)/1.05 var(--head);margin:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sub{color:var(--muted);margin:0}
+.tl{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.trk{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:14px;border-radius:12px;background:#05060a;border:1px solid var(--rim);text-decoration:none;min-height:64px;border-left:4px solid var(--mc,var(--red))}
+.trk:hover{border-color:#4a5878;border-left-color:var(--mc,var(--red));background:#0a0c13}
+.trk .n{font:700 16px var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.trk b{display:block;font:700 21px/1.3 var(--head);color:#fff}
+.trk .m{display:block;color:#d3d8e6;font-size:17px;margin-top:2px}
+.trk .who{display:inline-flex;align-items:center;gap:6px;color:#fff;font-weight:700}
+.trk .play{font:700 17px var(--mono);letter-spacing:.04em;color:#fff;padding:10px 12px;border-radius:8px;border:1px solid var(--rim);background:#141824;white-space:nowrap}
+.trk:hover .play{background:var(--red);border-color:var(--red)}
+.off{font:700 12px/1 var(--mono);letter-spacing:.1em;color:#07080D;background:#ffd166;border-radius:4px;padding:3px 6px;margin-right:6px;vertical-align:2px}
+@media (max-width:520px){.trk{grid-template-columns:minmax(0,1fr) auto;gap:10px}.trk .n{display:none}.trk .play{padding:10px}}
+.nlab{font:700 20px var(--head)}
+#nPick{width:100%;min-height:64px;font:700 21px var(--head);background:#05060a;color:#fff;border:2px solid #4a5878;border-radius:12px;padding:10px 12px}
+.nnav{display:grid;grid-template-columns:1fr 1fr;gap:10px}.nnav button{min-height:60px;font-size:20px}.nnav button:disabled{opacity:.4;cursor:default}
+#nBody{display:grid;gap:10px;margin-top:8px}.nsub{font-size:19px}
+.nm1{border:1px solid var(--rim);border-radius:14px;background:#141824}
+.nm1 summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:72px;padding:12px 14px;border-radius:14px}
+.nm1 .sign{width:40px;height:40px}
+.nm1 summary::-webkit-details-marker{display:none}
+.nm1 summary:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.nm1 summary b{font:800 23px var(--head);flex:1}.nm1 summary span{font-size:18px;color:#dfe3ee;white-space:nowrap}
+.nm1 summary::after{content:"+";font:700 28px var(--mono);width:22px;text-align:center}.nm1[open] summary::after{content:"–"}
+.nm1 .tl{padding:0 10px 10px}
+.night h3{font:800 clamp(24px,5vw,32px)/1.05 var(--head);margin:0;text-transform:uppercase;letter-spacing:.02em}
+.rep{justify-self:end;display:inline-flex;align-items:center;min-height:44px;padding:4px 6px;font:600 16px "Geist",sans-serif;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.rep:hover{color:#ff8a98}
+.tl li{display:grid}
+.more{display:flex;flex-wrap:wrap;gap:10px}
+.vote{margin:4px 0 6px;display:grid;gap:8px}
+.vote>button{width:100%;min-height:60px;font-size:20px;border:2px solid #4a5878}
+.vopts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.vopts button{min-height:68px;font-size:21px;padding:8px 4px;color:#fff;background:var(--ac);border-color:var(--ac)}
+.vmsg{margin:0;font-size:19px;font-weight:700;color:#fff}
+.acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:560px){.acts{grid-template-columns:1fr 1fr}}
+.acts button{flex-direction:column;gap:3px;font-size:20px;min-height:68px;padding:10px 8px}
+.acts button small{font:700 17px/1.2 "Geist",sans-serif;color:#dfe3ee}
+.acts button[aria-pressed=true]{background:var(--ac,#3a4560);border-color:#fff;box-shadow:0 0 0 2px #fff;color:#fff}
+.acts button[aria-pressed=true] small{color:#fff}
+.acth{margin:18px 0 4px;padding:12px 14px;border-radius:12px;background:var(--ac);color:#fff}
+.dayh{margin:20px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--mc,#4a5878)}.dayh h3{font:800 26px/1.15 var(--head);color:#fff;margin:0}.dayh p{margin:3px 0 0;font-size:19px;color:#d3d8e6}
+.acth h3{font:800 26px/1.1 var(--head);margin:0}
+.acth p{margin:4px 0 0;font-size:18px;color:#fff}
+
+/* The Side Bar */
+.logo em{background:#ffd166;color:#14101f}
+.sbh{padding:10px 2px 0}.sbh h1{font:400 clamp(46px,13vw,84px)/.95 var(--hf);margin:0;color:#fff;text-shadow:0 0 26px rgba(255,209,102,.5)}.sbh p{margin:10px 0 0;font-size:21px;line-height:1.4;color:#e6dff2}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 0}
+.tabs button{flex-direction:column;gap:6px;min-height:148px;padding:14px 8px;border-radius:20px;border:3px solid #4a4468;background:#1a1129;color:#fff;font:400 clamp(23px,6.4vw,32px)/1.05 var(--hf)}
+.tabs svg{height:54px;width:auto;max-width:100%;overflow:visible}.tabs small{font:700 18px/1.2 "Geist",sans-serif;color:#d9cfe8}
+.tabs [aria-pressed=true]{border-color:var(--tc);background:color-mix(in srgb,var(--tc) 20%,#1a1129);box-shadow:0 0 24px color-mix(in srgb,var(--tc) 34%,transparent)}
+.bar7{margin-top:16px}.bar7 .pgrid{margin-top:14px}.bar7 .showall{margin:16px 0 10px}
+.ahl{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:26px;padding:18px;border-radius:18px;border:2px solid #6b2a44;background:#1c0c1a;text-decoration:none}.ahl b{display:block;font:400 26px/1.1 var(--hf);color:#ff8a98}.ahl span span{display:block;margin-top:4px;font-size:19px;line-height:1.35;color:#e6dff2}.ahl i{font-style:normal;font-size:26px}
+.note{margin:22px 2px 0;font-size:19px;color:#d9cfe8}
+footer{text-align:center;color:#d3cbe2;font-size:18px;line-height:1.5;padding:24px 16px 40px;border-top:1px solid var(--rim)}footer a{color:#fff;font-weight:700}
+@media (max-width:760px){a.pst .m{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="https://djspinthat.net/" aria-label="DJ Spin That home">DJ <span class="r">Spin</span> <span class="p">That</span><em>THE SIDE BAR</em></a><a class="back" href="https://djspinthat.net/moments.html">← Journal</a></header>
+<main class="wrap" id="inside">
+ <div class="sbh"><h1>The Side Bar</h1><p>Bangtan in glasses. Bangtan drinking water. We need to sit down.</p></div>
+ <div class="tabs" role="group" aria-label="Pick a side">
+  <button type="button" data-tab="eye" aria-pressed="true" style="--tc:#ffd166"><svg viewBox="0 0 84 48" fill="none" stroke="#ffd166" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><circle cx="21" cy="26" r="17" fill="#ffd166" fill-opacity=".16"/><circle cx="63" cy="26" r="17" fill="#ffd166" fill-opacity=".16"/><g stroke-width="1.3"><circle cx="21" cy="26" r="11.5"/><circle cx="63" cy="26" r="11.5"/></g><circle cx="21" cy="26" r="6" fill="#ffd166" stroke="none"/><circle cx="63" cy="26" r="6" fill="#ffd166" stroke="none"/><path d="M38 23c2-4 6-4 8 0M4 22L1 13M80 22l3-9"/></svg>The Spec Check<small id="nEye"></small></button>
+  <button type="button" data-tab="bar" aria-pressed="false" style="--tc:#3fe0e6"><svg viewBox="0 0 62 84" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M35 76L42 14l14-6" stroke="#fff" stroke-width="7"/><path d="M35 76L42 14l14-6" stroke="#ff5468" stroke-width="3"/><path d="M12 44h38l-4 36H16z" fill="#3fe0e6" fill-opacity=".75"/><path d="M8 26h46l-7 56H15z" stroke="#3fe0e6" stroke-width="3"/></svg>The Straw Bar<small id="nBar"></small></button>
+ </div>
+ <section class="bar7" id="eye7" aria-labelledby="e7h"><p>Loading…</p></section>
+ <section class="bar7" id="bar7" aria-labelledby="b7h" hidden></section>
+ <p class="note">Every cam opens on the post of the fan who filmed it. Is one yours and you want it down, or did we miss a good one? DM <a href="https://www.instagram.com/djspinthat0613/" target="_blank" rel="noopener">@djspinthat0613</a>.</p>
+ <a class="ahl" href="after-hours.html"><span><b>After Hours · 18+</b><span>Where the really dangerous cams live.</span></span><i aria-hidden="true">→</i></a>
+</main>
+<footer><p style="margin:0 0 12px">DJ Spin That is free and fan-made. <a href="https://djspinthat.net/">Support the site →</a></p>OT7 · Not affiliated with BTS, HYBE or BIGHIT MUSIC. Clips belong to the fans who filmed them: we only link to their posts.</footer>
+<script>
+(()=>{
+let R=[],C=[],SH={},ORD={},more={},tab="eye";
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const tr=p=>{try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:String(p).slice(0,200),title:String(p),event:true})}catch(e){}};
+const load=u=>fetch(u,{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()});
+
+const LOOK={
+ rm:["#6b9bff","tree",'<path d="M50 88V52M50 66l-15-11M50 60l16-12M36 88h28"/><path d="M27 55c-10-1-13-13-4-18 0-11 13-15 19-8 5-10 21-9 24 1 11-2 17 10 9 17 3 8-8 13-15 8"/>'],
+ jin:["#ff8fc8","moon",'<path d="M62 15a37 37 0 1 0 23 55A31 31 0 0 1 62 15z"/><path d="M78 20v16M70 28h16M88 46v8M84 50h8"/>'],
+ suga:["#e6f1ff","piano keys",'<rect x="12" y="24" width="76" height="54" rx="6"/><path d="M31 78V55M50 78V55M69 78V55"/><path d="M25 24v31h12V24M44 24v31h12V24M63 24v31h12V24"/>'],
+ jhope:["#ff8f3a","sun",'<circle cx="50" cy="50" r="18"/><path d="M50 12v12M50 76v12M12 50h12M76 50h12M23 23l9 9M68 68l9 9M77 23l-9 9M32 68l-9 9"/>'],
+ jimin:["#3fe0e6","butterfly",'<path d="M50 34v40"/><path d="M50 34c-2-8-7-14-13-17M50 34c2-8 7-14 13-17"/><path d="M50 50C40 26 12 20 11 34c-1 14 16 23 39 18"/><path d="M50 50c10-24 38-30 39-16 1 14-16 23-39 18"/><path d="M50 54c-18 1-29 11-24 22 6 12 22 2 24-14"/><path d="M50 54c18 1 29 11 24 22-6 12-22 2-24-14"/>'],
+ v:["#45e58c","tiger paw",'<path d="M50 47c-13 0-25 15-25 26 0 9 8 12 14 9 7-3 15-3 22 0 6 3 14 0 14-9 0-11-12-26-25-26z"/><ellipse cx="20" cy="45" rx="7" ry="10" transform="rotate(-22 20 45)"/><ellipse cx="38" cy="27" rx="8" ry="11" transform="rotate(-8 38 27)"/><ellipse cx="62" cy="27" rx="8" ry="11" transform="rotate(8 62 27)"/><ellipse cx="80" cy="45" rx="7" ry="10" transform="rotate(22 80 45)"/>'],
+ jk:["#ffd24a","gold record",'<circle cx="50" cy="50" r="38"/><circle cx="50" cy="50" r="13"/><circle cx="50" cy="50" r="3"/><path d="M50 21a29 29 0 0 1 29 29M50 79a29 29 0 0 1-29-29"/>'],
+ ot7:["#b98cff","heart",'<path d="M50 86C10 58 10 40 14 30c7-15 28-14 36 3 8-17 29-18 36-3 4 10 4 28-36 56z"/><path d="M30 44h40M36 56h28"/>']};
+const col=r=>(LOOK[r.id]||LOOK.ot7)[0];
+const SIGN=r=>`<svg class="sign" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${(LOOK[r.id]||LOOK.ot7)[2]}</svg>`;
+
+const fmt=d=>{if(!d)return"";const[y,m,dd]=d.split("-").map(Number);return new Date(y,m-1,dd).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})};
+const night=s=>`${s.city} ${String(s.night||"").replace(" (FESTA)","")}`;
+const where=c=>{const s=SH[c.show];return s?`${night(s)} · ${fmt(s.date)}`:(c.place||"")};
+const host=u=>{try{const h=new URL(u).hostname.replace(/^www\./,"");return h.includes("youtu")?"YouTube":h.includes("instagram")?"Instagram":h.includes("threads")?"Threads":h.includes("tiktok")?"TikTok":h}catch(e){return"link"}};
+const repHref=(c,r)=>"mailto:djspinthat0613@gmail.com?subject="+encodeURIComponent("The Side Bar: report a cam")+"&body="+encodeURIComponent(`Cam: ${r.name||""} · ${c.song} · ${c.what}\nWhere: ${where(c)}\nLink: ${c.url}\nWhat's wrong (inappropriate, member hate, sasaeng, AI or AI edit, wrong credit, taken down, other):\n`);
+
+const SHORT={"All she wants for Christmas": "Christmas wish",
+ "All white in green lights": "All white",
+ "Black jacket, side profile": "Side profile",
+ "Black leather in the spotlight": "Black leather",
+ "Black sleeveless, stage stroll": "Black sleeveless",
+ "Black tank and jeans": "Tank and jeans",
+ "Black vest, arms up": "Black vest",
+ "Blue lights and shadow dancers": "Blue lights",
+ "Caught on the 360 stage": "360 stage",
+ "Close enough to share breakfast": "So close",
+ "Crouches down and locks eyes": "Locks eyes",
+ "Dance break in orange lights": "Dance break",
+ "Daytime to show time edit": "Show time",
+ "First look at the haircut": "New haircut",
+ "Fixing his outfit on stage": "Outfit fix",
+ "Glove and long sleeves in teal lights": "Glove, teal lights",
+ "Glowing out of the dark": "Glowing",
+ "Goodbye to the long hair": "Long hair goodbye",
+ "Hands up in teal lights": "Hands up",
+ "Happy Hobi up close": "Happy Hobi",
+ "He turned right to us": "Turned to us",
+ "Hip shake, then the shy smile": "Hip shake",
+ "His kind of adrenaline": "Adrenaline",
+ "Hobi at the last show of the year": "Last show",
+ "Hobi driving everyone crazy": "Crazy Hobi",
+ "Hobi never switches off": "Hobi, always on",
+ "Hot and cute with the haircut": "Hot haircut",
+ "In-ears out to hear the crowd": "In-ears out",
+ "J-Hope focus · the filmer's 2nd best ever": "J-Hope focus",
+ "Jersey in blue lights": "Jersey, blue lights",
+ "Jimin focus on the last Singapore night": "Jimin focus",
+ "Jimin focus, up close": "Jimin up close",
+ "Jimin on the run": "Jimin running",
+ "Jimin with the perm": "Jimin's perm",
+ "Jin, Jimin & Jung Kook": "Jin, Jimin, JK",
+ "Jumping Joonie, dimples and all": "Jumping Joonie",
+ "Jung Kook & Jin": "JK & Jin",
+ "Jung Kook in the rain": "JK in rain",
+ "Jung Kook up close": "JK up close",
+ "Looking straight into the lens": "Eyes on us",
+ "Namjoon focus, best part": "Namjoon focus",
+ "Namjoon is huge (with V)": "Huge Namjoon",
+ "Number 04 jersey, with Jung Kook": "04 jersey",
+ "Off come the Santa pants": "Santa pants off",
+ "One for the single ladies": "Single ladies",
+ "One more look at him": "One more look",
+ "Pink hair, all black": "Pink hair",
+ "RM & Jung Kook, the strap snap": "Strap snap",
+ "RM comes over to their side": "RM comes over",
+ "RM reads a fan's sign": "Reads a sign",
+ "Rapping in a black jacket": "Rapping",
+ "Right before the shoulders came out": "Before the shoulders",
+ "Sleeveless black, pointing up": "Sleeveless black",
+ "So handsome with the haircut": "Handsome haircut",
+ "So many dance moves": "Dance moves",
+ "Soaked by Yoongi's water spray": "Water spray",
+ "Stay on this side a little longer": "Stay longer",
+ "Striped top in red lights": "Striped top",
+ "Suga & J-Hope in one frame": "SOPE",
+ "Suga comes down close": "Suga up close",
+ "Suga focus on the last Singapore night": "Suga focus",
+ "Suga in the rain": "Rainy Suga",
+ "Suga looks huge up close": "Huge Suga",
+ "Suga with the mic": "Suga, mic",
+ "Suga, Jung Kook & V triple shot": "Suga, JK, V",
+ "Tae in leopard print": "Leopard print",
+ "Tattoo through the sheer top": "Sheer top",
+ "That dreamy last look": "Dreamy look",
+ "That outfit is dangerous": "Dangerous outfit",
+ "The Day 4 outfit": "Day 4 outfit",
+ "The Min Yoongi effect": "Yoongi effect",
+ "The Night 1 fit": "Night 1 fit",
+ "The Single Ladies moment": "Single Ladies",
+ "The abs, up close": "The abs",
+ "The bicep flex she almost missed": "Bicep flex",
+ "The choreo you can't stop replaying": "That choreo",
+ "The cold stare at the end": "Cold stare",
+ "The glasses win again": "The glasses",
+ "The jacket comes off": "Jacket off",
+ "The look of betrayal": "Betrayed look",
+ "The pink hair debut": "Pink hair",
+ "The shot they waited for": "The shot",
+ "The view from the back of the stage": "Back view",
+ "Too hot for her main account": "Too hot",
+ "Too hot in Singapore": "Too hot",
+ "Too hot to handle": "Too hot",
+ "Up close in purple lights": "Purple lights",
+ "V & Jung Kook": "V & JK",
+ "V & Jung Kook · the neck grab": "Neck grab",
+ "V focus on the last night": "V focus",
+ "Vocals under the fireworks": "Fireworks vocals",
+ "Water and ice cool-down": "Water and ice",
+ "Water and the jacket comes off": "Jacket off",
+ "Water break behind the camera": "Water break",
+ "Water break by the stage lift": "Water break",
+ "Water break in reindeer ears": "Reindeer ears",
+ "Water break in the elf outfit": "Elf water break",
+ "Water break while V is talking": "Water break",
+ "Water break · All 7": "Water break",
+ "Water break · Jimin & Jin": "Jimin & Jin",
+ "Water break · Jin & Jung Kook": "Jin & JK",
+ "Water break · RM & Jung Kook": "RM & JK",
+ "Water break · V & RM": "V & RM",
+ "Weak in the knees": "Weak knees",
+ "White graphic tee, arms wide": "Arms wide",
+ "White hood, before he performs": "White hood",
+ "White jacket on the big screen": "White jacket",
+ "White tee and glasses": "Tee and glasses",
+ "White tee, hands on hips": "Hands on hips",
+ "Wiping off the sweat": "Wiping sweat",
+ "Yoongi turns into Agust D": "Agust D mode",
+ "You know what comes next": "You know…"};
+const shorty=s=>SHORT[s]||(s.split(/\s+/).length>3?s.split(/ · |, /)[0]:s);
+const siteOf=s=>s.replace(/ on Instagram$/," ·\u00a0IG").replace(/ on TikTok$/," ·\u00a0TT").replace(/ on YouTube$/," ·\u00a0YT").replace(/ on Threads$/," ·\u00a0Threads");
+
+const phoneTx=(c,r,t,foc,inNight,who,bar)=>{const m=bar?(c.member==="ot7"?(c.what.split(" · ")[1]||r.name).replace("Jung Kook","JK"):r.name):[who?r.name:"",inNight?"":where(c)].filter(Boolean).join(" · ");return `<span class="ph"><b>${c.check?'<span class="off new">NEW</span>':""}${esc(foc&&!bar?shorty(t):t)}</b>${m?`<span class="m">${esc(m)}</span>`:""}<span class="m by"><span class="sr">Filmed by </span>${esc(siteOf(c.credit))}</span></span>`};
+// One cam = one tap: title, night, filmer. "Which act" and "Report" sit behind the ... button.
+const trk=(c,i,inNight,who,bar,pic)=>{const r=R.find(x=>x.id===c.member)||{},foc=c.song==="Focus cam",s=SH[c.show],t=bar?(s?night(s):c.place||"ARIRANG tour"):foc?c.what:c.song,sub=(bar?[c.member==="ot7"?c.what.split(" · ")[1]||r.name:r.name,s?fmt(s.date):""]:[who?r.name:"",foc||/ focus$/.test(c.what)?"":c.what,inNight?"":where(c)]).filter(Boolean).join(" · ");return `<li style="--mc:${r.id?col(r):"#b48cff"}"><a class="trk pst" href="${esc(c.url)}" target="_blank" rel="noopener" data-tr="${esc(c.member)}">${art(c,r,'<span class="pl" aria-hidden="true">▶</span>',pic)}<span class="tx">${phoneTx(c,r,t,foc,inNight,who,bar)}<span class="wd"><b>${c.check?'<span class="off new">NEW · TO REVIEW</span>':""}${c.official?'<span class="off">OFFICIAL</span>':""}${esc(t)}</b>${sub?`<span class="m">${esc(sub)}</span>`:""}<span class="m by"><span class="sr">Filmed by </span>${esc(c.credit)}</span></span></span></a><button type="button" class="mo" data-mo aria-expanded="false" aria-label="More about ${esc(t)}">⋯</button><div class="mop" hidden><a class="rep" href="${esc(repHref(c,r))}">Report this cam</a></div></li>`};
+// Poster pictures: a neon drawing per song, or the member's own sign. The lights move a little from poster to poster.
+const PIC={
+ fire:'<path d="M50 8c4 15 21 21 21 41a21 21 0 0 1-42 0c0-10 6-15 8-23 5 3 7 7 8 12 5-8 7-18 5-30z"/><path d="M50 66c-8 0-11-6-9-13 2-5 7-8 9-14 3 6 9 9 9 16 0 6-3 11-9 11z"/>',
+ swim:'<path d="M8 32c9-10 17-10 26 0s17 10 26 0 17-10 26 0M8 47c9-10 17-10 26 0s17 10 26 0 17-10 26 0M8 62c9-10 17-10 26 0s17 10 26 0 17-10 26 0"/><circle cx="68" cy="14" r="7"/>',
+ mic:'<g transform="rotate(38 50 40)"><rect x="39" y="6" width="22" height="26" rx="11"/><path d="M39 21h22M43 32l3 36h8l3-36"/></g><path d="M16 60l-8 6M22 70l-6 6M84 14l8-6M88 26l9-2"/>',
+ love:'<path d="M50 70C16 47 14 30 20 21c7-11 23-9 30 5 7-14 23-16 30-5 6 9 4 26-30 49z"/><path d="M50 26l-8 12 13 8-8 11 3 13"/>',
+ ufo:'<ellipse cx="50" cy="30" rx="34" ry="10"/><path d="M33 23c2-20 32-20 34 0M36 42L24 72M64 42l12 30M50 44v26"/><path d="M30 31h.1M50 34h.1M70 31h.1"/>',
+ bolt:'<path d="M57 4L28 43h18l-6 33 32-43H53z"/>',
+ run:'<path d="M12 16l24 24-24 24M38 16l24 24-24 24M64 16l24 24-24 24"/>',
+ two:'<path d="M26 26c0-15 24-15 24 0 0 12-24 20-24 32h25M62 58h.1"/><rect x="70" y="16" width="19" height="42" rx="9.5"/>',
+ shield:'<path d="M50 6l30 10c1 28-8 46-30 58C28 62 19 44 20 16z"/><path d="M37 40l10 10 18-22"/>',
+ body:'<circle cx="38" cy="40" r="25"/><circle cx="62" cy="40" r="25"/>',
+ sun:'<circle cx="50" cy="42" r="15"/><path d="M50 10v9M50 65v9M18 42h9M73 42h9M27 19l7 7M66 58l7 7M73 19l-7 7M34 58l-7 7"/>',
+ crown:'<path d="M18 62V24l17 16 15-28 15 28 17-16v38zM18 70h64"/>',
+ speaker:'<rect x="28" y="4" width="44" height="72" rx="6"/><circle cx="50" cy="50" r="16"/><circle cx="50" cy="50" r="5"/><circle cx="50" cy="20" r="7"/>',
+ star:'<path d="M50 6l10 22 24 3-18 16 5 24-21-12-21 12 5-24-18-16 24-3z"/>',
+ butter:'<path d="M14 44l16-18h54L70 44zM14 44v18h56V44M70 62l14-18V26M34 44v18"/>',
+ pulse:'<path d="M6 42h20l8-22 12 44 12-34 7 12h29"/>',
+ cup:'<path d="M28 24h44l-6 50H34zM24 24h52M54 24l6-20 16-1M31 44h38"/>',
+ drop:'<path d="M50 6c14 20 24 31 24 45a24 24 0 0 1-48 0C26 37 36 26 50 6z"/><path d="M37 52a13 13 0 0 0 11 13"/>',
+ smile:'<circle cx="50" cy="40" r="32"/><path d="M34 46c6 14 26 14 32 0M39 29v5M61 29v5"/>',
+ specs:'<circle cx="28" cy="42" r="17"/><circle cx="72" cy="42" r="17"/><path d="M45 40c3-4 7-4 10 0M12 36L6 24M88 36l6-12"/>',
+ vspecs:'<circle cx="27" cy="43" r="19"/><circle cx="73" cy="43" r="19"/><g stroke-width="1.5"><circle cx="27" cy="43" r="12.5"/><circle cx="73" cy="43" r="12.5"/></g><g fill="currentColor" stroke="none"><circle cx="27" cy="43" r="6"/><circle cx="73" cy="43" r="6"/></g><path d="M46 39c2-4 6-4 8 0M8 38L3 25M92 38l5-13"/>',
+ vshades:'<g fill="#0b0814"><circle cx="27" cy="43" r="19"/><circle cx="73" cy="43" r="19"/></g><g stroke-width="1.5"><circle cx="27" cy="43" r="12.5"/><circle cx="73" cy="43" r="12.5"/></g><g fill="currentColor" stroke="none"><circle cx="27" cy="43" r="6"/><circle cx="73" cy="43" r="6"/></g><path d="M46 39c2-4 6-4 8 0M8 38L3 25M92 38l5-13"/>',
+ cut:'<circle cx="30" cy="62" r="10"/><circle cx="70" cy="62" r="10"/><path d="M36 54L68 6M64 54L32 6"/>',
+ fit:'<path d="M34 10L12 22l7 18 9-4v36h44V36l9 4 7-18-22-12c-4 9-28 9-32 0z"/>',
+ note:'<path d="M38 60V16l36-8v44"/><ellipse cx="29" cy="61" rx="10" ry="8"/><ellipse cx="65" cy="53" rx="10" ry="8"/>',
+ door:'<path d="M28 74V8h44v66M18 74h64M62 40v6M40 74V20l-12-12"/>',
+ globe:'<circle cx="50" cy="40" r="32"/><ellipse cx="50" cy="40" rx="50" ry="12" transform="rotate(-18 50 40)"/>'};
+const SP={"fya":"fire","fire":"fire","swim":"swim","mic drop":"mic","fake love":"love","blood sweat & tears":"love","aliens":"ufo","hooligan":"bolt","like animals":"bolt","run bts":"run","2.0":"two","not today":"shield","body to body":"body","into the sun":"sun","idol":"crown","soundcheck":"speaker","dynamite":"star","butter":"butter","my universe":"globe","merry go round":"star","spring day":"sun","normal":"pulse","please":"note","come over":"door","magic shop":"door","coffee":"drop","they don't know 'bout us":"note"};
+// No song named: take the picture from what the cam shows, else the member's own sign.
+const isSip=c=>!!c.straw||!!c.splash||/water break|^water\b|cool-down|\bstraws?\b|\bsips?\b/i.test(c.what||"");
+const KW=[[/splash|water fight|water spray/i,"drop"],[/water break|^water\b|cool-down|\bstraws?\b/i,"cup"],[/water|sweat|soak|drip|ice\b/i,"drop"],[/hair|haircut/i,"cut"],[/glasses|specs/i,"specs"],[/smil|happy|laugh|giggl/i,"smile"],[/outfit|vest|jacket|tee\b|hat\b|sleeve|shirt|suit|dressed|black\b/i,"fit"],[/danc|moves|hips?\b|jump/i,"note"],[/fire|burn|hot\b/i,"fire"]];
+const picOf=c=>PIC[SP[songOf(c)]]||(k=>k&&PIC[k[1]])(KW.find(k=>k[0].test(c.what||"")));
+const seed=c=>{let n=7;for(const x of String(c.url))n=(n*31+x.charCodeAt(0))>>>0;return n};
+const art=(c,r,extra,pic)=>{const p=pic||picOf(c),n=seed(c);return `<span class="art" aria-hidden="true" style="--x:${14+n%30}%;--y:${58+(n>>5)%32}%;--t:${(n>>9)%15-7}deg"><svg class="pic" viewBox="0 0 100 ${p?80:100}" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">${p||(LOOK[r.id]||LOOK.ot7)[2]}</svg>${extra||""}</span>`};
+
+const nightRank=c=>{if(SH[c.show])return ORD[c.show];const p=c.place||"";if(/^Comeback Live/.test(p))return-1;const o=Object.values(SH).filter(s=>s.city&&p.startsWith(s.city)&&C.some(x=>x.show===s.id)).map(s=>ORD[s.id]);const a=o.length?o:Object.values(SH).filter(s=>s.city&&p.startsWith(s.city)&&s.date<=new Date().toISOString().slice(0,10)).map(s=>ORD[s.id]);return a.length?Math.min(...a)-.5:-2};
+const newest=l=>l.map((c,i)=>[c,nightRank(c),i]).sort((a,b)=>b[1]-a[1]||b[2]-a[2]).map(x=>x[0]);
+
+const nCams=n=>`${n} cam${n===1?"":"s"}`;
+
+const songOf=c=>String(c.song||"").split(/ · | \+ /)[0].replace(/\s*\(.*?\)/g,"").trim().toLowerCase();
+
+// 12 cams first, then 24 more per tap.
+const grid=(k,l,p)=>{const n=12+24*(more[k]||0);return `<ol class="pgrid">${l.slice(0,n).map((c,i)=>trk(c,i,false,true,true,p(c))).join("")}</ol>${l.length>n?`<button type="button" class="showall" data-more="${k}">Show ${Math.min(24,l.length-n)} more</button>`:""}`};
+// The Straw Bar: any cam about a water break, or one marked "straw": true (drinking) or "splash": true (throwing water). Tap a cup to see one member. Cards show just the tour stop and night.
+let sipper="";
+const sips=(c,r)=>c.member===r.id||c.member==="ot7"&&(/All 7/.test(c.what)||(c.what.split(" · ")[1]||"").split(/, | & /).includes(r.name));
+function drawBar(){
+ const l=newest(C.filter(c=>isSip(c)&&!c.afterHours)),e=$("bar7");e.hidden=!l.length;if(!l.length)return;
+ const seven=R.filter(r=>r.id!=="ot7"),of=r=>l.filter(c=>sips(c,r)),w=seven.find(r=>r.id===sipper),now=w?of(w):l;
+ const cup=r=>{const k=of(r).length,c=col(r);return `<li><button type="button" data-cup="${esc(r.id)}" aria-pressed="${r===w}" style="--mc:${c}"${k?"":" disabled"}><svg viewBox="0 0 62 84" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M35 76L42 14l14-6" stroke="#fff" stroke-width="7"/><path d="M35 76L42 14l14-6" stroke="#ff5468" stroke-width="3"${k?' class="sip"':' stroke-dasharray="6 7"'}/><path d="${k?"M12 44h38l-4 36H16z":"M15 72h32l-1 8H16z"}" fill="${c}" fill-opacity=".75"/><path d="M8 26h46l-7 56H15z" stroke="${c}" stroke-width="3"/></svg>${esc(r.name)}<small>${k?nCams(k):"still thirsty"}</small></button></li>`};
+ e.innerHTML=`<h2 id="b7h">The Straw Bar</h2><p>Bangtan water breaks and water fights. Seven straws, zero shame, and somehow we’re the thirsty ones. Tap a cup to pick your member.</p><button type="button" class="barshare" id="barShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>${w?`Share ${esc(w.name)}’s sips`:"Share the Straw Bar"}</button><p class="barmsg" id="barMsg" role="status"></p><ul class="cups">${seven.map(cup).join("")}</ul><div class="shelf"><div><h3 role="status">Now sipping${w?`: ${esc(w.name)}`:""}</h3><p>${nCams(now.length)}</p></div></div>${w?`<button type="button" class="allsip" data-cup="">Show all 7</button>`:""}${grid("bar",now,()=>undefined)}`}
+// Share: the link opens right at the Straw Bar , with the same cup picked: #straw-bar or #straw-bar-suga.
+async function shareBar(){
+ const w=R.find(r=>r.id===sipper),url="https://djspinthat.net/side-bar.html#straw-bar"+(w?"-"+w.id:""),m=$("barMsg");
+ const text=w?`${w.name} at The Straw Bar 🥤 BTS water breaks`:"The Straw Bar 🥤 BTS water breaks from all 7";
+ tr("side-bar/share/straw-bar"+(w?"-"+w.id:""));
+ if(navigator.share)try{await navigator.share({title:"The Straw Bar · DJ Spin That",text,url});return}catch(e){if(e&&e.name==="AbortError")return}
+ try{await navigator.clipboard.writeText(url);m.textContent="Link copied! Paste it anywhere."}
+ catch(e){m.innerHTML=`Press and hold to copy: <a href="${esc(url)}">${esc(url)}</a>`}
+}
+$("bar7").addEventListener("click",e=>{if(e.target.closest("#barShare"))shareBar()});
+$("bar7").addEventListener("click",e=>{const b=e.target.closest("[data-cup]");if(!b)return;const id=b.dataset.cup;more.bar=0;sipper=id===sipper?"":id;drawBar();const f=$("bar7").querySelector(sipper?`[data-cup="${sipper}"]`:"[data-cup]:not(:disabled)");if(f)f.focus({preventScroll:true})});
+// The Spec Check: any cam marked "specs": "clear" (glasses) or "shades" (sunglasses). A group cam can say who is wearing them with "specsWho": ["suga","jhope"].
+let eyeWho="",eyeKind="";
+const eyes=(c,r)=>c.specsWho?c.specsWho.includes(r.id):c.member===r.id||c.member==="ot7";
+const eyeKinds={clear:"Glasses","":"Both",shades:"Shades"};
+function drawEye(){
+ const all=newest(C.filter(c=>c.specs&&!c.afterHours)),e=$("eye7");e.hidden=!all.length;if(!all.length)return;
+ const l=all.filter(c=>!eyeKind||c.specs===eyeKind),seven=R.filter(r=>r.id!=="ot7"),of=r=>l.filter(c=>eyes(c,r)),w=seven.find(r=>r.id===eyeWho),now=w?of(w):l;
+ const pair=r=>{const k=of(r).length,c=col(r);return `<li><button type="button" data-eye="${esc(r.id)}" aria-pressed="${r===w}" style="--mc:${c}"${k||r===w?"":" disabled"}><svg viewBox="0 0 84 48" fill="none" stroke="${c}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${[21,63].map(x=>k?`<g class="rec"><circle cx="${x}" cy="26" r="17" fill="${eyeKind==="shades"?"#05040c":c}" fill-opacity="${eyeKind==="shades"?1:.16}"/><circle cx="${x}" cy="26" r="11.5" stroke-width="1.2" stroke-opacity=".75" stroke-dasharray="26 10"/><circle cx="${x}" cy="26" r="6" fill="${c}" stroke="none"/><circle cx="${x}" cy="26" r="1.6" fill="#0f0d20" stroke="none"/></g>`:`<circle cx="${x}" cy="26" r="17" stroke-dasharray="5 7"/>`).join("")}<path d="M38 23c2-4 6-4 8 0M4 22L1 13M80 22l3-9"/></svg>${esc(r.name)}<small>${k?nCams(k):"none yet"}</small></button></li>`};
+ e.innerHTML=`<h2 id="e7h">The Spec Check</h2><p>Mic check, one two. Spec check, two lenses. Bangtan in glasses and shades, and every pair is a hit. Tap a pair to pick your member.</p><button type="button" class="barshare" id="eyeShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>${w?`Share ${esc(w.name)}’s glasses`:"Share the Spec Check"}</button><p class="barmsg" id="eyeMsg" role="status"></p><div class="lens" role="group" aria-label="Crossfader: glasses or shades" data-at="${eyeKind||"all"}"><i class="knob" aria-hidden="true"></i>${Object.keys(eyeKinds).map(k=>`<button type="button" data-lens="${k}" aria-pressed="${k===eyeKind}">${eyeKinds[k]}</button>`).join("")}</div><ul class="cups">${seven.map(pair).join("")}</ul><div class="shelf"><div><h3 role="status">${eyeKind==="shades"?"Shades on":eyeKind?"Glasses on":"Now spinning"}${w?`: ${esc(w.name)}`:""}</h3><p>${nCams(now.length)}</p></div></div>${w?`<button type="button" class="allsip" data-eye="">Show all 7</button>`:""}${grid("eye",now,c=>PIC[c.specs==="shades"?"vshades":"vspecs"])}<div class="offst"><h3>Off stage: Run BTS</h3><p>Episodes 30 and 31, the retro variety show from 2017. RM, V and Jung Kook are Team Glasses, and Suga hosts in a big frameless pair.</p><div class="eps"><a href="https://www.youtube.com/watch?v=zvfGF96rpJM" target="_blank" rel="noopener" data-tr="run-bts-30">Watch Ep. 30 ▶</a><a href="https://www.youtube.com/watch?v=ElMSCtF7D58" target="_blank" rel="noopener" data-tr="run-bts-31">Watch Ep. 31 ▶</a></div><p>Official BTS episodes on BANGTANTV</p></div>`}
+// Share: the link opens right at the Spec Check : #spec-check or #spec-check-suga.
+async function shareEye(){
+ const w=R.find(r=>r.id===eyeWho),url="https://djspinthat.net/side-bar.html#spec-check"+(w?"-"+w.id:""),m=$("eyeMsg");
+ const text=w?`${w.name} at The Spec Check 👓 BTS in glasses`:"The Spec Check 👓 BTS in glasses and shades";
+ tr("side-bar/share/spec-check"+(w?"-"+w.id:""));
+ if(navigator.share)try{await navigator.share({title:"The Spec Check · DJ Spin That",text,url});return}catch(e){if(e&&e.name==="AbortError")return}
+ try{await navigator.clipboard.writeText(url);m.textContent="Link copied! Paste it anywhere."}
+ catch(e){m.innerHTML=`Press and hold to copy: <a href="${esc(url)}">${esc(url)}</a>`}
+}
+$("eye7").addEventListener("click",e=>{
+ if(e.target.closest("#eyeShare"))return shareEye();
+ const k=e.target.closest("[data-lens]"),b=e.target.closest("[data-eye]");if(!k&&!b)return;
+ more.eye=0;if(k)eyeKind=k.dataset.lens;else{const id=b.dataset.eye;eyeWho=id===eyeWho?"":id}
+ drawEye();const f=$("eye7").querySelector(k?`[data-lens="${eyeKind}"]`:eyeWho?`[data-eye="${eyeWho}"]`:"[data-eye]:not(:disabled)");if(f)f.focus({preventScroll:true})});
+
+function pickTab(t,scroll){tab=t;$("eye7").hidden=t!=="eye";$("bar7").hidden=t!=="bar";document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.tab===t)));if(scroll)document.querySelector(".tabs").scrollIntoView({block:"start"})}
+// Links: #spec-check, #spec-check-suga, #straw-bar, #straw-bar-suga (the old After Hours links land here too).
+function go(){const m=/^(spec-check|straw-bar)(?:-(\w+))?$/.exec((location.hash||"").slice(1)),w=m&&R.some(r=>r.id===m[2]&&r.id!=="ot7")?m[2]:"";more={};eyeKind="";eyeWho=m&&m[1]==="spec-check"?w:"";sipper=m&&m[1]==="straw-bar"?w:"";drawEye();drawBar();pickTab(m&&m[1]==="straw-bar"?"bar":"eye")}
+document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;pickTab(b.dataset.tab);try{history.replaceState(null,"",b.dataset.tab==="bar"?"#straw-bar":"#spec-check")}catch(x){}tr("side-bar/tab/"+b.dataset.tab)});
+$("inside").addEventListener("click",e=>{const b=e.target.closest("[data-more]");if(!b)return;const k=b.dataset.more,s=$(k+"7"),n=s.querySelectorAll("a.trk").length,y=scrollY;more[k]=(more[k]||0)+1;k==="eye"?drawEye():drawBar();scrollTo(0,y);const f=s.querySelectorAll("a.trk")[n];if(f)f.focus({preventScroll:true})});
+$("inside").addEventListener("click",e=>{const b=e.target.closest("[data-mo]");if(!b)return;const p=b.nextElementSibling;p.hidden=!p.hidden;b.setAttribute("aria-expanded",String(!p.hidden))});
+$("inside").addEventListener("click",e=>{const a=e.target.closest("a[data-tr]");if(a)tr("side-bar/watch/"+a.dataset.tr)});
+addEventListener("hashchange",go);
+Promise.all([load("afterhours.json"),load("shows.json")]).then(([a,s])=>{R=a.rooms||[];C=(a.cams||[]).filter(c=>c&&c.url&&!c.check);(s.shows||[]).forEach(x=>{SH[x.id]=x;ORD[x.id]=x.order||0});
+ const ok=C.filter(c=>!c.afterHours);$("nEye").textContent=nCams(ok.filter(c=>c.specs).length);$("nBar").textContent=nCams(ok.filter(isSip).length);go()}).catch(()=>{$("eye7").innerHTML="<p>The Side Bar couldn't load. Reload the page to try again.</p>"});
+})();
+</script>
+<script data-goatcounter="https://djspinthat.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

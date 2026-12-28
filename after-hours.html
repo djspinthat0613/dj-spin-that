@@ -124,31 +124,14 @@ a.pst .tx{min-height:128px;padding:12px 12px 14px}
 .rail .mop,.pgrid .mop{position:relative;z-index:1;padding:8px 4px 0}
 .shelf{margin:24px 0 0}
 .rbar{background:#110a1d}
-/* The Straw Bar: a joke corner for water breaks. */
-.bar7{margin-top:30px;padding:18px 16px 8px;border-radius:20px;border:1px solid transparent;background:linear-gradient(180deg,#241433,#130b20) padding-box,linear-gradient(100deg,#3fe0e6,#ff8fc8) border-box}
-.bar7 h2{font:400 clamp(30px,8vw,42px)/1.05 var(--hf);margin:0;color:#fff;text-shadow:0 0 16px rgba(63,224,230,.6)}
-.bar7>p{margin:6px 0 0;font-size:19px;color:#e6dff2}
-.cups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 6px;margin:16px 0 0;padding:0 0 12px;list-style:none;border-bottom:8px solid #5a3420}
-@media (min-width:760px){.cups{grid-template-columns:repeat(7,minmax(0,1fr))}}
-.cups li{text-align:center;font:700 19px/1.2 "Geist",sans-serif;color:#fff}.cups small{display:block;font:600 17px/1.25 "Geist",sans-serif;color:#d9cfe8}
-.cups button{display:block;width:100%;min-height:0;padding:8px 2px;border:2px solid transparent;border-radius:14px;background:none;box-shadow:none;font:inherit;color:inherit;text-align:center}.cups button:disabled{cursor:default}#bar7{scroll-margin-top:78px}.barshare{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;margin:14px 0 0;padding:10px 22px;border:0;border-radius:14px;background:#D0193B;color:#fff;font:800 21px/1.2 "Geist",sans-serif;cursor:pointer}.barshare svg{width:24px;height:24px;flex:none}.barmsg{margin:10px 0 0;font-size:19px;font-weight:700;color:#fff}.barmsg:empty{display:none}.barmsg a{word-break:break-all}@media (max-width:520px){.barshare{width:100%}}
-.cups [aria-pressed=true]{border-color:var(--mc);background:color-mix(in srgb,var(--mc) 22%,transparent)}.allsip{margin-top:10px}
-.cups svg{display:block;width:62px;height:84px;margin:0 auto 4px;overflow:visible}
-.cups .sip{stroke-dasharray:14 8;animation:sipup 1s linear infinite}@keyframes sipup{to{stroke-dashoffset:-22}}
-.bar7 .rail{margin-top:14px}
-/* The Spec Check: every cam with glasses or shades. Same shelf as the Straw Bar, its own colors. */
-#eye7{scroll-margin-top:78px;background:linear-gradient(180deg,#1b1a3a,#0f0d20) padding-box,linear-gradient(100deg,#ffd166,#b48cff) border-box}#eye7 h2{text-shadow:0 0 16px rgba(255,209,102,.55)}#eye7 .cups{border-bottom-color:#4a4468}#eye7 .cups svg{width:84px;height:48px;max-width:100%;margin:8px auto 8px}
-.offst{margin:18px 0 10px;padding:16px;border-radius:16px;background:#0b0918;border:2px solid #4a4468}.offst h3{margin:0;font:400 28px/1.15 var(--hf);color:#ffd166}.offst p{margin:6px 0 0;font-size:19px;line-height:1.4;color:#e6dff2}.offst .eps{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.offst .eps a{display:inline-flex;align-items:center;justify-content:center;flex:1 1 180px;min-height:56px;padding:8px 18px;border-radius:14px;background:#ffd166;color:#14101f;font:800 20px/1.2 "Geist",sans-serif;text-decoration:none}
-.lens{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:20px;max-width:520px}.lens button{min-height:98px;padding:12px 4px 56px;border:0;border-radius:10px;background:none;box-shadow:none;color:#d9cfe8;font:800 21px/1.2 "Geist",sans-serif;text-align:center;cursor:pointer}.lens [aria-pressed=true]{color:#ffd166}
-.lens::before{content:"";position:absolute;left:16.6%;right:16.6%;bottom:18px;height:8px;border-radius:4px;background:#05040c;box-shadow:inset 0 1px 3px #000,0 0 0 2px #4a4468;pointer-events:none}.lens::after{content:"";position:absolute;left:16.6%;right:16.6%;bottom:4px;height:36px;pointer-events:none;background:linear-gradient(#8a80b0,#8a80b0) 0 0/2px 100% no-repeat,linear-gradient(#8a80b0,#8a80b0) 50% 0/2px 100% no-repeat,linear-gradient(#8a80b0,#8a80b0) 100% 0/2px 100% no-repeat;opacity:.6}
-.knob{position:absolute;z-index:1;bottom:2px;left:50%;width:30px;height:40px;margin-left:-15px;border-radius:6px;pointer-events:none;background:linear-gradient(90deg,transparent 13px,#ffd166 13px,#ffd166 17px,transparent 17px),linear-gradient(#5b5670,#221f33);box-shadow:0 3px 8px #000,inset 0 1px 0 #a9a2c8}.lens[data-at=clear] .knob{left:16.6%}.lens[data-at=shades] .knob{left:83.4%}
-#eye7 [aria-pressed=true] .rec{animation:recspin 2.4s linear infinite}.rec{transform-box:fill-box;transform-origin:center}@keyframes recspin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){#eye7 .rec{animation:none!important}}
+/* A sign to The Side Bar (glasses and water breaks), which has no rope. */
+.sbl{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:28px;padding:18px;border-radius:18px;border:2px solid #ffd166;background:#1a1129;text-decoration:none}.sbl b{display:block;font:400 28px/1.1 var(--hf);color:#ffd166}.sbl span span{display:block;margin-top:4px;font-size:19px;line-height:1.35;color:#e6dff2}.sbl i{font-style:normal;font-size:26px}
 #pick h2 small{display:block;font:600 18px/1.35 "Geist",sans-serif;color:#d3d8e6;margin-top:4px}
 
 .ph{display:none}
 /* Phones: little squares, three across, each with its icon. Swipe for more. */
 @media (max-width:760px){
-.rail{grid-auto-columns:calc((100vw - 52px)/3);gap:10px;padding-top:4px}.bar7 .rail{grid-auto-columns:calc((100vw - 88px)/3)}
+.rail{grid-auto-columns:calc((100vw - 52px)/3);gap:10px;padding-top:4px}
 .pgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px}
 .rail li,.pgrid li{padding-top:0!important;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}.rail li::before,.pgrid li::before{display:none!important}
 a.trk.pst{display:block;padding:0;height:auto;min-height:0;box-shadow:none!important;border:0!important;background:none!important}
@@ -332,7 +315,7 @@ a.pst .m{font-size:15px;line-height:1.25;margin-top:3px}a.pst .m.by,a.pst .by{di
 </style>
  <section id="vFind" hidden><h2 id="fN" role="status"></h2><div id="fOut"></div></section>
  <section id="vMember">
-  <div id="pick"><div id="floor"></div><div id="mybias"></div><h2>Pick a room<small>Eight doors, one for each member and one for all 7.</small></h2><div class="chs" id="chs"></div><section class="bar7" id="bar7" aria-labelledby="b7h" hidden></section><section class="bar7" id="eye7" aria-labelledby="e7h" hidden></section></div>
+  <div id="pick"><div id="floor"></div><div id="mybias"></div><h2>Pick a room<small>Eight doors, one for each member and one for all 7.</small></h2><div class="chs" id="chs"></div><a class="sbl" href="side-bar.html"><span><b>The Side Bar</b><span>The glasses and the water breaks have their own page now. No rope.</span></span><i aria-hidden="true">→</i></a></div>
   <div id="room"></div>
  </section>
  <section id="vShow" hidden></section>
@@ -423,6 +406,8 @@ footer{text-align:center;color:var(--muted);font-size:15px;padding:24px 16px 40p
 <footer><p style="margin:0 0 14px;font-size:18px;color:#dfe3ee">DJ Spin That is free and fan-made. <a href="https://djspinthat.net/" style="color:#fff;font-weight:700" id="tip">Support the site →</a></p>18+ · OT7 · Fan-made · not affiliated with BTS, HYBE or BIGHIT MUSIC. Clips belong to the fans who filmed them: we only link to their posts.</footer>
 
 <script>
+// Old links to the glasses and water breaks go straight to The Side Bar, no rope.
+if(/^#(spec-check|straw-bar)(-\w+)?$/.test(location.hash))location.replace("side-bar.html"+location.hash);
 (()=>{
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -609,7 +594,6 @@ const PIC={
  globe:'<circle cx="50" cy="40" r="32"/><ellipse cx="50" cy="40" rx="50" ry="12" transform="rotate(-18 50 40)"/>'};
 const SP={"fya":"fire","fire":"fire","swim":"swim","mic drop":"mic","fake love":"love","blood sweat & tears":"love","aliens":"ufo","hooligan":"bolt","like animals":"bolt","run bts":"run","2.0":"two","not today":"shield","body to body":"body","into the sun":"sun","idol":"crown","soundcheck":"speaker","dynamite":"star","butter":"butter","my universe":"globe","merry go round":"star","spring day":"sun","normal":"pulse","please":"note","come over":"door","magic shop":"door","coffee":"drop","they don't know 'bout us":"note"};
 // No song named: take the picture from what the cam shows, else the member's own sign.
-const isSip=c=>!!c.straw||!!c.splash||/water break|^water\b|cool-down|\bstraws?\b|\bsips?\b/i.test(c.what||"");
 const KW=[[/splash|water fight|water spray/i,"drop"],[/water break|^water\b|cool-down|\bstraws?\b/i,"cup"],[/water|sweat|soak|drip|ice\b/i,"drop"],[/hair|haircut/i,"cut"],[/glasses|specs/i,"specs"],[/smil|happy|laugh|giggl/i,"smile"],[/outfit|vest|jacket|tee\b|hat\b|sleeve|shirt|suit|dressed|black\b/i,"fit"],[/danc|moves|hips?\b|jump/i,"note"],[/fire|burn|hot\b/i,"fire"]];
 const picOf=c=>PIC[SP[songOf(c)]]||(k=>k&&PIC[k[1]])(KW.find(k=>k[0].test(c.what||"")));
 const seed=c=>{let n=7;for(const x of String(c.url))n=(n*31+x.charCodeAt(0))>>>0;return n};
@@ -638,61 +622,8 @@ function drawPick(){
  const n=r=>C.filter(c=>c.member===r.id).length,b=R.find(r=>r.id===bias());
  $("mybias").innerHTML=b?`<button class="mine" type="button" data-id="${esc(b.id)}" style="--mc:${col(b)}">${SIGN(b)}<span><small>Your bias</small><b>${esc(b.name)}</b><small>${nCams(n(b))}</small></span><i aria-hidden="true">▶</i></button>`:"";
  if(!$("floor").firstChild)$("floor").innerHTML=stage("floor",C,true);
- drawBar();drawEye();
  $("chs").innerHTML=R.map(r=>`<button class="ch" type="button" data-id="${esc(r.id)}" style="--mc:${col(r)}">${SIGN(r)}<span class="ko" lang="ko" aria-hidden="true">${esc(r.ko)}</span><span class="nm${r.name.length>6?" lg":""}">${esc(r.name)}</span><span class="meta"><span>${nCams(n(r))}</span><span>${MICS(r,24)}</span></span></button>`).join("");
 }
-// The Straw Bar: any cam about a water break, or one marked "straw": true (drinking) or "splash": true (throwing water). Tap a cup to see one member. Cards show just the tour stop and night.
-let sipper="";
-const sips=(c,r)=>c.member===r.id||c.member==="ot7"&&(/All 7/.test(c.what)||(c.what.split(" · ")[1]||"").split(/, | & /).includes(r.name));
-function drawBar(){
- const l=newest(C.filter(isSip)),e=$("bar7");e.hidden=!l.length;if(!l.length)return;
- const seven=R.filter(r=>r.id!=="ot7"),of=r=>l.filter(c=>sips(c,r)),w=seven.find(r=>r.id===sipper),now=w?of(w):l;
- const cup=r=>{const k=of(r).length,c=col(r);return `<li><button type="button" data-cup="${esc(r.id)}" aria-pressed="${r===w}" style="--mc:${c}"${k?"":" disabled"}><svg viewBox="0 0 62 84" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M35 76L42 14l14-6" stroke="#fff" stroke-width="7"/><path d="M35 76L42 14l14-6" stroke="#ff5468" stroke-width="3"${k?' class="sip"':' stroke-dasharray="6 7"'}/><path d="${k?"M12 44h38l-4 36H16z":"M15 72h32l-1 8H16z"}" fill="${c}" fill-opacity=".75"/><path d="M8 26h46l-7 56H15z" stroke="${c}" stroke-width="3"/></svg>${esc(r.name)}<small>${k?nCams(k):"still thirsty"}</small></button></li>`};
- e.innerHTML=`<h2 id="b7h">The Straw Bar</h2><p>Bangtan water breaks and water fights. Seven straws, zero shame, and somehow we’re the thirsty ones. Tap a cup to pick your member.</p><button type="button" class="barshare" id="barShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>${w?`Share ${esc(w.name)}’s sips`:"Share the Straw Bar"}</button><p class="barmsg" id="barMsg" role="status"></p><ul class="cups">${seven.map(cup).join("")}</ul><div class="shelf"><div><h3 role="status">Now sipping${w?`: ${esc(w.name)}`:""}</h3><p>${nCams(now.length)}</p></div>${ARR("the Straw Bar")}</div>${w?`<button type="button" class="allsip" data-cup="">Show all 7</button>`:""}<ol class="rail">${now.map((c,i)=>trk(c,i,false,true,true)).join("")}</ol>`;rails()}
-// Share: the link opens right at the Straw Bar (after the rope), with the same cup picked: #straw-bar or #straw-bar-suga.
-async function shareBar(){
- const w=R.find(r=>r.id===sipper),url="https://djspinthat.net/after-hours.html#straw-bar"+(w?"-"+w.id:""),m=$("barMsg");
- const text=w?`${w.name} at The Straw Bar 🥤 BTS water breaks, 18+`:"The Straw Bar 🥤 BTS water breaks from all 7, 18+";
- tr("after-hours/share/straw-bar"+(w?"-"+w.id:""));
- if(navigator.share)try{await navigator.share({title:"The Straw Bar · DJ Spin That",text,url});return}catch(e){if(e&&e.name==="AbortError")return}
- try{await navigator.clipboard.writeText(url);m.textContent="Link copied! Paste it anywhere."}
- catch(e){m.innerHTML=`Press and hold to copy: <a href="${esc(url)}">${esc(url)}</a>`}
-}
-function goBar(h){
- const m=/^straw-bar(?:-(\w+))?$/.exec(h);if(!m)return false;
- goHome();view("member");sipper=R.some(r=>r.id===m[1]&&r.id!=="ot7")?m[1]:"";drawBar();
- const go=()=>{if(!cur)$("bar7").scrollIntoView({block:"start"})};go();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);return true;
-}
-$("bar7").addEventListener("click",e=>{if(e.target.closest("#barShare"))shareBar()});
-$("bar7").addEventListener("click",e=>{const b=e.target.closest("[data-cup]");if(!b)return;const id=b.dataset.cup;sipper=id===sipper?"":id;drawBar();const f=$("bar7").querySelector(sipper?`[data-cup="${sipper}"]`:"[data-cup]:not(:disabled)");if(f)f.focus({preventScroll:true})});
-// The Spec Check: any cam marked "specs": "clear" (glasses) or "shades" (sunglasses). A group cam can say who is wearing them with "specsWho": ["suga","jhope"].
-let eyeWho="",eyeKind="";
-const eyes=(c,r)=>c.specsWho?c.specsWho.includes(r.id):c.member===r.id||c.member==="ot7";
-const eyeKinds={clear:"Glasses","":"Both",shades:"Shades"};
-function drawEye(){
- const all=newest(C.filter(c=>c.specs)),e=$("eye7");e.hidden=!all.length;if(!all.length)return;
- const l=all.filter(c=>!eyeKind||c.specs===eyeKind),seven=R.filter(r=>r.id!=="ot7"),of=r=>l.filter(c=>eyes(c,r)),w=seven.find(r=>r.id===eyeWho),now=w?of(w):l;
- const pair=r=>{const k=of(r).length,c=col(r);return `<li><button type="button" data-eye="${esc(r.id)}" aria-pressed="${r===w}" style="--mc:${c}"${k||r===w?"":" disabled"}><svg viewBox="0 0 84 48" fill="none" stroke="${c}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${[21,63].map(x=>k?`<g class="rec"><circle cx="${x}" cy="26" r="17" fill="${eyeKind==="shades"?"#05040c":c}" fill-opacity="${eyeKind==="shades"?1:.16}"/><circle cx="${x}" cy="26" r="11.5" stroke-width="1.2" stroke-opacity=".75" stroke-dasharray="26 10"/><circle cx="${x}" cy="26" r="6" fill="${c}" stroke="none"/><circle cx="${x}" cy="26" r="1.6" fill="#0f0d20" stroke="none"/></g>`:`<circle cx="${x}" cy="26" r="17" stroke-dasharray="5 7"/>`).join("")}<path d="M38 23c2-4 6-4 8 0M4 22L1 13M80 22l3-9"/></svg>${esc(r.name)}<small>${k?nCams(k):"none yet"}</small></button></li>`};
- e.innerHTML=`<h2 id="e7h">The Spec Check</h2><p>Mic check, one two. Spec check, two lenses. Bangtan in glasses and shades, and every pair is a hit. Tap a pair to pick your member.</p><button type="button" class="barshare" id="eyeShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>${w?`Share ${esc(w.name)}’s glasses`:"Share the Spec Check"}</button><p class="barmsg" id="eyeMsg" role="status"></p><div class="lens" role="group" aria-label="Crossfader: glasses or shades" data-at="${eyeKind||"all"}"><i class="knob" aria-hidden="true"></i>${Object.keys(eyeKinds).map(k=>`<button type="button" data-lens="${k}" aria-pressed="${k===eyeKind}">${eyeKinds[k]}</button>`).join("")}</div><ul class="cups">${seven.map(pair).join("")}</ul><div class="shelf"><div><h3 role="status">${eyeKind==="shades"?"Shades on":eyeKind?"Glasses on":"Now spinning"}${w?`: ${esc(w.name)}`:""}</h3><p>${nCams(now.length)}</p></div>${ARR("the Spec Check")}</div>${w?`<button type="button" class="allsip" data-eye="">Show all 7</button>`:""}<ol class="rail">${now.map((c,i)=>trk(c,i,false,true,true,PIC[c.specs==="shades"?"vshades":"vspecs"])).join("")}</ol><div class="offst"><h3>Off stage: Run BTS</h3><p>Episodes 30 and 31, the retro variety show from 2017. RM, V and Jung Kook are Team Glasses, and Suga hosts in a big frameless pair.</p><div class="eps"><a href="https://www.youtube.com/watch?v=zvfGF96rpJM" target="_blank" rel="noopener" data-tr="run-bts-30">Watch Ep. 30 ▶</a><a href="https://www.youtube.com/watch?v=ElMSCtF7D58" target="_blank" rel="noopener" data-tr="run-bts-31">Watch Ep. 31 ▶</a></div><p>Official BTS episodes on BANGTANTV</p></div>`;rails()}
-// Share: the link opens right at the Spec Check (after the rope): #spec-check or #spec-check-suga.
-async function shareEye(){
- const w=R.find(r=>r.id===eyeWho),url="https://djspinthat.net/after-hours.html#spec-check"+(w?"-"+w.id:""),m=$("eyeMsg");
- const text=w?`${w.name} at The Spec Check 👓 BTS in glasses, 18+`:"The Spec Check 👓 BTS in glasses and shades, 18+";
- tr("after-hours/share/spec-check"+(w?"-"+w.id:""));
- if(navigator.share)try{await navigator.share({title:"The Spec Check · DJ Spin That",text,url});return}catch(e){if(e&&e.name==="AbortError")return}
- try{await navigator.clipboard.writeText(url);m.textContent="Link copied! Paste it anywhere."}
- catch(e){m.innerHTML=`Press and hold to copy: <a href="${esc(url)}">${esc(url)}</a>`}
-}
-function goEye(h){
- const m=/^spec-check(?:-(\w+))?$/.exec(h);if(!m)return false;
- goHome();view("member");eyeKind="";eyeWho=R.some(r=>r.id===m[1]&&r.id!=="ot7")?m[1]:"";drawEye();
- const go=()=>{if(!cur)$("eye7").scrollIntoView({block:"start"})};go();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);return true;
-}
-$("eye7").addEventListener("click",e=>{
- if(e.target.closest("#eyeShare"))return shareEye();
- const k=e.target.closest("[data-lens]"),b=e.target.closest("[data-eye]");if(!k&&!b)return;
- if(k)eyeKind=k.dataset.lens;else{const id=b.dataset.eye;eyeWho=id===eyeWho?"":id}
- drawEye();const f=$("eye7").querySelector(k?`[data-lens="${eyeKind}"]`:eyeWho?`[data-eye="${eyeWho}"]`:"[data-eye]:not(:disabled)");if(f)f.focus({preventScroll:true})});
 function goHome(){cur="";$("inside").classList.remove("inroom");$("room").innerHTML="";drawPick();window.scrollTo(0,0)}
 // Picking a member opens their own page, so the name is always at the top and Back works.
 function goRoom(id,push){act="all";more={};openRoom(id);if(push)try{history.pushState(null,"","#"+id)}catch(e){}window.scrollTo(0,0);const h=$("room").querySelector("h2");if(h)h.focus({preventScroll:true})}
@@ -761,7 +692,6 @@ async function build(){
  drawNights();
  const h=(location.hash||"").slice(1);
  heads();
- if(goBar(h)||goEye(h))return;
  if(R.some(r=>r.id===h)){view("member");goRoom(h)}else view(h==="by-night"?"show":"member");
 }
 // Search: every word typed must match the start of a word on the cam (member and nicknames, song, act, city, night, date, filmer).
@@ -784,7 +714,7 @@ $("q").addEventListener("keydown",e=>{if(e.key==="Enter")$("q").blur()});
 $("qx").addEventListener("click",()=>{noFind();$("q").focus()});
 $("vFind").addEventListener("click",e=>{if(e.target.id!=="fAll")return;const y=scrollY;qAll=true;find(true);scrollTo(0,y);const f=$("fOut").querySelectorAll("a.trk")[12];if(f)f.focus({preventScroll:true})});
 $("pick").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b){goRoom(b.dataset.id,true);tr("after-hours/room/"+b.dataset.id)}});
-addEventListener("popstate",()=>{if(!built)return;const h=(location.hash||"").slice(1);if(goBar(h)||goEye(h))return;if(R.some(r=>r.id===h)){view("member");goRoom(h)}else{goHome();view(h==="by-night"?"show":"member")}});
+addEventListener("popstate",()=>{if(!built)return;const h=(location.hash||"").slice(1);if(R.some(r=>r.id===h)){view("member");goRoom(h)}else{goHome();view(h==="by-night"?"show":"member")}});
 $("room").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
  if(b.id==="swb"){const p=$("swp");p.hidden=!p.hidden;b.setAttribute("aria-expanded",String(!p.hidden))}
  else if(b.dataset.go){goRoom(b.dataset.go,true);tr("after-hours/room/"+b.dataset.go)}
