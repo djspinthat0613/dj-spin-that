@@ -2,6 +2,7 @@
 
 - [ ] **Fan edits:** recut the ARIRANG "Dynamite" edit to the Tropical Remix.
 - [ ] **Fan edits (on hold):** new edit to Jung Kook's "Euphoria". Still to decide: whose footage (SUGA, JK or mix), which clips, and versions (full song for the Fan edits page + silent 1-min and short cuts for Reels/TikTok). Send an audio copy of the song to time cuts to the beat.
+- [x] **V's birthday:** candle lit on the Tour tab and five Jakarta Night 3 videos in the Journal. Backstage photo still to add. Live 2026-12-29.
 - [x] **Tour tab:** old Jakarta soundcheck card removed, so Bangtan birthdays is first for V's birthday week. Live 2026-12-28.
 - [x] **B-Sides:** 5 new Jin and Wootteo cards (Why does it get harder?, MM YUMMY and MMMM YEMMY, short and long), at the top of the page. Live 2026-12-27.
 - [x] **Site space:** old post videos and rabbit-hole videos moved to the archive-old-posts branch, about 80 MB cleared. Live 2026-12-27.

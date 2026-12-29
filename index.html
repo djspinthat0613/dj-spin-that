@@ -4436,7 +4436,7 @@ const BD=[
  {id:"rm",e:"🐨",md:"09-12",img:"media/birthdays/rm.jpg",tall:1,show:"Los Angeles Night 4",date:"2026-09-06",venue:"SoFi Stadium",note:"Celebrated six days early, at the last show before the tour break.",q:"BTS RM birthday Los Angeles ARIRANG",ytyt:"https://www.youtube.com/watch?v=_-ezOAQghvw",tt:"",ig:""},
  {id:"jimin",e:"🐥",md:"10-13",img:"media/birthdays/jimin.jpg",show:"Santiago Night 1",date:"2026-10-14",venue:"Estadio Nacional",note:"Celebrated the day after his birthday, at the first Santiago show.",q:"BTS Jimin birthday Santiago ARIRANG",yt:"",tt:"",ig:""},
  {id:"jin",e:"🐹",md:"12-04",img:"media/birthdays/jin.jpg",show:"Bangkok Night 1",date:"2026-12-03",venue:"Rajamangala National Stadium",note:"Happy Birthday the night before his birthday, right before Outro: Love Is Not Over.",q:"BTS Jin birthday Bangkok ARIRANG",yt:"",tt:"",ig:""},
- {id:"v",e:"🧸",md:"12-30",q:"BTS V birthday",yt:"",tt:"",ig:""},
+ {id:"v",e:"🧸",md:"12-30",img:"",show:"Jakarta Night 3",date:"2026-12-29",venue:"Gelora Bung Karno Main Stadium",note:"Celebrated the night before his birthday: a yellow crown, a red sash, and Blue & Grey and Cypher Pt.4 as the surprise songs.",q:"BTS V birthday Jakarta ARIRANG",yt:"",tt:"",ig:"https://www.instagram.com/reel/DhiVcS8z36V/"},
  {id:"jhope",e:"🐿️",md:"02-18",before:"Feb 18, 2026, before the tour: a Weverse live on his birthday, and Jin dropped by.",q:"BTS j-hope birthday",yt:"",tt:"",ig:""},
  {id:"suga",e:"🐈‍⬛",md:"03-09",q:"BTS SUGA birthday",yt:"",tt:"",ig:""}
 ];
@@ -4456,7 +4456,7 @@ const ig=x=>"https://www.instagram.com/explore/search/keyword/?q="+encodeURIComp
 function nearShows(iso){const sh=(typeof ALL!=="undefined"?ALL:[]).filter(s=>s.date&&s.status!=="cancelled"&&Math.abs((D(s.date)-D(iso))/864e5)<=7).sort((a,b)=>Math.abs(D(a.date)-D(iso))-Math.abs(D(b.date)-D(iso)));
   return sh.slice(0,2).sort((a,b)=>a.date.localeCompare(b.date)).map(s=>s.city+" "+String(s.night||"").replace(" (FESTA)","")+" · "+D(s.date).toLocaleDateString("en-US",{month:"short",day:"numeric"})).join(" or ")}
 /* the tour date that best lines up with a birthday: the night it was celebrated, or the closest upcoming show (a tie goes to the night before) */
-function best(x){if(x.img)return{date:x.date,city:x.show.replace(/ Night \d+$/,""),night:(x.show.match(/Night \d+/)||[""])[0]};
+function best(x){if(x.show)return{date:x.date,city:x.show.replace(/ Night \d+$/,""),night:(x.show.match(/Night \d+/)||[""])[0]};
   const iso=nextISO(x.md);const sh=(typeof ALL!=="undefined"?ALL:[]).filter(s=>s.date&&s.status!=="cancelled"&&Math.abs((D(s.date)-D(iso))/864e5)<=10)
    .sort((a,b)=>Math.abs(D(a.date)-D(iso))-Math.abs(D(b.date)-D(iso))||a.date.localeCompare(b.date))[0];
   return sh?{date:sh.date,city:sh.city,night:String(sh.night||"").replace(" (FESTA)","")}:null}
@@ -4466,11 +4466,11 @@ function links(x,main){return `<a class="sc-btn${main?" pri":""}" href="${E(x.yt
 <div class="bd-two"><a class="sc-btn" href="${E(x.tt||tt(x.q))}" target="_blank" rel="noopener" data-track="bdays/tt/${x.id}">TikTok</a><a class="sc-btn" href="${E(x.ig||ig(x))}" target="_blank" rel="noopener" data-track="bdays/ig/${x.id}">IG Reels</a></div>`}
 function render(){
   const cw=$("#bdCandles"),dk=$("#bdDeck");if(!cw||!dk)return;
-  nextUp=BD.filter(x=>!x.img).map(x=>({x,iso:nextISO(x.md)})).sort((a,b)=>a.iso.localeCompare(b.iso))[0];
-  cw.innerHTML=BD.map((x,i)=>{const m=mem(x.id);const cls=x.img?"":(nextUp&&nextUp.x===x?"next":"off");
-    return `<button type="button" class="bd-cd ${cls}" style="--mc:${m.c}" data-i="${i}" aria-label="${E(name(x.id))}, birthday ${MD(x.md)}${(b=>b?(x.img?", celebrated at ":", closest show ")+E(b.city+" "+b.night)+" on "+SD(b.date):"")(best(x))}"><span class="bd-fl" aria-hidden="true"></span><span class="bd-st" aria-hidden="true"></span><span class="e" aria-hidden="true">${x.e}</span><span class="n">${E(name(x.id))}</span><span class="d">${MD(x.md)}</span>${(b=>b?`<span class="t"><span aria-hidden="true">🎤</span> ${SD(b.date)}<span class="tc">${E(b.city)}</span></span>`:"")(best(x))}</button>`}).join("");
+  nextUp=BD.filter(x=>!x.show).map(x=>({x,iso:nextISO(x.md)})).sort((a,b)=>a.iso.localeCompare(b.iso))[0];
+  cw.innerHTML=BD.map((x,i)=>{const m=mem(x.id);const cls=x.show?"":(nextUp&&nextUp.x===x?"next":"off");
+    return `<button type="button" class="bd-cd ${cls}" style="--mc:${m.c}" data-i="${i}" aria-label="${E(name(x.id))}, birthday ${MD(x.md)}${(b=>b?(x.show?", celebrated at ":", closest show ")+E(b.city+" "+b.night)+" on "+SD(b.date):"")(best(x))}"><span class="bd-fl" aria-hidden="true"></span><span class="bd-st" aria-hidden="true"></span><span class="e" aria-hidden="true">${x.e}</span><span class="n">${E(name(x.id))}</span><span class="d">${MD(x.md)}</span>${(b=>b?`<span class="t"><span aria-hidden="true">🎤</span> ${SD(b.date)}<span class="tc">${E(b.city)}</span></span>`:"")(best(x))}</button>`}).join("");
   dk.innerHTML=BD.map(x=>{const m=mem(x.id),nm=E(name(x.id));let ph,body;
-    if(x.img){ph=`<figure class="bd-ph${x.tall?" tall":""}"><img src="${x.img}" alt="Backstage birthday photo: the members carrying ${nm}" loading="lazy" decoding="async"><figcaption>Photo: BTS backstage post · BIGHIT MUSIC</figcaption></figure>`;
+    if(x.show){ph=!x.img?`<div class="bd-ph draw" style="--mc:${m.c}" aria-hidden="true">${x.e}🎂</div>`:`<figure class="bd-ph${x.tall?" tall":""}"><img src="${x.img}" alt="Backstage birthday photo: the members carrying ${nm}" loading="lazy" decoding="async"><figcaption>Photo: BTS backstage post · BIGHIT MUSIC</figcaption></figure>`;
       body=`<p class="k">Celebrated on tour</p><h3>${nm}</h3><div class="bd-row"><b>Birthday</b><p>${MD(x.md)}</p></div><div class="bd-row"><b>The show</b><p>${E(x.show)} · ${LONGD(x.date)}<br>${E(x.venue)}</p></div><p style="margin:0">${E(x.note)}</p><div class="bd-acts">${links(x,true)}</div>`}
     else{const iso=nextISO(x.md),n=diff(iso),b=best(x),near=b?b.city+" "+b.night+" · "+SD(b.date)+(b.date<iso?", "+((D(iso)-D(b.date))/864e5===1?"the night before":Math.round((D(iso)-D(b.date))/864e5)+" days before"):b.date>iso?", "+Math.round((D(b.date)-D(iso))/864e5)+" days after":", on his birthday"):"";ph=`<div class="bd-ph draw" style="--mc:${m.c}" aria-hidden="true">${x.e}🎂</div>`;
       body=`<p class="k">${nextUp&&nextUp.x===x?"Next birthday":"Coming up"}</p><h3>${nm}</h3><div class="bd-row"><b>Birthday</b><p>${MD(x.md)}<span class="bd-cnt">${n===0?"Today!":n===1?"Tomorrow":"in "+n+" days"}</span></p></div>${near?`<div class="bd-row"><b>Closest tour date</b><p>${E(near)}</p></div>`:""}${x.before?`<div class="bd-row"><b>Last year</b><p>${E(x.before)}</p></div>`:""}<div class="bd-acts">${links(x,false)}</div>`}
@@ -4478,7 +4478,7 @@ function render(){
   if(!ready){ready=true;
     const t=today().slice(5);let st=BD.findIndex(x=>x.md===t);
     if(st<0){const sp=spotlight();if(sp)st=BD.indexOf(sp)}
-    if(st<0){const recent=BD.filter(x=>x.img&&diff(x.date)<=0&&diff(x.date)>=-14).pop();st=recent?BD.indexOf(recent):(nextUp?BD.indexOf(nextUp.x):0)}
+    if(st<0){const recent=BD.filter(x=>x.show&&diff(x.date)<=0&&diff(x.date)>=-14).pop();st=recent?BD.indexOf(recent):(nextUp?BD.indexOf(nextUp.x):0)}
     cur=st;requestAnimationFrame(()=>go(cur,false))}else go(cur,false);
 }
 function mark(i){cur=i;$("#bdPos").textContent=(i+1)+" of "+BD.length+" · "+name(BD[i].id);document.querySelectorAll(".bd-cd").forEach((b,j)=>b.setAttribute("aria-current",j===i))}
