@@ -106,7 +106,7 @@ if(P.get('city')){
   document.getElementById('kick').textContent='ARIRANG Tour · '+P.get('city')+' · '+P.get('night');
   const list=P.get('songs').split('|');
   const q=document.getElementById('q');
-  q.outerHTML=`<div class="lab">Tonight's surprise songs</div><div class="songs">${list.map((x,i)=>`<span class="${i%2?'b':'a'}">${x.replace(/[<>&]/g,'')}</span>`).join('<span class="x">×</span>')}</div>${P.get('disputed')?'<div class="fan" style="margin-top:-6px">Setlist reports differ</div>':''}`;
+  q.outerHTML=`<div class="lab">Tonight's surprise songs</div><div class="songs">${list.map((x,i)=>`<span class="${i%2?'b':'a'}">${x.replace(/[<>]/g,'').replace(/&/g,'&amp;')}</span>`).join('<span class="x">×</span>')}</div>${P.get('disputed')?'<div class="fan" style="margin-top:-6px">Setlist reports differ</div>':''}`;
   const sg=document.querySelector('.songs');let fs=H<=W?38:46;sg.style.fontSize=fs+'px';
   while((sg.scrollHeight>fs*2.1||sg.scrollWidth>W-40)&&fs>22){fs-=2;sg.style.fontSize=fs+'px'}
 }})();
