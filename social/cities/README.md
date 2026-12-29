@@ -80,3 +80,4 @@ Fan-made · Not affiliated with BTS, HYBE or BIGHIT MUSIC. Each GIF loops seamle
 | Singapore | Night 4 | 2026-12-22 | My Universe × Spring Day | [dj-spin-that-singapore-night-4.gif](dj-spin-that-singapore-night-4.gif) | [dj-spin-that-singapore-night-4.mp4](../cities-mp4/dj-spin-that-singapore-night-4.mp4) |
 | Jakarta | Night 1 | 2026-12-26 | If I Ruled the World × Save Me | [dj-spin-that-jakarta-night-1.gif](dj-spin-that-jakarta-night-1.gif) | [dj-spin-that-jakarta-night-1.mp4](../cities-mp4/dj-spin-that-jakarta-night-1.mp4) |
 | Jakarta | Night 2 | 2026-12-27 | ON × Yet To Come | [dj-spin-that-jakarta-night-2.gif](dj-spin-that-jakarta-night-2.gif) | [dj-spin-that-jakarta-night-2.mp4](../cities-mp4/dj-spin-that-jakarta-night-2.mp4) |
+| Jakarta | Night 3 | 2026-12-29 | Blue & Grey × Cypher Pt.4 | [dj-spin-that-jakarta-night-3.gif](dj-spin-that-jakarta-night-3.gif) | [dj-spin-that-jakarta-night-3.mp4](../cities-mp4/dj-spin-that-jakarta-night-3.mp4) |

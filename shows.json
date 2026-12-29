@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27",
+ "updated": "2026-12-29",
  "shows": [
   {
    "city": "Goyang",
@@ -2165,9 +2165,30 @@
    "date": "2026-12-29",
    "disputed": false,
    "night": "Night 3",
+   "notes": {
+    "Blue & Grey": "Tour debut: the first time Blue & Grey was played on the ARIRANG tour.",
+    "Cypher Pt.4": "Its second play on the ARIRANG tour, after Buenos Aires Night 3."
+   },
    "order": 665,
-   "songs": [],
-   "status": "upcoming",
+   "songs": [
+    {
+     "album": "BE",
+     "title": "Blue & Grey",
+     "unit": "OT7",
+     "year": 2020
+    },
+    {
+     "album": "Wings",
+     "title": "Cypher Pt.4",
+     "unit": "Rap line",
+     "year": 2016
+    }
+   ],
+   "sources": [
+    "Reported by the site owner (Dec 29, 2026)",
+    "https://www.kpopstarz.com/articles/323740/20261229/bts-jakarta-concert-run-v-birthday.htm"
+   ],
+   "status": "played",
    "tentative": false,
    "venue": "Gelora Bung Karno Main Stadium",
    "id": "2026-0665-jakarta-n3"
