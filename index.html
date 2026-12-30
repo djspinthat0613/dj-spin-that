@@ -3725,7 +3725,9 @@ function lvTicket(ctx,i,th,on){const sh=lvShow(i),[c,r]=LV_CELL[i],lit=on[i],cx=
   ctx.fillStyle=LV_INK;ctx.textAlign="left";ctx.font="700 42px Geist,system-ui,sans-serif";say("Ticket "+(i+1)+" of 7",cx-64,107);ctx.textAlign="center";
   // tear line, then city and date
   ctx.strokeStyle="rgba(27,22,38,.5)";ctx.lineWidth=4;ctx.setLineDash([4,14]);ctx.lineCap="round";ctx.beginPath();ctx.moveTo(26,776);ctx.lineTo(PC_W-26,776);ctx.stroke();ctx.setLineDash([]);
-  fitText(ctx,sh.city,PC_W-56,104,"400 {z}px 'Black Han Sans',Geist,sans-serif");say(sh.city,cx,872);
+  const cn=sh.city.replace(/ã/g,"a"),cz=fitText(ctx,cn,PC_W-56,104,"400 {z}px 'Black Han Sans',Geist,sans-serif");say(cn,cx,872);
+  // the headline font has no ã, so draw its tilde to match the heavy letters
+  {const k=sh.city.indexOf("ã");if(k>=0){const x0=cx-ctx.measureText(cn).width/2+ctx.measureText(cn.slice(0,k)).width+ctx.measureText("a").width/2,y=872-cz*.75,q=cz*.17;ctx.save();ctx.strokeStyle=LV_INK;ctx.lineWidth=cz*.095;ctx.lineCap="butt";ctx.beginPath();ctx.moveTo(x0-q,y+q*.35);ctx.bezierCurveTo(x0-q*.5,y-q*.9,x0+q*.4,y+q*.9,x0+q,y-q*.35);ctx.stroke();ctx.restore()}}
   const d=fmtDate(sh.date,true);ctx.font="700 38px Geist,system-ui,sans-serif";const w=ctx.measureText(d).width+52;ctx.fillStyle=pap;rr(ctx,cx-w/2-10,890,w+20,82,41);ctx.fill();ctx.fillStyle=lit?th.c:"#8f8899";rr(ctx,cx-w/2,900,w,62,31);ctx.fill();ctx.fillStyle=pcLight(th.c)&&lit?"#1a0b2e":"#fff";ctx.fillText(d,cx,944);
   const so=pcSoc();ctx.fillStyle=LV_INK;ctx.font="700 30px Geist,system-ui,sans-serif";say(so?so.h:"BTS ARIRANG live viewing",cx,752);ctx.restore()}
 function lvSpare(k,th,on){// the two spare cards on the print page
