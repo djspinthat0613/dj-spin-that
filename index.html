@@ -532,6 +532,18 @@ button.btn{cursor:pointer;font:inherit}
 .pc-results{display:grid;gap:16px}.pc-res{margin:0;display:grid;gap:10px;justify-items:start}.pc-res img,.pc-res video{width:min(320px,100%);border-radius:18px}
 .pc-res figcaption{font-size:16px;color:var(--muted)}
 #pcMaker .btn,#pcMaker label.btn{font-size:17px!important;min-height:48px;text-transform:none!important;letter-spacing:normal!important;font-family:Geist,system-ui,sans-serif!important;font-weight:700}
+.lv-tag{display:inline-block;font:700 15px Geist,system-ui,sans-serif;color:#1a0b2e;background:#ffe08a;border-radius:99px;padding:4px 12px;white-space:nowrap}
+.lv-line{margin:8px 0 0;font:500 16px/1.5 Geist,system-ui,sans-serif}
+.lv-set{margin-top:26px;padding-top:22px;border-top:2px dashed rgba(199,125,255,.4);display:grid;gap:14px;scroll-margin-top:90px}
+.lv-set h4{margin:0;font:400 28px/1.15 'Black Han Sans',Geist,sans-serif}
+.lv-grid{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+.lv-list{display:grid;gap:8px;align-content:start}
+.lv-list button{display:grid;grid-template-columns:34px minmax(0,1fr);gap:2px 10px;align-items:center;text-align:left;min-height:56px;padding:10px 14px;border-radius:14px;border:2px solid rgba(255,255,255,.22);background:#1a1129;color:#cfc3e6;font:600 18px/1.3 Geist,system-ui,sans-serif;cursor:pointer}
+.lv-list button[aria-pressed=true]{border-color:#ffe08a;color:#fff;background:#2a1b45}
+.lv-list i{grid-row:span 2;font-style:normal;font-size:26px;text-align:center}
+.lv-list small{font:500 16px/1.35 Geist,system-ui,sans-serif;color:#cfc3e6}
+#lvPoster{display:block;width:100%;max-width:520px;height:auto;margin:0 auto;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+@media (min-width:900px){.lv-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}}
 #pcMaker .help{font-size:17px}#pcMaker .pc-photo-note,#pcMaker .v-note{font-size:16px}
 .pc-photo{display:grid;gap:8px;justify-items:start}
 .pc-pick,.pc-adjust label{cursor:pointer;font-family:var(--f-body);text-transform:none;letter-spacing:0;font-size:15px;font-weight:600}
@@ -2262,7 +2274,7 @@ html[data-tab="army"][data-azview="flip"] #freebies>:not(#pcMaker){display:none!
             <div class="pc-controls">
               <div class="field"><label for="pcShow">Show</label><select id="pcShow"><option>Loading shows…</option></select></div>
               <div class="field"><label for="pcTheme">Color</label><select id="pcTheme"><option value="">Borahae purple</option><option value="c|red">ARIRANG Red</option><option value="c|gold">Gold mic</option><option value="c|silver">Silver mic</option></select></div>
-              <div class="field"><label for="pcWhere">Your night</label><select id="pcWhere"><option value="there">📸 I was there</option><option value="home">🏠 Watching from home</option></select></div><div class="field"><label for="pcStyle">Style</label><select id="pcStyle"><option value="plain" selected>Plain (no logo or website)</option><option value="brand">DJ Spin That</option></select></div><div class="field hol-only"><label for="pcHol">🎄 Holiday edition</label><select id="pcHol"><option value="">Off</option><option value="1">On</option></select></div>
+              <div class="field"><label for="pcWhere">Your night</label><select id="pcWhere"><option value="there">📸 I was there</option><option value="home">🏠 Watching from home</option><option value="live">🎬 Live viewing (cinema)</option></select></div><div class="field"><label for="pcStyle">Style</label><select id="pcStyle"><option value="plain" selected>Plain (no logo or website)</option><option value="brand">DJ Spin That</option></select></div><div class="field hol-only"><label for="pcHol">🎄 Holiday edition</label><select id="pcHol"><option value="">Off</option><option value="1">On</option></select></div>
             </div>
           </section>
           <section class="pc-step" aria-labelledby="pcS2"><h4 id="pcS2"><span class="pc-num">2</span>Add your photo <small>(optional)</small></h4>
@@ -2343,6 +2355,18 @@ html[data-tab="army"][data-azview="flip"] #freebies>:not(#pcMaker){display:none!
               </div>
         </div>
       </div>
+      <section class="lv-set" id="lvSet" aria-labelledby="lvT">
+        <h4 id="lvT">🎬 Seven tickets, one Big Dipper</h4>
+        <p class="help">Seven ARIRANG nights were shown live in cinemas. Each ticket holds one star. Put them together and they make the Big Dipper. <b>Tap a night to turn its star on or off.</b></p>
+        <div class="lv-grid">
+          <div class="lv-list" id="lvList" role="group" aria-label="Live viewings I saw"></div>
+          <div><canvas id="lvPoster" width="1620" height="2025" role="img" aria-label="Your live viewing tickets joined into the Big Dipper"></canvas></div>
+        </div>
+        <p class="pc-hint" id="lvCount" aria-live="polite"></p>
+        <div class="dn-btns"><button class="btn" type="button" id="lvSave">📤 Save my Big Dipper</button><button class="btn ghost" type="button" id="lvPrint">Print the tickets (2 pages) ↓</button></div>
+        <p class="pc-photo-note">Print page 1 is the tickets, page 2 is the fronts. Print at 100% on both sides, flip on the long edge, then cut. Lay tickets 1, 2, 3, 4 and 7 in a row, with 5 and 6 under 4 and 7, and the line connects. The color comes from step 1.</p>
+        <p class="pc-hint" id="lvHint" aria-live="polite"></p>
+      </section>
       <p class="v-note">Use photos you took yourself or have permission to use, and keep cards free: never sell cards made with official photos. Want different photos on each card, or to order them printed? See the Canva steps in Freebies and trading.</p>
     </div>
 
@@ -2735,6 +2759,11 @@ function drawQR(el,url,size){
   if(window.QRCode){new QRCode(el,{text:url,width:size,height:size,colorDark:"#1a0b2e",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});}
   else{el.textContent="Scan code unavailable";el.style.color="#1a0b2e";el.style.fontSize="12px"}
 }
+// The nights shown live in cinemas ("Live viewing"), in order. Ticket 1 to 7 = the seven stars of the Big Dipper.
+const LV=["2026-0020-goyang-n2","2026-0050-tokyo-n2","2026-0190-busan-n2","2026-0490-buenos-aires-n3","2026-0510-sao-paulo-n2","2026-0540-kaohsiung-n2","2026-0665-jakarta-n3"];
+const lvNo=s=>s?LV.indexOf(s.id)+1:0;
+const lvMark=s=>lvNo(s)?" 🎬":"";
+const lvTag=s=>lvNo(s)?`<span class="lv-tag">🎬 Live viewing</span>`:"";
 function playsOf(title){return SHOWS.filter(s=>s.songTitles.includes(title))}
 function metaLine(title){const m=SONGS[title];return m?[m[0],m[1],m[2]].filter(Boolean).join(" · "):""}
 function showDate(s){return s.date?fmtDate(s.date,true):""}
@@ -2847,7 +2876,7 @@ function fillCities(){
 function fillNights(){
   const keep=nightSel.value;
   const list=ALL.filter(s=>s.city===citySel.value);
-  nightSel.innerHTML=list.map((s,i)=>`<option value="${i}">${esc(s.night)}${s.date?" · "+esc(fmtDate(s.date)):""}${s.songTitles.length?"":" (not played yet)"}</option>`).join("");
+  nightSel.innerHTML=list.map((s,i)=>`<option value="${i}">${esc(s.night)}${s.date?" · "+esc(fmtDate(s.date)):""}${lvNo(s)?" · 🎬 Live viewing":""}${s.songTitles.length?"":" (not played yet)"}</option>`).join("");
   if(keep&&+keep<list.length)nightSel.value=keep;
 }
 function songCard(title,artist,sub,kindHTML,flag){
@@ -2877,18 +2906,19 @@ function renderCity(){
   const list=ALL.filter(s=>s.city===citySel.value);
   const show=list[+nightSel.value]||list[0];if(!show)return;
   if(!show.songTitles.length){try{$("#findSel").value=showSlug(show)}catch(e){}}
-  const head=`<div class="song-meta">${esc(show.city)} · ${esc(show.night)}${show.date?" · "+esc(showDate(show)):""}${show.venue?" · "+esc(show.venue):""}</div>`;
+  const head=`<div class="song-meta">${esc(show.city)} · ${esc(show.night)}${show.date?" · "+esc(showDate(show)):""}${show.venue?" · "+esc(show.venue):""}</div>${lvNo(show)?`<p class="lv-line">${lvTag(show)} Shown live in cinemas around the world.</p>`:""}`;
   if(!show.songTitles.length){
     $("#cityResult").innerHTML=head+(show.status==="cancelled"?`<div class="ns" style="grid-template-columns:1fr"><div><h3>Show cancelled</h3></div></div>`:"")+(show.status==="cancelled"?"":`<div class="ns" style="grid-template-columns:1fr"><div><h3>Not played yet</h3><div class="song-meta">The surprise songs appear here automatically after the show${show.tentative?". This date is still unconfirmed":""}.</div></div></div>`);
     return;
   }
   const cards=show.songs.map(t=>songCard(t.title,"BTS",metaLine(t.title),"",show.disputed));
   try{$("#findSel").value=showSlug(show)}catch(e){}
-  $("#cityResult").innerHTML=head+cards.map(c=>c.html).join("")+fancamBox(show)+`<div class="share-row"><button class="btn card-btn" type="button" id="cardShow">📸 I was there: save my card</button><button class="btn card-btn" type="button" id="cardHome">🏠 Watching from home: save my card</button><button class="btn ghost" type="button" id="shareShow">Share this show</button><span class="msg" aria-live="polite"></span></div>`;
+  $("#cityResult").innerHTML=head+cards.map(c=>c.html).join("")+fancamBox(show)+`<div class="share-row"><button class="btn card-btn" type="button" id="cardShow">📸 I was there: save my card</button><button class="btn card-btn" type="button" id="cardHome">🏠 Watching from home: save my card</button>${lvNo(show)?`<button class="btn card-btn" type="button" id="cardLive">🎬 Live viewing: get my ticket</button>`:""}<button class="btn ghost" type="button" id="shareShow">Share this show</button><span class="msg" aria-live="polite"></span></div>`;
   $("#shareShow").addEventListener("click",e=>shareShow(show,e.currentTarget));
   $("#cardShow").addEventListener("click",e=>{if(!window.DJCard)return;const n=show.night.replace(" (FESTA)",""),sl=showSlug(show);
     DJCard.share({allowPhoto:true,kicker:"BTS ARIRANG Tour · "+showDate(show),headline:"I was at "+show.city+"\n"+n,sub:show.venue||"",label:"The DJ spun",lines:show.songTitles,
       cta:"What did YOUR night get? 👇",url:"djspinthat.net/#"+sl,file:"dj-spin-that-"+sl,text:`${show.city} ${n}: ${show.songTitles.join(" × ")} 🎧 ${showShareUrl(show)}`,track:"show/"+sl},e.currentTarget)});
+  $("#cardLive")&&$("#cardLive").addEventListener("click",()=>{lvOpen(show);track("show/"+showSlug(show)+"/live-viewing")});
   $("#cardHome").addEventListener("click",e=>{if(!window.DJCard)return;const n=show.night.replace(" (FESTA)",""),sl=showSlug(show);
     DJCard.share({mood:"home",allowPhoto:true,kicker:"BTS ARIRANG Tour · "+showDate(show),headline:"Watching "+show.city+" "+n+" from home",sub:(show.venue?show.venue+" · ":"")+"cheering from afar 💜",label:"The DJ spun",lines:show.songTitles,
       cta:"Where did YOU watch from? 👇",url:"djspinthat.net/#"+sl,file:"dj-spin-that-"+sl+"-from-home",text:`Watching from home 💜 ${show.city} ${n}: ${show.songTitles.join(" × ")} 🎧 ${showShareUrl(show)}`,track:"show/"+sl+"/home"},e.currentTarget)});
@@ -3011,7 +3041,7 @@ const XMAS_SET=[{show:"2026-0640-singapore-n4",song:"Dynamite (Holiday Remix)",r
 const xmasShows=(t,f="song")=>XMAS_SET.filter(w=>w[f]===t).map(w=>ALL.find(x=>x.id===w.show)).filter(Boolean);
 function playsByKey(){const m={};SHOWS.forEach(s=>s.songTitles.forEach(t=>{(m[nk(t)]=m[nk(t)]||[]).push(s)}));
   SET_SWAPS.forEach(w=>{const s=ALL.find(x=>x.id===w.show);if(!s)return;const a=(m[nk(w.song)]=m[nk(w.song)]||[]);if(!a.includes(s))a.push(s)});return m}
-function placesText(pl){return pl.map(s=>`${s.city} N${(s.night.match(/\d+/)||[""])[0]}${s.date?" ("+fmtDate(s.date)+")":""}`).join(", ")}
+function placesText(pl){return pl.map(s=>`${s.city} N${(s.night.match(/\d+/)||[""])[0]}${s.date?" ("+fmtDate(s.date)+")":""}${lvMark(s)}`).join(", ")}
 function renderDisco(){
   const P=playsByKey();const known=new Set();let played=0,total=0;
   const groups=discoNow().map(([alb,yr,tracks])=>{const hol=alb===HOLIDAY_ALB;
@@ -3041,7 +3071,7 @@ function discoSearch(){const q=$("#discoQ").value.trim(),box=$("#discoHits");con
   hits.sort((a,b)=>(a.k===k?-1:0)-(b.k===k?-1:0)||((a.k.includes(k)?0:1)-(b.k.includes(k)?0:1))||a.t.length-b.t.length);
   if(!hits.length){box.innerHTML=`<div class="dhit"><span class="ds">No BTS song matches “${esc(q)}”. Check the spelling, or try part of the title.</span></div>`;return}
   box.innerHTML=hits.slice(0,6).map(h=>{const pl=P[h.k]||[];const main=MAIN_SET.has(h.k);
-    const where=pl.map(s=>`<a href="#${esc(showSlug(s))}">${esc(s.city)} N${(s.night.match(/\d+/)||[""])[0]}</a>${s.date?" ("+esc(fmtDate(s.date))+")":""}`).join(", ");
+    const where=pl.map(s=>`<a href="#${esc(showSlug(s))}">${esc(s.city)} N${(s.night.match(/\d+/)||[""])[0]}</a>${s.date?" ("+esc(fmtDate(s.date))+")":""}${lvNo(s)?" 🎬 Live viewing":""}`).join(", ");
     const xs=xmasShows(h.t),xr=xmasShows(h.t,"replaced");const st=xs.length?`<span class="ds on">🎄 Christmas special: played at ${esc(placesText(xs))}</span><span class="ds">In the main set, in place of the regular version. Not a surprise song.</span>`:main?`<span class="ds on">In the main set: played every night</span>${xr.length?`<span class="ds">🎄 Holiday Remix at ${esc(placesText(xr))}</span>`:""}`:pl.length?`<span class="ds on">✓ Played ${pl.length}× on the ARIRANG tour</span><span class="ds">${where}</span>`:`<span class="ds">Still in the vault: not played on the ARIRANG tour yet 👀</span>`;
     return `<div class="dhit"><b>${esc(h.t)}</b>${h.alb?`<span class="dm">${esc(h.alb)} · ${esc(h.yr)}${h.unit||COLLAB[h.t]?" · "+esc((h.unit||COLLAB[h.t]).replace("Solo · ","")):""}</span>`:""}${st}</div>`}).join("");
   clearTimeout(discoSearch.t);discoSearch.t=setTimeout(()=>track("checklist-search/"+q.toLowerCase().slice(0,40)),1200)}
@@ -3064,7 +3094,7 @@ function renderUnits(P){
   const all=every.filter(x=>unitTab==="all"||(unitTab==="holiday"?x.hol:unitTab==="duos"?x.u!=="Rap line"&&x.u!=="Vocal line":x.u===unitTab));
   const played=all.filter(x=>P[nk(x.t)]),left=all.filter(x=>!P[nk(x.t)]);
   const rows=played.map(x=>{const pl=P[nk(x.t)];const title=pl[0].songTitles.find(y=>nk(y)===nk(x.t))||x.t;
-    return `<details class="urow"><summary><span class="ut">${esc(title)}</span><span class="uu">${esc(x.u)}</span><span class="uw">${pl.map(s=>`<b>${esc(s.city)}</b> ${esc(s.night.replace(" (FESTA)",""))}`).join(", ")} · ${esc(x.alb)} ${x.yr}</span></summary><div class="uplay">${svcButtons(title)}</div></details>`});
+    return `<details class="urow"><summary><span class="ut">${esc(title)}</span><span class="uu">${esc(x.u)}</span><span class="uw">${pl.map(s=>`<b>${esc(s.city)}</b> ${esc(s.night.replace(" (FESTA)",""))}${lvMark(s)}`).join(", ")} · ${esc(x.alb)} ${x.yr}</span></summary><div class="uplay">${svcButtons(title)}</div></details>`});
   $("#unitPlayed").innerHTML=rows.length?rows.join(""):`<p class="help">${unitTab==="all"?"No subunit songs yet.":"None of these have been played on the tour yet."}</p>`;
   $("#unitLeft").innerHTML=left.length?left.map(x=>`<span>${x.hol?"🎄 ":""}${esc(x.t)}<i>${esc(x.u)}${x.hol&&HOL_YEAR[x.t]?" · "+HOL_YEAR[x.t]:""}</i></span>`).join(""):`<span class="none">All of them have been played 🎉</span>`;
 }
@@ -3194,14 +3224,15 @@ function pcTheme(){const [id,opt]=($("#pcTheme").value||"").split("|");
   return{c:k[1],t:k[2]||k[1],bias:m.en,g:k[3]||0}}
 const pcPlain=()=>$("#pcStyle")&&$("#pcStyle").value==="plain";
 const pcHome=()=>$("#pcWhere")&&$("#pcWhere").value==="home";
-const pcTopLine=()=>pcHome()?"WATCHING FROM HOME":"ARIRANG WORLD TOUR";
+const pcLive=()=>!!$("#pcWhere")&&$("#pcWhere").value==="live";
+const pcTopLine=()=>pcLive()?"LIVE VIEWING":pcHome()?"WATCHING FROM HOME":"ARIRANG WORLD TOUR";
 const pcHoliday=()=>holOn()&&!!$("#pcHol")&&$("#pcHol").value==="1";
 function pcMoon(ctx){if(!pcHome())return;const mx=PC_W-92,my=70,mr=26;const dx=mr*.45,dy=-mr*.25,r2=mr*.86,d=Math.hypot(dx,dy),th=Math.atan2(dy,dx),al=Math.acos((d*d+mr*mr-r2*r2)/(2*d*mr)),cx2=mx+dx,cy2=my+dy,a1=th+al,a2=th-al,b1=Math.atan2(my+mr*Math.sin(a1)-cy2,mx+mr*Math.cos(a1)-cx2),b2=Math.atan2(my+mr*Math.sin(a2)-cy2,mx+mr*Math.cos(a2)-cx2);ctx.save();ctx.beginPath();ctx.arc(mx,my,mr,a1,a2+Math.PI*2);ctx.arc(cx2,cy2,r2,b2,b1,true);ctx.closePath();ctx.fillStyle="#ffe7a3";ctx.shadowColor="rgba(255,231,163,.8)";ctx.shadowBlur=18;ctx.fill();ctx.restore()}
 function pcShow(){return ALL.find(s=>s.id===$("#pcShow").value)}
 function fillPc(){const sel=$("#pcShow");if(!sel)return;const keep=sel.value;
-  const played=SHOWS.slice().reverse();
+  const played=SHOWS.filter(s=>!pcLive()||lvNo(s)).reverse();
   sel.innerHTML=played.map(s=>`<option value="${esc(s.id)}">${esc(s.city)} · ${esc(s.night.replace(" (FESTA)",""))}${s.date?" · "+esc(fmtDate(s.date)):""}</option>`).join("");
-  if(keep&&played.some(s=>s.id===keep))sel.value=keep;
+  if(keep&&played.some(s=>s.id===keep))sel.value=keep;if(typeof lvUI==="function")lvUI();
   const th=$("#pcTheme");if(th.options.length<5)th.innerHTML+=MEMBERS.map(m=>`<optgroup label="${esc(m.en)} bias"><option value="${m.id}|purple">${esc(m.en)} · ARMY purple</option>${(PC_MIC[m.id]||[]).map((k,i)=>`<option value="${m.id}|${i}">${esc(m.en)} · ${esc(k[0])} mic</option>`).join("")}</optgroup>`).join("");
   drawPc()}
 function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
@@ -3425,7 +3456,7 @@ function pcStkAdd(k){const hint=$("#pcStkHint");if(pcStk.length>=3){hint.textCon
     else if(d==="big")k.s=Math.min(1.8,k.s+.15);else if(d==="small")k.s=Math.max(.4,k.s-.15);
     else{k.x=Math.max(40,Math.min(PC_W-40,k.x+(d==="l"?-st:d==="r"?st:0)));k.y=Math.max(40,Math.min(PC_H-40,k.y+(d==="u"?-st:d==="d"?st:0)))}
     pcStkUI();drawPc()}))})();
-$("#pcShow").addEventListener("change",drawPc);$("#pcTheme").addEventListener("change",drawPc);$("#pcWhere").addEventListener("change",drawPc);$("#pcStyle").addEventListener("change",()=>{drawPc();track("freebies/photocard-style/"+$("#pcStyle").value)});
+$("#pcShow").addEventListener("change",drawPc);$("#pcTheme").addEventListener("change",drawPc);$("#pcWhere").addEventListener("change",()=>{fillPc();track("freebies/photocard-where/"+$("#pcWhere").value)});$("#pcStyle").addEventListener("change",()=>{drawPc();track("freebies/photocard-style/"+$("#pcStyle").value)});
 // phones: "Save" opens the share sheet with only the picture, so Save Image / Save Video puts it in Photos (a download would land in Files)
 const pcTouch=()=>matchMedia("(hover:none) and (pointer:coarse)").matches;
 function pcCanPhotos(file){try{return!!(pcTouch()&&file&&navigator.canShare&&navigator.canShare({files:[file]}))}catch(e){return false}}
@@ -3514,7 +3545,7 @@ return {Bytes,gifStart,gifAdd}})();
 let pcClip=null; // {kind:"video",el,dur} | {kind:"frames",frames:[{bm,d}],dur} | {kind:"img",el,dur}
 const PCF={front:2,flip:.6};
 const pcBackDur=()=>pcClip?Math.max(2,Math.min(10,pcClip.dur||3)):2;
-const pcShareText=()=>(pcHome()?"Watching from home 💜 ":"")+(pcPlain()?"My BTS ARIRANG photocard 💜 Make yours: https://djspinthat.net/#flip-it":"My BTS ARIRANG photocard 💜 Made with DJ Flip It at https://djspinthat.net/#flip-it");
+const pcShareText=()=>(pcLive()?"My BTS live viewing ticket 🎬 ":pcHome()?"Watching from home 💜 ":"")+(pcPlain()?"My BTS ARIRANG photocard 💜 Make yours: https://djspinthat.net/#flip-it":"My BTS ARIRANG photocard 💜 Made with DJ Flip It at https://djspinthat.net/#flip-it");
 function pcClipFrame(t){if(!pcClip)return null;if(pcClip.kind!=="frames")return pcClip.el;
   const fr=pcClip.frames;let x=(t*1000)%(pcClip.dur*1000);for(const f of fr){if(x<f.d)return f.bm;x-=f.d}return fr[fr.length-1].bm}
 function drawClipBack(ctx,src,th){pcBg(ctx,th.c);if(!src)return;
@@ -3645,7 +3676,7 @@ $("#pcClipRemove").addEventListener("click",()=>{pcClip=null;$("#pcClipRemove").
 // keep the back preview showing their clip after other changes
 function pcUsing(){const sh=pcShow(),t=$("#pcThumb");if(!sh||!t)return;const x=t.getContext("2d");x.clearRect(0,0,t.width,t.height);x.drawImage($("#pcFront"),0,0,t.width,t.height);
   const opt=s=>{const e=$(s);return e&&e.selectedOptions[0]?e.selectedOptions[0].textContent:""};
-  $("#pcUsing").innerHTML=`<b>${esc(sh.city)} · ${esc(sh.night.replace(" (FESTA)",""))}</b><br>${pcHome()?"🏠 Watching from home · ":""}${esc(opt("#pcTheme"))} · ${esc(opt("#pcStyle"))} · ${pcImg?"your photo on the front ✓":"no photo on the front"}`+(pcClip?" · your back added ✓":"")}
+  $("#pcUsing").innerHTML=`<b>${esc(sh.city)} · ${esc(sh.night.replace(" (FESTA)",""))}</b><br>${pcHome()?"🏠 Watching from home · ":pcLive()?"🎬 Live viewing · ":""}${esc(opt("#pcTheme"))} · ${esc(opt("#pcStyle"))} · ${pcImg?"your photo on the front ✓":"no photo on the front"}`+(pcClip?" · your back added ✓":"")}
 const _drawPc=drawPc;drawPc=async function(){await _drawPc();if(pcClip)drawClipBack($("#pcBack").getContext("2d"),pcClipFrame(0),pcTheme());pcUsing()};
 $("#pcEdit").addEventListener("click",()=>{const el=$("#pcS1");if(el)el.scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>$("#pcShow").focus({preventScroll:true}),500)});
 
@@ -3670,6 +3701,75 @@ if(pcTouch()&&navigator.canShare&&window.File){$("#pcDlFront").textContent="📷
 
 document.addEventListener("click",e=>{const a=e.target.closest("#freebies a[data-goto]");if(a){e.preventDefault();setTab(a.dataset.goto);setTimeout(()=>{const f=$("#fixDetails");if(f)f.open=true;const x=$("#fix");if(x)x.scrollIntoView()},50)}
   const b=e.target.closest("[data-pc]");if(b)track("freebies/"+b.dataset.pc)});
+
+/* ---------- Live viewing tickets: seven cards that join into the Big Dipper ---------- */
+// Five cards across, two down: the Dipper is drawn over the whole layout in its true shape, then each card shows its own piece.
+const LV_POS=[[0,1.0],[1.6,.6],[2.9,.9],[4.2,1.4],[4.5,2.9],[6.4,3.0],[6.6,1.2]].map(([x,y])=>[x*440+250,y*440+22]);
+const LV_CELL=LV_POS.map(([x,y])=>[Math.floor(x/PC_W),Math.floor(y/PC_H)]);
+const LV_LINES=[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]];
+const LV_INK="#1b1626",LV_PAPER="#f6f3ec";
+const lvShow=i=>ALL.find(s=>s.id===LV[i]);
+let lvOn=(()=>{try{const v=JSON.parse(localStorage.getItem("djst-live-viewings")||"null");if(Array.isArray(v))return LV.map(id=>v.includes(id))}catch(e){}return LV.map(()=>true)})();
+function lvPaper(ctx,seed,lit){ctx.fillStyle=lit?LV_PAPER:"#c9c4cf";ctx.fillRect(0,0,PC_W,PC_H);const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  for(let k=0;k<900;k++){ctx.fillStyle=rnd()>.5?"rgba(90,70,60,.07)":"rgba(255,255,255,.5)";ctx.fillRect(rnd()*PC_W,rnd()*PC_H,1+rnd()*4,1+rnd()*2)}}
+function lvLines(ctx,c,r,on){ctx.save();ctx.beginPath();ctx.rect(0,0,PC_W,PC_H);ctx.clip();ctx.translate(-c*PC_W,-r*PC_H);ctx.strokeStyle=LV_INK;
+  LV_LINES.forEach(([a,b])=>{const lit=on[a]&&on[b];ctx.globalAlpha=lit?1:.45;ctx.lineWidth=lit?7:5;ctx.setLineDash(lit?[]:[20,18]);ctx.beginPath();ctx.moveTo(...LV_POS[a]);ctx.lineTo(...LV_POS[b]);ctx.stroke()});ctx.restore()}
+function lvStar(ctx,i,lit,th){const [x,y]=LV_POS[i],[c,r]=LV_CELL[i],X=x-c*PC_W,Y=y-r*PC_H;ctx.save();ctx.lineJoin="round";
+  ctx.fillStyle=lit?th.c:"#c9c4cf";pcStar(ctx,X,Y,46);ctx.strokeStyle=LV_INK;ctx.lineWidth=7;ctx.stroke();ctx.restore()}
+function lvTicket(ctx,i,th,on){const sh=lvShow(i),[c,r]=LV_CELL[i],lit=on[i],cx=PC_W/2;lvPaper(ctx,31+i*97,lit);if(!sh)return;lvLines(ctx,c,r,on);lvStar(ctx,i,lit,th);
+  ctx.save();ctx.textAlign="center";ctx.textBaseline="alphabetic";
+  // a rim of paper around the words keeps the line from running through them
+  const pap=lit?LV_PAPER:"#c9c4cf",say=(t,x,y)=>{ctx.save();ctx.strokeStyle=pap;ctx.lineWidth=22;ctx.lineJoin="round";ctx.strokeText(t,x,y);ctx.restore();ctx.fillText(t,x,y)};
+  // top: our own little record, and which ticket this is
+  ctx.fillStyle=pap;ctx.beginPath();ctx.arc(cx-118,92,50,0,7);ctx.fill();ctx.fillStyle=LV_INK;ctx.beginPath();ctx.arc(cx-118,92,38,0,7);ctx.fill();ctx.strokeStyle="rgba(255,255,255,.3)";ctx.lineWidth=2;[31,25].forEach(q=>{ctx.beginPath();ctx.arc(cx-118,92,q,0,7);ctx.stroke()});ctx.fillStyle=th.c;ctx.beginPath();ctx.arc(cx-118,92,15,0,7);ctx.fill();ctx.fillStyle=LV_PAPER;ctx.beginPath();ctx.arc(cx-118,92,4,0,7);ctx.fill();
+  ctx.fillStyle=LV_INK;ctx.textAlign="left";ctx.font="700 42px Geist,system-ui,sans-serif";say("Ticket "+(i+1)+" of 7",cx-64,107);ctx.textAlign="center";
+  // tear line, then city and date
+  ctx.strokeStyle="rgba(27,22,38,.5)";ctx.lineWidth=4;ctx.setLineDash([4,14]);ctx.lineCap="round";ctx.beginPath();ctx.moveTo(26,776);ctx.lineTo(PC_W-26,776);ctx.stroke();ctx.setLineDash([]);
+  fitText(ctx,sh.city,PC_W-56,104,"400 {z}px 'Black Han Sans',Geist,sans-serif");say(sh.city,cx,872);
+  const d=fmtDate(sh.date,true);ctx.font="700 38px Geist,system-ui,sans-serif";const w=ctx.measureText(d).width+52;ctx.fillStyle=pap;rr(ctx,cx-w/2-10,890,w+20,82,41);ctx.fill();ctx.fillStyle=lit?th.c:"#8f8899";rr(ctx,cx-w/2,900,w,62,31);ctx.fill();ctx.fillStyle=pcLight(th.c)&&lit?"#1a0b2e":"#fff";ctx.fillText(d,cx,944);
+  const so=pcSoc();ctx.fillStyle=LV_INK;ctx.font="700 30px Geist,system-ui,sans-serif";say(so?so.h:"BTS ARIRANG live viewing",cx,752);ctx.restore()}
+function lvSpare(k,th,on){// the two spare cards on the print page
+  const c=lvCard(),x=c.getContext("2d"),cx=PC_W/2,n=on.filter(Boolean).length;lvPaper(x,900+k,true);x.textAlign="center";x.fillStyle=LV_INK;
+  if(!k){x.font="400 108px 'Black Han Sans',Geist,sans-serif";x.fillText("MY LIVE",cx,430);fitText(x,"VIEWINGS",PC_W-70,108,"400 {z}px 'Black Han Sans',Geist,sans-serif");x.fillText("VIEWINGS",cx,540);x.font="700 46px Geist,system-ui,sans-serif";x.fillText(n+" of 7 stars",cx,620)}
+  else{x.font="400 150px 'Black Han Sans',Geist,sans-serif";x.fillText("ARMY",cx,500);x.fillStyle="#a259ff";pcHeart(x,cx,550,90);x.fillStyle=LV_INK;x.font="700 34px Geist,system-ui,sans-serif";x.fillText("djspinthat.net",cx,900)}
+  return c}
+function lvCard(){const c=document.createElement("canvas");c.width=PC_W;c.height=PC_H;return c}
+function lvCards(th,on){return LV.map((_,i)=>{const c=lvCard();lvTicket(c.getContext("2d"),i,th,on);return c})}
+function lvPoster(){const cv=$("#lvPoster");if(!cv||!ALL.length)return;const ctx=cv.getContext("2d"),W=cv.width,H=cv.height,th=pcTheme(),n=lvOn.filter(Boolean).length,m=5,L=30,w=(W-L*2-m*4)/5,h=w*PC_H/PC_W,y0=460;
+  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,"#0c0820");g.addColorStop(1,pcMix(th.c,.68,"#0c0820"));ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  let seed=61;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;for(let k=0;k<240;k++){ctx.fillStyle="rgba(255,255,255,"+(.2+rnd()*.5).toFixed(2)+")";ctx.beginPath();ctx.arc(rnd()*W,rnd()*H,rnd()*2.6+.8,0,7);ctx.fill()}
+  ctx.textAlign="center";ctx.textBaseline="alphabetic";ctx.fillStyle="#fff";fitText(ctx,"MY LIVE VIEWINGS",W-140,190,"400 {z}px 'Black Han Sans',Geist,sans-serif");ctx.fillText("MY LIVE VIEWINGS",W/2,240);
+  ctx.fillStyle="#e6dbff";ctx.font="700 62px Geist,system-ui,sans-serif";ctx.fillText("BTS ARIRANG Tour in cinemas",W/2,345);
+  lvCards(th,lvOn).forEach((card,i)=>{const [c,r]=LV_CELL[i],x=L+c*(w+m),y=y0+r*(h+m);ctx.save();rr(ctx,x,y,w,h,8);ctx.clip();ctx.drawImage(card,x,y,w,h);ctx.restore()});
+  // the space under the handle: the count
+  const bx=L+(w*3+m*2)/2,by=y0+h+m;ctx.fillStyle="#fff";ctx.font="400 230px 'Black Han Sans',Geist,sans-serif";ctx.fillText(n+" of 7",bx,by+260);ctx.font="700 66px Geist,system-ui,sans-serif";ctx.fillStyle="#ffe9ae";ctx.fillText(n===7?"Big Dipper complete":n===1?"star lit":"stars lit",bx,by+365);
+  // the nights they saw, in big type
+  const seen=LV.map((_,i)=>lvOn[i]&&lvShow(i)).filter(Boolean).map(s=>s.city),y1=y0+h*2+m+160;ctx.fillStyle="#fff";
+  const rows=[];ctx.font="700 78px Geist,system-ui,sans-serif";seen.forEach(c=>{const t=rows.length?rows[rows.length-1]+" · "+c:c;if(rows.length&&ctx.measureText(t).width<=W-140)rows[rows.length-1]=t;else rows.push(c)});rows.forEach((t,k)=>ctx.fillText(t,W/2,y1+k*108));
+  const so=pcSoc();ctx.font="700 50px Geist,system-ui,sans-serif";if(so){ctx.textAlign="left";ctx.fillStyle="#fff";ctx.fillText(so.h,50,H-50)}
+  ctx.textAlign="right";ctx.fillStyle="#fff";ctx.fillText("djspinthat.net",W-50,H-50)}
+function lvUI(){const box=$("#lvList");if(!box||!ALL.length)return;
+  if(!box.children.length)box.innerHTML=LV.map((_,i)=>{const s=lvShow(i);return s?`<button type="button" data-lv="${i}" aria-pressed="false"><i aria-hidden="true"></i><span>${esc(s.city)} · ${esc(fmtDate(s.date))}</span><small>${esc(s.songTitles.join(" × "))}</small></button>`:""}).join("");
+  box.querySelectorAll("[data-lv]").forEach(b=>{const on=lvOn[+b.dataset.lv];b.setAttribute("aria-pressed",on);b.querySelector("i").textContent=on?"⭐":"☆"});
+  const n=lvOn.filter(Boolean).length;$("#lvCount").textContent=n===7?"All 7 stars lit. Your Big Dipper is complete ✨":n+" of 7 stars lit."}
+// the card back in DJ Flip It becomes the ticket when "Live viewing" is picked (its own star is always lit)
+{const base=drawBack;drawBack=function(ctx,sh,th){const n=lvNo(sh);if(!pcLive()||!n)return base(ctx,sh,th);const on=lvOn.slice();on[n-1]=true;lvTicket(ctx,n-1,th,on)}}
+{const base=drawPc;drawPc=async function(){await base();lvPoster()}}
+function lvOpen(sh){$("#pcWhere").value="live";fillPc();if(sh&&lvNo(sh))$("#pcShow").value=sh.id;drawPc();setTab("photocards");
+  document.querySelector(".pc-preview").classList.add("show-back");document.querySelectorAll(".pc-side button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.side==="back"));
+  setTimeout(()=>{const el=$("#pcMaker");if(el)el.scrollIntoView({block:"start"})},80)}
+$("#lvList").addEventListener("click",e=>{const b=e.target.closest("[data-lv]");if(!b)return;const i=+b.dataset.lv;lvOn[i]=!lvOn[i];
+  try{localStorage.setItem("djst-live-viewings",JSON.stringify(LV.filter((_,k)=>lvOn[k])))}catch(_){}lvUI();drawPc();track("freebies/live-viewing/"+showSlug(lvShow(i))+"/"+(lvOn[i]?"on":"off"))});
+$("#lvSave").addEventListener("click",async()=>{await drawPc();const cv=$("#lvPoster"),blob=await new Promise(r=>cv.toBlob(r,"image/png")),f=pcFile(blob,"my-live-viewings-big-dipper.png","image/png");track("freebies/live-viewing-save");
+  if(pcCanPhotos(f)&&await pcSharePhotos(f,$("#lvHint")))return;saveCanvas(cv,"my-live-viewings-big-dipper.png")});
+$("#lvPrint").addEventListener("click",async()=>{await pcFonts();const th=pcTheme(),on=LV.map(()=>true),cards=lvCards(th,on).concat([lvSpare(0,th,on),lvSpare(1,th,on)]);
+  const page=(mirror,draw)=>{const c=sheet(lvCard()),x=c.getContext("2d"),ox=(c.width-3*PC_W)/2,oy=(c.height-3*PC_H)/2;cards.forEach((card,i)=>{const a=i%3,b=Math.floor(i/3);x.drawImage(draw(card,i),ox+(mirror?2-a:a)*PC_W,oy+b*PC_H)});return c};
+  // fronts are mirrored left to right so each one lands behind its own ticket
+  const img=pcImg,stk=pcStk,where=$("#pcWhere").value;pcImg=null;pcStk=[];$("#pcWhere").value="live";
+  const fronts=page(true,(card,i)=>{if(i>6)return card;const c=lvCard();drawFront(c.getContext("2d"),lvShow(i),th);return c});
+  pcImg=img;pcStk=stk;$("#pcWhere").value=where;
+  saveCanvas(page(false,card=>card),"live-viewing-tickets-page-1.png");setTimeout(()=>saveCanvas(fronts,"live-viewing-tickets-page-2.png"),700);track("freebies/live-viewing-print")});
+if(/live-viewing|big-dipper/.test(PC_START_HASH))$("#pcWhere").value="live";
 
 /* ---------- Song vault ---------- */
 const JA_ORIG=new Set(["Crystal Snow","For You"]),EN_ORIG=new Set(["Permission to Dance"]);
@@ -3716,7 +3816,7 @@ function renderVault(t){
         const note=p.notes&&p.notes[t];
         const th=(p.theories||[]).filter(x=>!x.song||x.song===t);
         const idx=ALL.filter(x=>x.city===p.city).indexOf(p);
-        return `<div class="v-play"><h4>${esc(p.city)} · ${esc(p.night)}<span>${esc(p.date?fmtDate(p.date,true):"")}</span></h4>
+        return `<div class="v-play"><h4>${esc(p.city)} · ${esc(p.night)}<span>${esc(p.date?fmtDate(p.date,true):"")}</span></h4>${lvNo(p)?`<p class="lv-line">${lvTag(p)}</p>`:""}
           ${note?`<p class="v-why">${esc(note)}</p>`:`<p class="v-why none">No known reason yet. What's your theory?</p>`}
           ${th.map(x=>`<p class="v-theory">ARMY theory: ${esc(x.text)}${x.by?` <b>— ${esc(x.by)}</b>`:""}</p>`).join("")}
           <button type="button" class="v-add" data-city="${esc(p.city)}" data-idx="${idx}" data-song="${esc(t)}">Share why you think ${esc(p.city)} got this song</button></div>`}).join("")}</div>
@@ -3807,7 +3907,7 @@ fixCity.addEventListener("change",()=>fixCity.dataset.touched="1");
 /* ---------- Tabs, find your show, share links ---------- */
 const TAB_SECTIONS={spin:["home2"],tour:["city","sched","bdays","tourLinks","watch"],music:["muNav","stream","disco","credits","thanks","units","vault","fix"],army:["azNav","freebies","armyLinks","chantsSt"],tv:["burrow"]};
 // old tab links keep working: #show, #bias, #list, #burrow, #freebies go to their new home
-const TAB_ALIAS={stream:["music","stream"],streaming:["music","stream"],goals:["music","stream"],show:["tour"],list:["music"],bias:["spin","h2bias"],city:["tour","city"],disco:["music","disco"],checklist:["music","disco"],"remix-the-set":["army","armyLinks"],mixtape:["spin","h2mix"],"be-the-dj":["army","armyLinks"],"fan-chants":["army","chantsSt"],chants:["army","chantsSt"],"be-the-crowd":["army","chantsSt"],burrow:["tv","burrow"],more:["music","vault"],fix:["music","fix"],freebies:["army","freebies"],"flip-it":["army","pcMove"],flipit:["army","pcMove"],"dj-flip-it":["army","pcMove"],gifs:["army","freebies"],watch:["tour","watch"],schedule:["tour","sched"],sched:["tour","sched"],birthdays:["tour","bdays"],bdays:["tour","bdays"],vault:["music","vault"],credits:["music","credits"],units:["music","units"],moments:["tour","tourLinks"],remix:["army","armyLinks"],photocards:["army","pcMaker"],trading:["army","freebies"],"liner-notes":["music","credits"],lyrics:["music","credits"],subunits:["music","units"],"song-vault":["music","vault"],"stream-goals":["music","stream"]};
+const TAB_ALIAS={"live-viewing":["army","lvSet"],"big-dipper":["army","lvSet"],stream:["music","stream"],streaming:["music","stream"],goals:["music","stream"],show:["tour"],list:["music"],bias:["spin","h2bias"],city:["tour","city"],disco:["music","disco"],checklist:["music","disco"],"remix-the-set":["army","armyLinks"],mixtape:["spin","h2mix"],"be-the-dj":["army","armyLinks"],"fan-chants":["army","chantsSt"],chants:["army","chantsSt"],"be-the-crowd":["army","chantsSt"],burrow:["tv","burrow"],more:["music","vault"],fix:["music","fix"],freebies:["army","freebies"],"flip-it":["army","pcMove"],flipit:["army","pcMove"],"dj-flip-it":["army","pcMove"],gifs:["army","freebies"],watch:["tour","watch"],schedule:["tour","sched"],sched:["tour","sched"],birthdays:["tour","bdays"],bdays:["tour","bdays"],vault:["music","vault"],credits:["music","credits"],units:["music","units"],moments:["tour","tourLinks"],remix:["army","armyLinks"],photocards:["army","pcMaker"],trading:["army","freebies"],"liner-notes":["music","credits"],lyrics:["music","credits"],subunits:["music","units"],"song-vault":["music","vault"],"stream-goals":["music","stream"]};
 const TAB_NAMES=Object.keys(TAB_SECTIONS);
 const citySlug=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const showSlug=s=>citySlug(s.city)+"-"+((s.night.match(/\d+/)||["1"])[0]);
@@ -3827,7 +3927,7 @@ function openShow(sh,opts){if(!sh)return;citySel.value=sh.city;fillNights();nigh
   try{history.replaceState(null,"",location.pathname+location.search+"#"+showSlug(sh))}catch(e){}}
 function fillFind(){const sel=$("#findSel");const keep=sel.value;
   const cities=[...new Set(ALL.map(s=>s.city))];
-  sel.innerHTML=`<option value="">Pick your city and night</option>`+cities.map(c=>`<optgroup label="${esc(c)}">${ALL.filter(s=>s.city===c).map(s=>`<option value="${esc(showSlug(s))}">${esc(c)} · ${esc(s.night.replace(" (FESTA)",""))}${s.date?" · "+esc(fmtDate(s.date)):""}${s.songTitles.length?"":" (coming up)"}</option>`).join("")}</optgroup>`).join("");
+  sel.innerHTML=`<option value="">Pick your city and night</option>`+cities.map(c=>`<optgroup label="${esc(c)}">${ALL.filter(s=>s.city===c).map(s=>`<option value="${esc(showSlug(s))}">${esc(c)} · ${esc(s.night.replace(" (FESTA)",""))}${s.date?" · "+esc(fmtDate(s.date)):""}${lvMark(s)}${s.songTitles.length?"":" (coming up)"}</option>`).join("")}</optgroup>`).join("");
   if(keep)sel.value=keep;}
 function findBySlug(v){return ALL.find(s=>showSlug(s)===v)}
 $("#findGo").addEventListener("click",()=>{const sh=findBySlug($("#findSel").value);if(sh)openShow(sh);else $("#findSel").focus()});
@@ -4694,7 +4794,7 @@ fetch("streams.json?v="+Date.now().toString(36).slice(0,-4),{cache:"no-cache"}).
 /* ===== ARMY Zone fanzine (Dec 2026): pick a story, one station at a time, share a story ===== */
 (()=>{const nav=document.getElementById("azNav");if(!nav)return;const R=document.documentElement;
  const HASH={flip:"photocards",free:"freebies",dj:"be-the-dj",crowd:"fan-chants"};
- const ID2VIEW={pcMaker:"flip",pcMove:"flip",freebies:"free",armyLinks:"dj",chantsSt:"crowd"};
+ const ID2VIEW={pcMaker:"flip",lvSet:"flip",pcMove:"flip",freebies:"free",armyLinks:"dj",chantsSt:"crowd"};
  Object.assign(TAB_ALIAS,{photocards:["army","pcMaker"],trading:["army","freebies"]});
  try{const d=new Date();document.getElementById("azIssue").textContent=d.toLocaleString("en-US",{month:"long"})+" "+d.getFullYear()+" · The ARIRANG tour issue"}catch(e){}
  const hashTo=h=>{if(R.dataset.tab==="army")try{history.replaceState(null,"",location.pathname+location.search+"#"+h)}catch(e){}};
