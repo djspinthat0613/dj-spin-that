@@ -2,8 +2,10 @@
    DJCard.make(opts) draws a 1080x1920 story card (PNG blob); DJCard.share(opts) opens the phone's share sheet
    with the image (Save Image / Instagram / TikTok), or shows it with a Download button on computers.
    opts: {mood:"home" for the night-sky "watching from home" look, kicker, headline, sub, label, lines:[string|{text,hl}], cta, url, file, text, track, allowPhoto, photo}
-   allowPhoto: the popup offers "Add my photo" (drawn on the device, never uploaded) and opens before the share sheet.            */
+   allowPhoto: the popup offers "Add my photo" (drawn on the device, never uploaded) and opens before the share sheet.
+   It opens on a sample photo card. The sample is only shown: what gets saved or shared is always the fan's own card.            */
 (function(){
+const BASE=(document.currentScript&&document.currentScript.src)||location.href;
 const W=1080,H=1920,PAD=84;
 const C={bg:"#0c0a12",ink:"#ffffff",lilac:"#d9c6ff",red:"#ff2a4b",violet:"#a855f7",dim:"rgba(255,255,255,.62)"};
 const F={brand:"'Black Han Sans', Geist, system-ui, sans-serif",head:"Geist, system-ui, sans-serif",mono:"'Geist Mono', ui-monospace, Menlo, monospace"};
@@ -11,7 +13,30 @@ function wrap(ctx,text,maxW){const words=String(text).split(/\s+/);const out=[];
   for(const w of words){const t=line?line+" "+w:w;if(ctx.measureText(t).width<=maxW||!line)line=t;else{out.push(line);line=w}}if(line)out.push(line);return out}
 function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
 async function fonts(){try{await Promise.all([document.fonts.load("400 120px 'Black Han Sans'"),document.fonts.load("800 50px Geist"),document.fonts.load("600 50px Geist"),document.fonts.load("400 40px Geist"),document.fonts.load("600 40px 'Geist Mono'")])}catch(e){}}
-async function make(o){await fonts();const cv=document.createElement("canvas");cv.width=W;cv.height=H;const ctx=cv.getContext("2d");
+// Photo card: the photo is big and clear inside the frame, the words sit under it (same idea as DJ Flip It)
+async function makePhoto(o){await fonts();const cv=document.createElement("canvas");cv.width=W;cv.height=H;const ctx=cv.getContext("2d"),home=o.mood==="home",P="#b48cff",x0=34,y0=34,w=W-68,maxW=W-150,cx=W/2;
+  let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,home?"#1c2a63":"#5a4086");g.addColorStop(1,"#140a24");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  // size the words first, then give the photo everything that is left
+  let size=122,head;do{size-=4;ctx.font=`400 ${size}px ${F.brand}`;head=[].concat(...String(o.headline||"").split("\n").map(p=>wrap(ctx,p,maxW)))}while((head.length>2||head.some(l=>ctx.measureText(l).width>maxW))&&size>62);
+  const songs=(o.lines||[]).map(t=>typeof t==="string"?t:t.text),ss=songs.length>2?52:60,sl=Math.round(ss*1.22);
+  const words=34+head.length*size*1.04+(o.sub?66:10)+74+songs.length*sl+34,ph=Math.round(H-176-words-y0);
+  const im=o.photo,iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height,sc=Math.max(w/iw,ph/ih),dw=iw*sc,dh=ih*sc;
+  ctx.save();rr(ctx,x0,y0,w,ph,34);ctx.clip();ctx.drawImage(im,x0+(w-dw)/2,y0+(ph-dh)/2,dw,dh);
+  g=ctx.createLinearGradient(0,y0,0,y0+230);g.addColorStop(0,"rgba(12,6,22,.82)");g.addColorStop(1,"rgba(12,6,22,0)");ctx.fillStyle=g;ctx.fillRect(x0,y0,w,230);ctx.restore();
+  ctx.strokeStyle=P;ctx.lineWidth=9;rr(ctx,18,18,W-36,H-36,46);ctx.stroke();
+  ctx.textAlign="center";ctx.textBaseline="alphabetic";ctx.fillStyle="#fff";ctx.font=`600 36px ${F.mono}`;ctx.fillText((o.kicker||"").toUpperCase(),cx,y0+92);
+  let y=y0+ph+34;ctx.font=`400 ${size}px ${F.brand}`;ctx.fillStyle="#fff";for(const l of head){y+=size*1.04;ctx.fillText(l,cx,y-size*.14)}
+  if(o.sub){y+=56;let s=40;do{ctx.font=`500 ${s}px ${F.head}`;s-=2}while(ctx.measureText(o.sub).width>maxW&&s>24);ctx.fillStyle="#d9c6ff";ctx.fillText(o.sub,cx,y);y+=10}else y+=10;
+  y+=64;ctx.fillStyle="#c9a9ff";ctx.font=`600 32px ${F.mono}`;ctx.fillText((o.label||"").toUpperCase(),cx,y);y+=10;
+  ctx.fillStyle="#fff";for(const t of songs){y+=sl;let s=ss;do{ctx.font=`700 ${s}px ${F.head}`;s-=2}while(ctx.measureText(t).width>maxW&&s>28);ctx.fillText(t,cx,y-6)}
+  const url=(o.url||"djspinthat.net").replace(/^https?:\/\//,"").replace(/\.html$/,"");ctx.font=`600 42px ${F.mono}`;ctx.fillStyle="#fff";ctx.fillText(url,cx,H-104);
+  ctx.font=`400 26px ${F.head}`;ctx.fillStyle="rgba(255,255,255,.7)";ctx.fillText("Fan-made · not affiliated with BTS, HYBE or BIGHIT MUSIC",cx,H-58);
+  if(o.sample){const py=y0+ph/2-120;ctx.fillStyle="#ffe08a";ctx.shadowColor="rgba(0,0,0,.6)";ctx.shadowBlur=40;rr(ctx,150,py,W-300,240,54);ctx.fill();ctx.shadowColor="transparent";ctx.fillStyle="#1a0b2e";ctx.font=`700 78px ${F.head}`;ctx.fillText("Tap to add",cx,py+104);ctx.fillText("your photo",cx,py+190)}
+  return await new Promise(r=>cv.toBlob(r,"image/png"))}
+let SAMPLE=null;
+function samplePhoto(){return SAMPLE||(SAMPLE=new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=new URL("stage.jpg?v=2",BASE).href}))}
+
+async function make(o){if(o.photo&&o.allowPhoto)return makePhoto(o);await fonts();const cv=document.createElement("canvas");cv.width=W;cv.height=H;const ctx=cv.getContext("2d");
   // ground: red glow top-left, violet glow bottom-right
   ctx.fillStyle=C.bg;ctx.fillRect(0,0,W,H);
   if(o.photo){const im=o.photo,iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height,sc=Math.max(W/iw,H/ih),dw=iw*sc,dh=ih*sc;
@@ -68,34 +93,40 @@ async function make(o){await fonts();const cv=document.createElement("canvas");c
 const TOUCH=()=>matchMedia("(hover:none) and (pointer:coarse)").matches;
 const fileOf=(blob,o)=>new File([blob],(o.file||"dj-spin-that-card")+".png",{type:"image/png"});
 function loadPhoto(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=u})}
-function modal(blob,o){let m=document.getElementById("djcard-modal");
+function modal(blob,o,sample){let m=document.getElementById("djcard-modal");
   if(!m){m=document.createElement("div");m.id="djcard-modal";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("aria-label","Your card");
-    m.innerHTML=`<style>#djcard-modal{position:fixed;inset:0;z-index:9999;background:rgba(6,4,10,.88);display:grid;place-items:center;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}#djcard-modal[hidden]{display:none}#djcard-modal .box{display:grid;gap:12px;justify-items:center;max-width:min(440px,100%);margin:auto}#djcard-modal img{max-height:var(--djcH,60vh);max-width:100%;border-radius:18px;box-shadow:0 10px 40px #000}#djcard-modal .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}#djcard-modal a,#djcard-modal button,#djcard-modal label.pick{font:700 17px Geist,system-ui,sans-serif;text-transform:none;letter-spacing:0;border-radius:999px;padding:12px 22px;min-height:48px;cursor:pointer;text-decoration:none;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;display:inline-flex;align-items:center;gap:8px}#djcard-modal .go{background:linear-gradient(90deg,#ff2a4b,#a855f7);border:0}#djcard-modal label.pick span{font:inherit;text-transform:none;letter-spacing:0;color:#fff}#djcard-modal label.pick{border-color:rgba(255,209,102,.7);background:rgba(255,209,102,.14)}#djcard-modal label.pick:focus-within,#djcard-modal a:focus-visible,#djcard-modal button:focus-visible{outline:3px solid #fff;outline-offset:2px}#djcard-modal input[type=file]{position:absolute;width:1px;height:1px;opacity:0}#djcard-modal p{margin:0;color:#e6dcff;font:16px/1.4 Geist,system-ui,sans-serif;text-align:center}#djcard-modal p.note{font-size:15px;color:#c9b8ec}#djcard-modal [hidden]{display:none!important}</style><div class="box"><img alt=""><div class="row ph"><label class="pick"><input type="file" accept="image/*"><span>📷 Add my photo</span></label><button type="button" class="rm" hidden>Remove photo</button></div><div class="row"><button type="button" class="go sh">Share / Save</button><a class="go dl" download="dj-spin-that-card.png">Download image</a><button type="button" class="cl">Close</button></div><p class="note ph">Your photo stays on your device. It's never uploaded.</p><p class="hint"></p></div>`;
+    m.innerHTML=`<style>#djcard-modal{position:fixed;inset:0;z-index:9999;background:rgba(6,4,10,.88);display:grid;place-items:center;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}#djcard-modal[hidden]{display:none}#djcard-modal .box{display:grid;gap:12px;justify-items:center;max-width:min(440px,100%);margin:auto}#djcard-modal img{max-height:var(--djcH,60vh);max-width:100%;border-radius:18px;box-shadow:0 10px 40px #000}#djcard-modal .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}#djcard-modal a,#djcard-modal button,#djcard-modal label.pick{font:700 17px Geist,system-ui,sans-serif;text-transform:none;letter-spacing:0;border-radius:999px;padding:12px 22px;min-height:48px;cursor:pointer;text-decoration:none;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;display:inline-flex;align-items:center;gap:8px}#djcard-modal .go{background:linear-gradient(90deg,#ff2a4b,#a855f7);border:0}#djcard-modal label.pick span{font:inherit;text-transform:none;letter-spacing:0;color:#fff}#djcard-modal label.pick{border-color:rgba(255,209,102,.7);background:rgba(255,209,102,.14)}#djcard-modal label.pick:focus-within,#djcard-modal a:focus-visible,#djcard-modal button:focus-visible{outline:3px solid #fff;outline-offset:2px}#djcard-modal input[type=file]{position:absolute;width:1px;height:1px;opacity:0}#djcard-modal p{margin:0;color:#e6dcff;font:16px/1.4 Geist,system-ui,sans-serif;text-align:center}#djcard-modal p.note{font-size:15px;color:#c9b8ec}#djcard-modal [hidden]{display:none!important}</style><div class="box"><img alt=""><div class="row ph"><label class="pick"><input type="file" accept="image/*"><span>📷 Add my photo</span></label><button type="button" class="rm" hidden>Remove photo</button><button type="button" class="no" hidden>No photo? Use the record</button></div><div class="row"><button type="button" class="go sh">Share / Save</button><a class="go dl" download="dj-spin-that-card.png">Download image</a><button type="button" class="cl">Close</button></div><p class="note ph">Your photo stays on your device. It's never uploaded.</p><p class="hint"></p></div>`;
     document.body.appendChild(m);
-    m.addEventListener("click",async e=>{if(e.target===m||e.target.closest(".cl")){m.hidden=true;return}
+    m.addEventListener("click",async e=>{
+      if(m._sample){if(e.target.closest("img")){m.querySelector("input[type=file]").click();return}
+        // saving without a photo: show the real card first, so what they see is what they get
+        if(e.target.closest(".no,.sh,.dl"))real(m)}
+      if(e.target===m||e.target.closest(".cl")){m.hidden=true;return}
       if(e.target.closest(".rm")){m._o.photo=null;await redraw(m);return}
       if(e.target.closest(".sh")){const f=fileOf(m._blob,m._o);try{await navigator.share({files:[f],text:m._o.text||"",title:"DJ Spin That"})}catch(err){}}});
     m.querySelector("input[type=file]").addEventListener("change",async e=>{const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;
       const t=m.querySelector("label.pick span");t.textContent="Adding your photo…";
       try{m._o.photo=await loadPhoto(f);await redraw(m);track(m._o,"photo")}catch(err){t.textContent="That photo didn't open. Try another"; return}});
     document.addEventListener("keydown",e=>{if(e.key==="Escape")m.hidden=true})}
-  m._o=o;show(m,blob);m.hidden=false;m.scrollTop=0;m.querySelector(o.allowPhoto?"label.pick input":".cl").focus()}
-async function redraw(m){show(m,await make(m._o))}
-function show(m,blob){const o=m._o;if(m._u)URL.revokeObjectURL(m._u);const u=URL.createObjectURL(blob);m._u=u;m._blob=blob;
-  const img=m.querySelector("img"),a=m.querySelector("a.dl"),sh=m.querySelector(".sh");img.src=u;img.alt=o.headline||"Your card";a.href=u;a.download=(o.file||"dj-spin-that-card")+".png";
+  m._o=o;m._sample=sample||null;show(m,blob);m.hidden=false;m.scrollTop=0;m.querySelector(o.allowPhoto?"label.pick input":".cl").focus()}
+async function redraw(m){m._sample=null;show(m,await make(m._o))}
+function real(m){m._sample=null;show(m,m._blob)}
+function show(m,blob){const o=m._o;if(m._u)URL.revokeObjectURL(m._u);const u=URL.createObjectURL(blob);m._u=u;m._blob=blob;if(m._u2)URL.revokeObjectURL(m._u2);m._u2=m._sample?URL.createObjectURL(m._sample):null;
+  const img=m.querySelector("img"),a=m.querySelector("a.dl"),sh=m.querySelector(".sh");img.src=m._u2||u;img.style.cursor=m._sample?"pointer":"";img.alt=m._sample?"Sample card with a photo. Tap to add your photo":o.headline||"Your card";m.querySelector(".no").hidden=!m._sample;a.href=u;a.download=(o.file||"dj-spin-that-card")+".png";
   const canShare=TOUCH()&&navigator.canShare&&navigator.canShare({files:[fileOf(blob,o)]});sh.hidden=!canShare;a.hidden=!!canShare;
   m.querySelectorAll(".ph").forEach(x=>x.hidden=!o.allowPhoto);m.querySelector(".rm").hidden=!o.photo;
   m.querySelector("label.pick span").textContent=o.photo?"📷 Change photo":"📷 Add my photo";
-  m.querySelector(".hint").textContent=canShare?"Tap Share / Save, then Save Image, or post it to your Story with a link sticker.":"On a phone: press and hold the picture, then Save to Photos. Post it to your Story with a link sticker.";
+  img.style.webkitTouchCallout=m._sample?"none":"";m.querySelector(".hint").textContent=m._sample?"This is a sample. Tap the picture to add your photo.":canShare?"Tap Share / Save, then Save Image, or post it to your Story with a link sticker.":"On a phone: press and hold the picture, then Save to Photos. Post it to your Story with a link sticker.";
   const z=parseFloat(getComputedStyle(document.documentElement).zoom)||1,vh=(window.visualViewport?visualViewport.height:innerHeight)/z;
-  m.style.setProperty("--djcH",Math.max(200,Math.round(vh-(o.allowPhoto?190:150)))+"px")}
+  m.style.setProperty("--djcH",Math.max(200,Math.round(vh-(o.allowPhoto?(innerWidth<600?345:250):150)))+"px")}
 function track(o,extra){try{if(typeof window.goatcounter!=="undefined"&&goatcounter.count)goatcounter.count({path:"card/"+(o.track||"card")+(extra?"/"+extra:""),event:true})}catch(e){}}
 
 async function share(o,btn){const old=btn&&btn.textContent;if(btn){btn.disabled=true;btn.textContent="Making your card…"}
   try{const blob=await make(o);track(o);
     // cards that can take a photo always open the card first, so fans can add one before sharing
     if(!o.allowPhoto&&TOUCH()){const file=fileOf(blob,o);if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text:o.text||"",title:"DJ Spin That"});return}catch(e){if(e&&e.name==="AbortError")return}}}
-    modal(blob,o)}
+    let sample=null;if(o.allowPhoto&&!o.photo){const im=await Promise.race([samplePhoto(),new Promise(r=>setTimeout(r,2500,null))]);if(im)try{sample=await makePhoto(Object.assign({},o,{photo:im,sample:true}))}catch(e){}}
+    modal(blob,o,sample)}
   finally{if(btn){btn.disabled=false;btn.textContent=old}}}
 window.DJCard={make,share};
 })();
