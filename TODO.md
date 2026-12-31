@@ -18,6 +18,7 @@
 - [x] **After Hours · The Straw Bar:** 68 new water breaks (77 total, all seven members), cards show just the tour stop and night, tap a cup to see one member. Live 2026-12-23.
 - [x] **After Hours · The Straw Bar:** two more SUGA water breaks (@shellyhsuuuu, @lililylin). Live 2026-12-23.
 - [x] **Fan edits:** Babydoll "December" full cut (naughty and nice cams × Boy With Luv) and a 30-second "Boyfriend" cut, with a version switch and shelf cards. Live 2026-12-23.
+- [x] **New Year + Mixtape pages:** brand night purple, Black Han Sans headlines and Lexend for reading. Live 2026-12-31.
 - [x] **Fan edits:** "Love Is Blind" added KL soundcheck, cat shirt, leather vest and water bottle clips; credits updated. Live 2026-12-21.
 - [x] **Fan edits:** "Love Is Blind" new full cut with the new Singapore clips and a new photo, same slow pace; filmer credits updated. Live 2026-12-21.
 - [x] **Member Christmas versions:** Standing Next to You, Running Wild, Awake, Winter Ahead (Silent Carol), Santa Claus with Jimin & RM, Perfect Christmas and the Dynamite duos on the tree; three added to the Music tab list. Live 2026-12-24
@@ -30,6 +31,7 @@
 - [x] **Fan edits:** SUGA-only "with you?" switch (+ shelf card) and Babydoll update with Paris Day 1 clips. Live 2026-12-11.
 - [x] **Scrapbook on phones:** the "Birthdays & firsts" card row was stretching moments.html about 3× wider than the screen; now the page fits and the cards swipe inside their own box. Live 2026-12-11.
 
+- [ ] **Whole site:** change Geist (and the small Geist Mono labels) to Lexend, preview first. New Year and Mixtape pages already done.
 - [ ] **Marketing angle:** tell the site's story through a little ARMY: a young fan who loves all things BTS, handing out freebies and meeting ARMY at shows and live viewings. (Details kept off this public repo.)
 - [ ] **Reddit for the nightly update:** add `www.reddit.com` to the Default cloud environment's allowed domains, then add a step that reads r/bangtan's newest posts.
 - [ ] **Moments board step 4 ideas:** "ARMY who lit up the board" thank-you list and contributor cards.

@@ -30,7 +30,7 @@ function shells(){let ps=[],rockets=[];
 /* ---------- drone formations: each returns points in a box centred on 0,0 ---------- */
 const N=430;
 function fit(pts){const o=[];for(let i=0;i<N;i++)o.push(pts[Math.floor(i*pts.length/N)]);return o.sort((a,b)=>a[0]-b[0]||a[1]-b[1])}
-function text(s,w,h){const c=document.createElement("canvas"),x=c.getContext("2d",{willReadFrequently:true});c.width=w;c.height=h;let f=h*1.36;x.font=`800 ${f}px Geist,system-ui,sans-serif`;f*=Math.min(1,w*.98/x.measureText(s).width);x.font=`800 ${f}px Geist,system-ui,sans-serif`;x.textAlign="center";x.textBaseline="alphabetic";x.fillText(s,w/2,h/2+f*.355);
+function text(s,w,h){const c=document.createElement("canvas"),x=c.getContext("2d",{willReadFrequently:true});c.width=w;c.height=h;let f=h*1.36;x.font=`800 ${f}px Lexend,system-ui,sans-serif`;f*=Math.min(1,w*.98/x.measureText(s).width);x.font=`800 ${f}px Lexend,system-ui,sans-serif`;x.textAlign="center";x.textBaseline="alphabetic";x.fillText(s,w/2,h/2+f*.355);
   const d=x.getImageData(0,0,w,h).data;let g=4,p;do{p=[];for(let yy=g/2;yy<h;yy+=g)for(let xx=g/2;xx<w;xx+=g)if(d[(Math.floor(yy)*w+Math.floor(xx))*4+3]>120)p.push([xx-w/2,yy-h/2]);g+=.25}while(p.length>N);return fit(p)}
 function heart(h){const p=[],S=h/2/15;for(const[k,n]of[[1,170],[.8,120],[.58,85],[.34,55]])for(let i=0;i<n;i++){const a=i/n*TAU;p.push([S*k*16*Math.pow(Math.sin(a),3),-S*k*(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))-S*2])}return fit(p)}
 function dipper(w,h){const s=[[-.5,-.16],[-.29,-.36],[-.1,-.2],[.1,-.08],[.16,.3],[.45,.36],[.5,-.02]],k=Math.min(w,h*2.1),P=s.map(q=>[q[0]*k,q[1]*k*.52]),p=[];
@@ -82,7 +82,7 @@ window.nySky=function(o){
     near.draw(x,partyT>0?1:.8);if(nite>0)drones(T,calm.matches,nite);
     /* the river: the sky again, upside down and squashed, fading out under the title */
     const rh=110;x.save();x.globalAlpha=.5;x.translate(0,SH);x.scale(1,-1);x.drawImage(room,0,(SH-rh*2.4)*R,W*R,rh*2.4*R,0,-rh,W,rh);x.restore();
-    const g=x.createLinearGradient(0,SH,0,SH+rh);g.addColorStop(0,"rgba(11,10,13,.35)");g.addColorStop(.5,"rgba(11,10,13,.86)");g.addColorStop(1,"#0b0a0d");x.fillStyle=g;x.fillRect(0,SH,W,rh+1);
+    const g=x.createLinearGradient(0,SH,0,SH+rh);g.addColorStop(0,"rgba(17,10,29,.35)");g.addColorStop(.5,"rgba(17,10,29,.86)");g.addColorStop(1,"#110a1d");x.fillStyle=g;x.fillRect(0,SH,W,rh+1);
     x.globalCompositeOperation="destination-out";const f=x.createLinearGradient(0,SH+rh-20,0,HH);f.addColorStop(0,"rgba(0,0,0,0)");f.addColorStop(1,"#000");x.fillStyle=f;x.fillRect(0,SH+rh-20,W,HH);x.globalCompositeOperation="source-over"}
   function loop(n){requestAnimationFrame(loop);if(document.hidden||calm.matches||still||scrollY>HH||n-last<15)return;const dt=Math.min(.05,(n-last)/1000);last=n;step(dt);paint()}
   function step(dt){T+=dt;partyT-=dt;nextShell-=dt;if(nextShell<=0){if(partyT>0){shoot();nextShell=.42+rnd()*.2}else{if(dawn<.2)shoot();nextShell=2.6+rnd()*2.4}}near.step(dt)}
@@ -94,7 +94,7 @@ window.nySky=function(o){
       big.step(dt);big.draw(fx);if(t-t0<22000)requestAnimationFrame(draw);else cv.classList.remove("on")})(t0)}
   let ow=0;addEventListener("resize",()=>{if(document.documentElement.clientWidth!==ow){ow=document.documentElement.clientWidth;size()}});
   ow=document.documentElement.clientWidth;size();requestAnimationFrame(loop);
-  if(document.fonts)document.fonts.load('800 100px Geist',"2027").then(size,()=>{});
+  if(document.fonts)document.fonts.load('800 100px Lexend',"2027").then(size,()=>{});
   calm.addEventListener&&calm.addEventListener("change",paint);
   return{finale,stop(){run++;o.front.classList.remove("on")},party(){partyT=5;nextShell=0},pause(v){still=v},paused:()=>still,
     dawn(v){v=Math.max(0,Math.min(1,v));if(v===dawn)return;dawn=v;if(calm.matches||still)paint()},
