@@ -1796,8 +1796,27 @@ html.mu-units #disco{padding-bottom:4px}
 .unit-left.mu-fold{display:block}
 .ty-sleeve .mu-fold{margin-top:14px}
 .ty-sleeve .mu-fold .ty-small{margin-top:0}
+/* Watch it on YouTube: official videos for the goal songs, under the stream tapes (YouTube is back on Billboard in 2027) */
+.yt-box{margin:16px 0;padding:18px;border-radius:14px;border:2px solid #ff5468;background:#1a1129;color:#fff;scroll-margin-top:90px}
+.yt-box h3{margin:0 0 4px;font:400 clamp(26px,6vw,32px)/1.15 var(--hfont);color:#fff}
+.yt-box .yt-lead{margin:0 0 12px;font:500 18px/1.45 var(--v2sans);color:#e9e4ee}
+.yt-week{display:block;margin:0 0 14px;padding:12px 14px;border-radius:10px;background:#ffd9df;color:#2a0812;font:700 18px/1.35 var(--v2sans)}
+.yt-week[hidden]{display:none}
+.yt-box ul{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px;font:500 18px/1.4 var(--v2sans)}
+.yt-box li{padding-left:26px;position:relative}.yt-box li::before{content:"";position:absolute;left:4px;top:.42em;border-left:10px solid #ff5468;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.yt-go{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.yt-go a{display:flex;align-items:center;gap:14px;min-height:68px;padding:10px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);color:#fff;text-decoration:none}
+.yt-go a:first-child{grid-column:1/-1;background:#ff5468;border-color:transparent;color:#2a0812}
+.yt-go a:hover{border-color:#fff}.yt-go a:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.yt-go svg{flex:none;width:26px;height:26px;fill:currentColor}
+.yt-go b{display:block;font:700 20px/1.2 var(--v2sans)}.yt-go small{display:block;margin-top:2px;font:500 16px/1.3 var(--v2sans);opacity:.92}
+.yt-box .yt-fine{margin:14px 0 0;font:500 16px/1.45 var(--v2sans);color:#cfc3e0}
+.yt-jump{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;margin:0 0 18px;padding:12px 18px;border-radius:12px;border:2px solid #ff5468;background:#1a1129;color:#fff;text-decoration:none;font:700 19px/1.3 var(--v2sans)}
+.yt-jump:focus-visible{outline:4px solid #fff;outline-offset:3px}
+@media (max-width:560px){.yt-go{grid-template-columns:1fr}}
 /* stream goals: one YouTube button (on the loaded tape), compact 300M list */
-.a3box .a3-row .svc.dp,#mgList .mg .svc.dp{display:none}
+.a3box .a3-bonus{margin:8px 0 0;font:500 18px/1.45 var(--v2sans);color:#e9e4ee}
+.a3box .a3-row .svc.dp,#mgList .mg .svc.dp,#mgList .mg .svc.yt{display:none}
 @media (min-width:900px){.a3box{grid-template-columns:1fr 1fr;column-gap:14px}.a3box>h3,.a3box>.a3-big,.a3box>p{grid-column:1/-1}}
 #stream .st-go{margin-top:4px}
 
@@ -2152,6 +2171,24 @@ html[data-tab="army"][data-azview="flip"] #freebies>:not(#pcMaker){display:none!
       <div class="st-yay" id="stYay" hidden></div>
       <div class="tp-deck" id="tpDeck" role="group" aria-label="Stream goal tapes"><p class="sc-wait">Loading the tapes…</p></div>
       <div class="tp-now" id="tpNow" aria-live="polite"></div>
+      <div class="yt-box" id="ytWatch" role="group" aria-labelledby="ytWatchH">
+        <h3 id="ytWatchH">Watch it on YouTube</h3>
+        <p class="yt-lead">YouTube is back on Billboard in 2027.</p>
+        <b class="yt-week" id="ytWeek">First week with the new chart rules: January 1 to 7</b>
+        <ul>
+          <li>Watch the official video.</li>
+          <li>Free plays count for more than before.</li>
+          <li>U.S. plays are what count for the U.S. charts.</li>
+        </ul>
+        <div class="yt-go">
+          <a href="https://www.youtube.com/watch?v=iy9qZR_OGa0" target="_blank" rel="noopener" data-ytgo="haegeum"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17L21 12z"/></svg><span><b>Haegeum</b><small>SUGA · official video</small></span></a>
+          <a href="https://www.youtube.com/watch?v=b4iVv91Z6lY" target="_blank" rel="noopener" data-ytgo="swim"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17L21 12z"/></svg><span><b>SWIM</b><small>BTS · official video</small></span></a>
+          <a href="https://www.youtube.com/watch?v=q9leDzlNEaY" target="_blank" rel="noopener" data-ytgo="kig"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17L21 12z"/></svg><span><b>Killin' It Girl</b><small>j-hope · official video</small></span></a>
+          <a href="https://www.youtube.com/watch?v=u18be_kRmC0" target="_blank" rel="noopener" data-ytgo="wildflower"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17L21 12z"/></svg><span><b>Wild Flower</b><small>RM · official video</small></span></a>
+          <a href="https://www.youtube.com/watch?v=12s3TIigzeI" target="_blank" rel="noopener" data-ytgo="loveisblind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17L21 12z"/></svg><span><b>Love is Blind</b><small>Jung Kook · official audio</small></span></a>
+        </div>
+        <p class="yt-fine">The numbers on the tapes are Spotify streams, so YouTube views don't add to them.</p>
+      </div>
       <div class="st-go">
         <a class="sc-btn pri" href="https://b-cd.app" target="_blank" rel="noopener" data-track="stream/bcd">BCD challenges →</a>
         <a class="sc-btn" href="https://www.stationhead.com/minabtshyung" target="_blank" rel="noopener" data-track="stream/stationhead">Stationhead party</a>
@@ -2579,6 +2616,7 @@ html[data-tab="army"][data-azview="flip"] #freebies>:not(#pcMaker){display:none!
   <section class="station burrow" id="burrow">
     <h2><small>Station 11 · DJ Spin TV</small>Dance, shows and behind the scenes</h2>
     <p class="help">Learn the dances, then keep watching: official channels, BTS's own shows, behind the scenes and reaction videos. Concert footage from this tour is in Watch it again.</p>
+    <a class="yt-jump" id="ytJump" href="#youtube"><span>Stream the official videos for Billboard</span><span aria-hidden="true">→</span></a>
     <div class="vj" id="vj">
       <div class="vj-top">
         <span class="vj-rec"><i></i>ON AIR</span>
@@ -3952,7 +3990,7 @@ fixCity.addEventListener("change",()=>fixCity.dataset.touched="1");
 /* ---------- Tabs, find your show, share links ---------- */
 const TAB_SECTIONS={spin:["home2"],tour:["city","sched","bdays","tourLinks","watch"],music:["muNav","stream","disco","credits","thanks","units","vault","fix"],army:["azNav","freebies","armyLinks","chantsSt"],tv:["burrow"]};
 // old tab links keep working: #show, #bias, #list, #burrow, #freebies go to their new home
-const TAB_ALIAS={"live-viewing":["army","lvSet"],"big-dipper":["army","lvSet"],stream:["music","stream"],streaming:["music","stream"],goals:["music","stream"],show:["tour"],list:["music"],bias:["spin","h2bias"],city:["tour","city"],disco:["music","disco"],checklist:["music","disco"],"remix-the-set":["army","armyLinks"],mixtape:["spin","h2mix"],"be-the-dj":["army","armyLinks"],"fan-chants":["army","chantsSt"],chants:["army","chantsSt"],"be-the-crowd":["army","chantsSt"],burrow:["tv","burrow"],more:["music","vault"],fix:["music","fix"],freebies:["army","freebies"],"flip-it":["army","pcMove"],flipit:["army","pcMove"],"dj-flip-it":["army","pcMove"],gifs:["army","freebies"],watch:["tour","watch"],schedule:["tour","sched"],sched:["tour","sched"],birthdays:["tour","bdays"],bdays:["tour","bdays"],vault:["music","vault"],credits:["music","credits"],units:["music","units"],moments:["tour","tourLinks"],remix:["army","armyLinks"],photocards:["army","pcMaker"],trading:["army","freebies"],"liner-notes":["music","credits"],lyrics:["music","credits"],subunits:["music","units"],"song-vault":["music","vault"],"stream-goals":["music","stream"]};
+const TAB_ALIAS={youtube:["music","ytWatch"],"live-viewing":["army","lvSet"],"big-dipper":["army","lvSet"],stream:["music","stream"],streaming:["music","stream"],goals:["music","stream"],show:["tour"],list:["music"],bias:["spin","h2bias"],city:["tour","city"],disco:["music","disco"],checklist:["music","disco"],"remix-the-set":["army","armyLinks"],mixtape:["spin","h2mix"],"be-the-dj":["army","armyLinks"],"fan-chants":["army","chantsSt"],chants:["army","chantsSt"],"be-the-crowd":["army","chantsSt"],burrow:["tv","burrow"],more:["music","vault"],fix:["music","fix"],freebies:["army","freebies"],"flip-it":["army","pcMove"],flipit:["army","pcMove"],"dj-flip-it":["army","pcMove"],gifs:["army","freebies"],watch:["tour","watch"],schedule:["tour","sched"],sched:["tour","sched"],birthdays:["tour","bdays"],bdays:["tour","bdays"],vault:["music","vault"],credits:["music","credits"],units:["music","units"],moments:["tour","tourLinks"],remix:["army","armyLinks"],photocards:["army","pcMaker"],trading:["army","freebies"],"liner-notes":["music","credits"],lyrics:["music","credits"],subunits:["music","units"],"song-vault":["music","vault"],"stream-goals":["music","stream"]};
 const TAB_NAMES=Object.keys(TAB_SECTIONS);
 const citySlug=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const showSlug=s=>citySlug(s.city)+"-"+((s.night.match(/\d+/)||["1"])[0]);
@@ -4731,7 +4769,9 @@ function cdText(h){const ms=Date.parse(h.ends)-Date.now();if(ms<=0)return null;c
 function h1Box(x){const h=x.hot100;if(h.result)return `<div class="h1-cd"><b>${E(h.result)}</b><small>Billboard Hot 100${h.chartOut?" · out "+day(h.chartOut):""}. Thank you, ARMY 💜</small></div>`;
   const c=cdText(h);return c?`<div class="h1-cd"><b data-cd="${E(x.id)}">${c}</b><small>until US tracking closes · ${E(h.endsLabel||"")}</small></div>`
   :`<div class="h1-cd"><b>Tracking closed</b><small>The Hot 100 comes out around ${day(h.chartOut)}. Fingers crossed 🤞</small></div>`}
-function svc(x){const b=svcButtons(x.title,x.artist);if(!x.spotify)return b;
+/* goal songs with a checked official upload: the YouTube button opens that exact video instead of a search */
+const YT_OFFICIAL={haegeum:["iy9qZR_OGa0","Official video"],kig:["q9leDzlNEaY","Official video"],wildflower:["u18be_kRmC0","Official video"],loveisblind:["12s3TIigzeI","Official audio"]};
+function svc(x){let b=svcButtons(x.title,x.artist);const y=YT_OFFICIAL[x.id];if(y)b=b.replace(/<a class="svc dp[^]*?<\/a>/,`<a class="svc yt" href="https://www.youtube.com/watch?v=${y[0]}" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>${y[1]} on YouTube</a>`);if(!x.spotify)return b;
   return b.replace(/<a class="svc sp" data-t="[^"]*" data-a="[^"]*" href="[^"]*"/,`<a class="svc sp" href="${E(x.spotify)}"`)}
 function mic(k){const g=k==="gold"?["#fff1b8","#f2c14e","#a8791f"]:["#ffffff","#cfd5de","#7f8896"];const id="mg"+k;
   return `<svg class="tp-mic" viewBox="0 0 40 64" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${g[0]}"/><stop offset=".5" stop-color="${g[1]}"/><stop offset="1" stop-color="${g[2]}"/></linearGradient></defs>
@@ -4759,11 +4799,11 @@ function albumRow(a){const p=Math.min(100,a.streams/a.goal*100),q=encodeURICompo
 function yay(L){const el=document.getElementById("stYay");if(!el||!L.length)return;
   el.innerHTML=L.map(x=>`<span class="em" aria-hidden="true">🎉</span><span><b>Goal reached: ${E(x.short||x.title)}</b>${E(x.who||x.artist)} · ${E(x.reachedNote||"ARMY did it!")}. Thank you, ARMY 💜</span>`).join("");el.hidden=false}
 function a300(A){const el=document.getElementById("a300");if(!el||!A)return;
-  const L=songs.filter(x=>x.a300),done=(A.passed||0)+L.filter(x=>(est(x)||0)>=x.goal).length,total=A.total||13;
+  const all=songs.filter(x=>x.a300),L=all.filter(x=>!x.bonus),B=all.filter(x=>x.bonus),done=(A.passed||0)+L.filter(x=>(est(x)||0)>=x.goal).length,total=A.total||13;L.sort((a,b)=>((est(a)||0)>=a.goal)-((est(b)||0)>=b.goal));
   const dayN=Math.floor((Date.now()-Date.parse(A.released+"T00:00:00Z"))/864e5)+1,rec=A.record||{};
-  const rows=L.map(x=>{const n=est(x)||0,left=Math.max(0,x.goal-n);
+  const row=x=>{const n=est(x)||0,left=Math.max(0,x.goal-n);
     return `<div class="a3-row" data-id="${E(x.id)}"><h4>${E(x.title)}</h4><div class="n">${left?big(n):"300M ✓"}</div>
-<div class="st-goal"><span><b>${left?big(left)+" to go":"Made it 🎉"}</b></span><span>${left?E(eta(x,n)):""}</span></div>${svc(x)}</div>`}).join("");
+<div class="st-goal"><span><b>${left?big(left)+" to go":"Made it 🎉"}</b></span><span>${left?E(eta(x,n)):""}</span></div>${svc(x)}</div>`},rows=L.map(row).join("")+(B.length?`<p class="a3-bonus"><b>Bonus track</b>, not part of the 13:</p>${B.map(row).join("")}`:"")+(A.extra?`<p class="a3-bonus">${E(A.extra)}</p>`:"");
   el.innerHTML=`<h3><small>💜 HELP ARIRANG SET THE RECORD</small>Every ARIRANG song past 300M</h3>
 <div class="a3-big">${done} of ${total} ✓<small>songs past 300M</small></div>
 <p>ARIRANG is on day ${dayN}. The fastest album to get every song past 300M on Spotify is ${E(rec.album||"Midnights")}, at ${rec.days||748} days. ${total-done>0?`Just ${total-done} to go:`:"ARIRANG did it! 🎉"}</p>${rows}`;el.hidden=false}
@@ -4796,7 +4836,7 @@ fetch("streams.json?v="+Date.now().toString(36).slice(0,-4),{cache:"no-cache"}).
 /* ===== Music tab clean-up (Dec 2026): 4 mini tabs, one station at a time, share a station ===== */
 (()=>{const nav=document.getElementById("muNav");if(!nav)return;const R=document.documentElement;
  const VIEWS={disco:"checklist",stream:"stream",vault:"vault",credits:"liner-notes"};
- const ID2VIEW={disco:"disco",stream:"stream",vault:"vault",credits:"credits",thanks:"credits",units:"disco"};
+ const ID2VIEW={disco:"disco",stream:"stream",ytWatch:"stream",vault:"vault",credits:"credits",thanks:"credits",units:"disco"};
  Object.assign(TAB_ALIAS,{"liner-notes":["music","credits"],lyrics:["music","credits"],subunits:["music","units"],"song-vault":["music","vault"],"stream-goals":["music","stream"]});
  const top=()=>{let t=0;const vh=innerHeight;for(const id of ["v2head","tabbar"]){const e=document.getElementById(id);if(!e)continue;const cs=getComputedStyle(e);if(cs.display==="none")continue;const r=e.getBoundingClientRect();
    if(cs.position==="fixed"&&r.top>vh/2)continue;if(cs.position==="fixed"||cs.position==="sticky")t=Math.max(t,(parseFloat(cs.top)||0)+r.height)}
@@ -4928,6 +4968,14 @@ fetch("streams.json?v="+Date.now().toString(36).slice(0,-4),{cache:"no-cache"}).
   let hd=(location.href.match(/holDate=(\d{4}-\d{2}-\d{2})/)||[])[1];const now=()=>hd?+new Date(hd+"T12:00:00"):Date.now();
   const tick=()=>{const n=now();a.hidden=n>=END;t.textContent=n>=AT?"It's time. Buy it on iTunes now.":`Buy it on iTunes ${new Date(AT).toLocaleDateString("en-US",{weekday:"long",month:"short",day:"numeric"})} at ${new Date(AT).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})}, your time.`};
   tick();setInterval(tick,15000)})();
+</script>
+<script>
+/* ---------- Watch it on YouTube box: the week note leaves when Billboard's Jan 1 to 7 tracking week ends (midnight ET) ---------- */
+(function(){const w=document.getElementById("ytWeek"),b=document.getElementById("ytWatch"),j=document.getElementById("ytJump");if(!w||!b)return;
+  const END=Date.UTC(2027,0,8,5),t=()=>{w.hidden=Date.now()>=END};t();setInterval(t,60000);
+  b.addEventListener("click",e=>{const a=e.target.closest("a[data-ytgo]");if(a)try{track("stream/youtube/"+a.dataset.ytgo)}catch(_){}});
+  if(j)j.addEventListener("click",e=>{e.preventDefault();try{track("tv/to-youtube-box")}catch(_){}goSection("music","ytWatch")});
+})();
 </script>
 </body>
 </html>

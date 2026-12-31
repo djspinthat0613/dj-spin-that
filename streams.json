@@ -38,6 +38,22 @@
    "a300": true
   },
   {
+   "id": "onemorenight",
+   "title": "One More Night",
+   "artist": "BTS",
+   "who": "OT7",
+   "emoji": "💜",
+   "color": "#f2c14e",
+   "streams": 293178389,
+   "daily": 496420,
+   "asOf": "2026-12-30",
+   "goal": 300000000,
+   "push": "Next stop 300M",
+   "src": "https://kworb.net/spotify/artist/3Nrfpe0tUJi4K4DXYWgMUX_songs.html",
+   "label": "linear-gradient(135deg,#fff1b8 0%,#f2c14e 45%,#c9952a 100%)",
+   "a300": true
+  },
+  {
    "id": "comeover",
    "title": "Come Over",
    "artist": "BTS",
@@ -50,7 +66,8 @@
    "goal": 300000000,
    "push": "Next stop 300M",
    "src": "https://kworb.net/spotify/artist/3Nrfpe0tUJi4K4DXYWgMUX_songs.html",
-   "a300": true
+   "a300": true,
+   "bonus": true
   },
   {
    "id": "kig",
@@ -140,6 +157,7 @@
    "album": "Midnights",
    "days": 748
   },
-  "about": "ARIRANG songs past 300M on Spotify, not counting the No. 29 bell track. 'passed' = songs already past 300M that are NOT in the songs list. Songs still under 300M are in songs with a300:true; when one passes, it counts itself. Others for the record: hmhas 797 days, SOUR 976, uvst 1,268 (fan count, @sleepinginsilk on X)."
+  "about": "ARIRANG songs past 300M on Spotify, not counting the No. 29 bell track. 'passed' = songs already past 300M that are NOT in the songs list. Songs still under 300M are in songs with a300:true; when one passes, it counts itself. Others for the record: hmhas 797 days, SOUR 976, uvst 1,268 (fan count, @sleepinginsilk on X).",
+  "extra": "No. 29, the bell track, is not in the fan count. Play it too if you want all 14 tracks past 300M."
  }
 }

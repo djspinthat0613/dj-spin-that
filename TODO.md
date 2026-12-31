@@ -2,6 +2,7 @@
 
 - [ ] **Fan edits:** recut the ARIRANG "Dynamite" edit to the Tropical Remix.
 - [ ] **Fan edits (on hold):** new edit to Jung Kook's "Euphoria". Still to decide: whose footage (SUGA, JK or mix), which clips, and versions (full song for the Fan edits page + silent 1-min and short cuts for Reels/TikTok). Send an audio copy of the song to time cuts to the beat.
+- [x] **Music tab:** Watch it on YouTube box (official videos for the goal songs, #youtube) with a link from DJ Spin TV, and One More Night added to the ARIRANG 300M card, with Come Over as a bonus track. Live 2026-12-31.
 - [x] **V's birthday:** candle lit on the Tour tab and five Jakarta Night 3 videos in the Journal. Backstage photo still to add. Live 2026-12-29.
 - [x] **Tour tab:** old Jakarta soundcheck card removed, so Bangtan birthdays is first for V's birthday week. Live 2026-12-28.
 - [x] **B-Sides:** 5 new Jin and Wootteo cards (Why does it get harder?, MM YUMMY and MMMM YEMMY, short and long), at the top of the page. Live 2026-12-27.
