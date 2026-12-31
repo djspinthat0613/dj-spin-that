@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "about": "Moments to watch for at every ARIRANG show, in concert order (live moments and all-night ones last). Moments with top: true show on every show; the rest sit under More moments. Moments with special: true (fireworks) only show in a show's Only at this show card, when that show has a clip for them. Add a clip to clips: show = the show id from shows.json, moment = a moment id below, url = link to the fan's own post, credit = their handle, first = true if it happened for the first time at that show. check = true marks a new find the owner hasn't looked at yet.",
  "moments": [
   {
@@ -2899,6 +2899,134 @@
    "url": "https://www.instagram.com/reel/DhVTRVXSlBb/",
    "credit": "@shellyhsuuuu on Instagram · Fire (Yoongi focus)",
    "found": "2026-12-30"
+  },
+  {
+   "show": "2026-0665-jakarta-n3",
+   "moment": "fire-monitor-spin",
+   "url": "https://www.instagram.com/reel/DhjjbvXhZpa/",
+   "credit": "@dianesjavier on Instagram · Fire (Jung Kook focus)",
+   "found": "2026-12-31",
+   "check": true
+  },
+  {
+   "show": "2026-0665-jakarta-n3",
+   "moment": "fire-monitor-spin",
+   "url": "https://www.instagram.com/reel/DhjkK2UBEIV/",
+   "credit": "@dianesjavier on Instagram · Fire (V focus)",
+   "found": "2026-12-31",
+   "check": true
+  },
+  {
+   "show": "2026-0665-jakarta-n3",
+   "moment": "fire-monitor-spin",
+   "url": "https://www.instagram.com/reel/Dhjl9F4hQ9m/",
+   "credit": "@dianesjavier on Instagram · Fire (J-Hope focus)",
+   "found": "2026-12-31",
+   "check": true
+  },
+  {
+   "show": "2026-0665-jakarta-n3",
+   "moment": "swim-wave",
+   "url": "https://www.instagram.com/reel/DhizPd2zu5g/",
+   "credit": "@dianesjavier on Instagram · SWIM (V focus)",
+   "found": "2026-12-31",
+   "check": true
+  },
+  {
+   "show": "2026-0665-jakarta-n3",
+   "moment": "swim-wave",
+   "url": "https://www.instagram.com/reel/DhizwfezjeZ/",
+   "credit": "@dianesjavier on Instagram · SWIM (J-Hope focus)",
+   "found": "2026-12-31",
+   "check": true
+  },
+  {
+   "show": "2026-0665-jakarta-n3",
+   "moment": "swim-wave",
+   "url": "https://www.instagram.com/reel/Dhil8GjzUsF/",
+   "credit": "@dianesjavier on Instagram · SWIM (J-Hope focus)",
+   "found": "2026-12-31",
+   "check": true
+  },
+  {
+   "show": "2026-0665-jakarta-n3",
+   "moment": "swim-wave",
+   "url": "https://www.instagram.com/reel/Dhi1FpCTNPI/",
+   "credit": "@dianesjavier on Instagram · Merry Go Round (V focus)",
+   "found": "2026-12-31",
+   "check": true
+  },
+  {
+   "show": "2026-0665-jakarta-n3",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.instagram.com/reel/DhiawoJzh51/",
+   "credit": "@dianesjavier on Instagram · Surprise song: Cypher Pt.4 (V focus)",
+   "found": "2026-12-31",
+   "check": true
+  },
+  {
+   "show": "2026-0665-jakarta-n3",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.instagram.com/reel/DhibxFNh2GP/",
+   "credit": "@dianesjavier on Instagram · Surprise song: Cypher Pt.4 (V focus)",
+   "found": "2026-12-31",
+   "check": true
+  },
+  {
+   "show": "2026-0665-jakarta-n3",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.instagram.com/reel/DhicWvOzG58/",
+   "credit": "@dianesjavier on Instagram · Surprise song: Cypher Pt.4 (RM focus)",
+   "found": "2026-12-31",
+   "check": true
+  },
+  {
+   "show": "2026-0665-jakarta-n3",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.instagram.com/reel/Dhids3HzxM4/",
+   "credit": "@dianesjavier on Instagram · Surprise song: Cypher Pt.4 (Jimin focus)",
+   "found": "2026-12-31",
+   "check": true
+  },
+  {
+   "show": "2026-0665-jakarta-n3",
+   "moment": "first-blue-and-grey",
+   "url": "https://www.instagram.com/reel/DhifdI6Tm2l/",
+   "credit": "@dianesjavier on Instagram · Surprise song: Blue & Grey (J-Hope focus)",
+   "found": "2026-12-31",
+   "check": true
+  },
+  {
+   "show": "2026-0665-jakarta-n3",
+   "moment": "run-bts-choreo",
+   "url": "https://www.instagram.com/reel/DhitzFeTtKO/",
+   "credit": "@dianesjavier on Instagram · Run BTS (V focus)",
+   "found": "2026-12-31",
+   "check": true
+  },
+  {
+   "show": "2026-0665-jakarta-n3",
+   "moment": "hooligan-outfits",
+   "url": "https://www.instagram.com/reel/DhinFydzUzj/",
+   "credit": "@dianesjavier on Instagram · Hooligan (J-Hope focus)",
+   "found": "2026-12-31",
+   "check": true
+  },
+  {
+   "show": "2026-0665-jakarta-n3",
+   "moment": "jk-rm-fya-dance",
+   "url": "https://www.instagram.com/reel/DhjgEJGBIMn/",
+   "credit": "@dianesjavier on Instagram · FYA (J-Hope focus)",
+   "found": "2026-12-31",
+   "check": true
+  },
+  {
+   "show": "2026-0665-jakarta-n3",
+   "moment": "jk-rm-fya-dance",
+   "url": "https://www.instagram.com/reel/Dhjh1ZvhLXy/",
+   "credit": "@dianesjavier on Instagram · FYA (J-Hope focus)",
+   "found": "2026-12-31",
+   "check": true
   }
  ],
  "featured": [],
