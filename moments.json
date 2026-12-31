@@ -2950,14 +2950,6 @@
   },
   {
    "show": "2026-0665-jakarta-n3",
-   "moment": "swim-wave",
-   "url": "https://www.instagram.com/reel/Dhi1FpCTNPI/",
-   "credit": "@dianesjavier on Instagram · Merry Go Round (V focus)",
-   "found": "2026-12-31",
-   "check": true
-  },
-  {
-   "show": "2026-0665-jakarta-n3",
    "moment": "who-says-dj-spin-that",
    "url": "https://www.instagram.com/reel/DhiawoJzh51/",
    "credit": "@dianesjavier on Instagram · Surprise song: Cypher Pt.4 (V focus)",
@@ -4021,6 +4013,11 @@
    "show": "2026-0080-tampa-n3",
    "moment": "dynamite-dance-break",
    "url": "https://www.youtube.com/watch?v=ngtUZjp-bBw"
+  },
+  {
+   "show": "2026-0665-jakarta-n3",
+   "moment": "swim-wave",
+   "url": "https://www.instagram.com/reel/Dhi1FpCTNPI/"
   }
  ],
  "finderLastRun": {
