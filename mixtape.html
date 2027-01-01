@@ -11,6 +11,8 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://djspinthat.net/og-mixtape.jpg">
+<script>/* the mixtape closes at the end of Sunday, Jan 3, 2027 (Hawaii); old links open the flip journal. #flip-journal goes there already */
+if(location.hash==="#flip-journal"||Date.now()>=Date.UTC(2027,0,4,10)||/holDate=2027-01-(0[4-9]|[1-3])/.test(location.search))location.replace("flip-journal.html")</script>
 <script data-goatcounter="https://djspinthat.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Lexend:wght@400;500;600;700;800&family=Nanum+Pen+Script&family=Gaegu:wght@700&family=Gochi+Hand&display=swap">
 <style>
@@ -116,7 +118,7 @@ ol.list button{width:52px;height:52px;border-radius:12px;border:2px solid var(--
 <footer style="grid-column:1/-1;font-size:18px;color:var(--soft)">Fan-made by djspinthat.net. Not affiliated with BTS, BIGHIT MUSIC or HYBE.</footer>
 </main>
 <script src="disco.js"></script>
-<script src="flip-journal.js"></script>
+<script src="flip-journal.js?v=2"></script>
 <script>
 {
 const $=id=>document.getElementById(id);

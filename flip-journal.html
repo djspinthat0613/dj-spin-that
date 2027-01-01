@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My 2026 Flip Journal · DJ Spin That</title>
+<meta name="description" content="Turn your 2026 with BTS into a little paper book that flips by itself. One page for every month, 1 or 2 pictures on each, up to 24. Free and fan-made.">
+<meta property="og:title" content="My 2026 Flip Journal: your BTS year, month by month">
+<meta property="og:description" content="Add 12 to 24 photos or clips, one page for every month, and watch your year flip by. Free and fan-made.">
+<meta property="og:url" content="https://djspinthat.net/flip-journal.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://djspinthat.net/og-flip-journal.jpg">
+<script data-goatcounter="https://djspinthat.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Lexend:wght@400;500;600;700;800&family=Gaegu:wght@700&family=Gochi+Hand&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#110a1d;--card:#1a1129;--deep:#0c0616;--ink:#f4efff;--soft:#ddd3ef;--line:#7d6a9e;--gold:#e6c577;--sans:"Lexend",system-ui,-apple-system,"Segoe UI",sans-serif;--big:"Black Han Sans","Lexend",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.5 var(--sans);-webkit-text-size-adjust:100%;overflow-x:clip}
+button,a,select,input,label{touch-action:manipulation}
+:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(14px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px));background:var(--deep)}
+.top a{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:700;text-underline-offset:4px}.top .btn{min-height:48px;padding:6px 20px}
+main{max-width:1120px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-right,0px)) 80px max(16px,env(safe-area-inset-left,0px));display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+h1{margin:0 0 8px;font:400 clamp(38px,7vw,60px)/1.05 var(--big);color:#fff;text-wrap:balance}
+h2{margin:0 0 10px;font:400 32px/1.15 var(--big)}h3{margin:22px 0 10px;font-size:21px}
+.lead{margin:0;font-size:21px;color:var(--soft);max-width:34em}
+.step{background:var(--card);border-radius:20px;padding:20px 16px}.step>p{margin:0 0 14px;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:10px 20px;border-radius:14px;border:2px solid var(--gold);background:none;color:#fff;font:700 20px/1.2 var(--sans);cursor:pointer;text-align:center;text-decoration:none}
+.btn.go{background:var(--gold);color:#110a1d}.btn.w{width:100%}.btn:disabled{opacity:.55}
+input[type=text],select{width:100%;min-height:56px;border-radius:12px;border:2px solid var(--line);background:var(--deep);color:#fff;font:500 20px var(--sans);padding:10px 14px}input::placeholder{color:#b9accd}
+label.l{display:block;font-weight:700;margin:16px 0 6px}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pick button{min-height:58px;border-radius:14px;border:2px solid var(--line);background:var(--deep);color:#fff;font:700 19px/1.2 var(--sans);cursor:pointer;padding:8px}.pick button[aria-pressed=true]{background:#fff;color:#110a1d;border-color:#fff}
+#tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
+#tabs button{min-height:56px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:#fff;font:700 19px/1.15 var(--sans);cursor:pointer;padding:4px}#tabs button[aria-pressed=true]{background:var(--gold);color:#110a1d;border-color:var(--gold)}
+#say1:empty{display:none}#say1,#say{min-height:30px;margin:14px 0;font-weight:700;color:var(--gold)}
+#months{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+#months li{background:var(--deep);border-radius:16px;padding:14px}
+#months h3{margin:0 0 10px;font:400 26px/1.1 var(--big)}
+.slots{display:grid;grid-template-columns:repeat(2,minmax(0,150px));gap:10px;margin-bottom:10px}
+.slot{aspect-ratio:1;border-radius:12px;border:2px dashed var(--line);background:none;color:#fff;font:600 19px/1.2 var(--sans);padding:0;overflow:hidden;cursor:pointer}
+.slot.has{border:3px solid transparent}.slot.on{border-color:var(--gold)}.slot canvas{display:block;width:100%;height:100%;border-radius:9px}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}.tools label{grid-column:1/-1;font-weight:700}.tools select{grid-column:1/-1}.tools .btn{min-height:52px;font-size:19px;padding:6px}
+.idea{min-height:48px;padding:0;margin-top:4px;background:none;border:0;color:#fff;font:600 19px var(--sans);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.stick{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:4;margin-top:16px;box-shadow:0 0 0 8px var(--card),0 16px 0 8px var(--card)}
+#jv{display:block;margin:0 auto 14px;max-width:100%;max-height:70vh;border-radius:14px;cursor:pointer;background:var(--deep)}
+#out img,#out video{display:block;width:100%;max-width:340px;margin:12px auto;border-radius:14px}#out textarea{width:100%;font:19px var(--sans);padding:12px;border-radius:12px}
+footer{font-size:18px;color:var(--soft)}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1fr) minmax(0,430px);column-gap:44px}header.h,footer{grid-column:1/-1}.view{position:sticky;top:20px;align-self:start}}
+@media(max-width:899px){.view{order:3}main[data-s="0"] .view{display:none}footer{order:4}}
+</style>
+</head>
+<body>
+<div class="top"><a href="./">← DJ Spin That</a><button type="button" class="btn" id="shTop">Share</button></div>
+<main data-s="0">
+<header class="h"><h1>My 2026 Flip Journal</h1><p class="lead">One page for every month, with 1 or 2 pictures on each. That's 12 to 24 in all. Skip any month you like. Your pictures stay on your phone.</p></header>
+<div>
+<div id="tabs" role="group" aria-label="Steps"><button type="button">Pictures</button><button type="button">Style</button><button type="button">My book</button></div>
+<section class="step"><h2>Your 12 months</h2><p>Add a bunch at once. Photos your phone took in 2026 go to their own month. The rest fill the empty spots, and you can move them.</p>
+<button type="button" class="btn go w" id="addP">Add photos or videos</button><input type="file" id="file" accept="image/*,video/*" multiple hidden><p id="say1" role="status"></p>
+<ol id="months"></ol>
+<button type="button" class="btn go w stick" id="toBook">See my flip journal</button></section>
+<section class="step" hidden><h2>Make it yours</h2><h3>On the cover</h3><div class="pick" id="title"><button type="button" data-v="BTS">My BTS 2026</button><button type="button" data-v="ARIRANG">My ARIRANG 2026</button></div>
+<label class="l" for="who">Your name or @handle</label><input type="text" id="who" maxlength="24" autocomplete="off" placeholder="@yourname">
+<h3>Cover color</h3><div class="pick" id="theme"></div>
+<h3>Shape</h3><div class="pick" id="size"><button type="button" data-v="feed">Threads and feed</button><button type="button" data-v="story">Story size</button></div>
+<button type="button" class="btn w" id="wipe" style="margin-top:26px">Start over</button></section>
+</div>
+<section class="step view" id="book"><canvas id="jv" role="img" aria-label="Your flip journal. Tap to watch it."></canvas>
+<button type="button" class="btn go w" id="play" style="min-height:68px;font-size:23px">Watch it flip</button>
+<div class="pick" style="margin-top:10px"><button type="button" id="make">Make the video</button><button type="button" id="cap">Copy a caption</button></div>
+<p id="say" role="status"></p><div id="out"></div></section>
+<footer>Fan-made by djspinthat.net. Not affiliated with BTS, BIGHIT MUSIC or HYBE.</footer>
+</main>
+<script src="flip-journal.js?v=2"></script>
+<script>
+{
+const $=id=>document.getElementById(id),track=p=>{try{goatcounter.count({path:"flip-journal/"+p,title:p,event:true})}catch(e){}};
+const MON=["January","February","March","April","May","June","July","August","September","October","November","December"],MAX=24,MAXV=8;
+const THEMES={purple:["Borahae purple","#0a0714","#2b1d55","#c2aeff","#4c3a92","#140d2e"],red:["ARIRANG Red","#0d0506","#3d0e16","#ff7d8d","#8a2030","#25070c"],gold:["Gold mic","#0c0a08","#2e2416","#e6c577","#6a5633","#1b150c"],silver:["Silver mic","#08090b","#252a31","#e2e6eb","#747b86","#1b1f25"]};
+/* ideas for each month; the cities are added from shows.json, the fan's old mixtape moments come last */
+const IDEAS=[["Starting 2026 with all seven"],["j-hope's birthday"],["The March 20 comeback","SUGA's birthday","Hearing ARIRANG for the first time"],["Opening night in Goyang"],[],["FESTA"],[],[],["Jung Kook's birthday","RM's birthday"],["Jimin's birthday"],[],["Jin's birthday in Bangkok","V's birthday"]];
+const KEY="dj-flip-2026",S={m:Array(12).fill(""),who:"",theme:"purple",title:"BTS",size:"feed"};
+let old=[];try{const o=JSON.parse(localStorage.getItem("dj-mixtape-2026b"));if(o){for(const k of["who","theme","title"])if(typeof o[k]==="string")S[k]=o[k];if(Array.isArray(o.m))old=o.m.filter(v=>typeof v==="string"&&v.trim())}}catch(e){}
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&Array.isArray(o.m)&&o.m.length===12)for(const k in S)if(typeof o[k]===typeof S[k])S[k]=o[k]}catch(e){}
+if(!THEMES[S.theme])S.theme="purple";if(!["BTS","ARIRANG"].includes(S.title))S.title="BTS";if(S.size!=="story")S.size="feed";
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const P=MON.map(()=>[]);let busy=false,sel=null,target=null;
+const count=()=>P.reduce((n,l)=>n+l.length,0),say=m=>$("say").textContent=m,say1=m=>$("say1").textContent=m;
+/* ---- pictures are kept in this browser only (IndexedDB), so a reload doesn't lose 24 of them ---- */
+const DB=new Promise(r=>{try{const q=indexedDB.open("dj-flip-2026",1);q.onupgradeneeded=()=>q.result.createObjectStore("p");q.onsuccess=()=>r(q.result);q.onerror=q.onblocked=()=>r(null)}catch(e){r(null)}});
+const put=(k,v)=>DB.then(d=>{if(!d)return;try{const t=d.transaction("p","readwrite").objectStore("p");v===undefined?t.delete(k):t.put(v,k)}catch(e){}});
+const order=()=>put("order",P.map(l=>l.map(o=>o.id)));
+const once=(el,ev)=>new Promise((r,j)=>{el.addEventListener(ev,r,{once:true});el.addEventListener("error",j,{once:true});setTimeout(j,12000)});
+async function open(blob,id){const u=URL.createObjectURL(blob);try{
+  if(blob.type.startsWith("video")){const v=document.createElement("video");v.muted=v.loop=v.playsInline=true;v.setAttribute("playsinline","");v.preload="auto";const l=once(v,"loadeddata");v.src=u;v.load();v.play().catch(()=>{});await l;setTimeout(()=>{if(!busy&&jt<0)v.pause()},400);return{id,el:v,vid:1,u}}
+  const im=new Image(),l=once(im,"load");im.src=u;await l;const k=Math.min(1,1100/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);return{id,el:c}}catch(e){URL.revokeObjectURL(u);return null}}
+/* the month a photo was taken, from the date a camera writes inside a JPEG. Screenshots and saved pictures have none */
+async function taken(f){try{const d=new DataView(await f.slice(0,262144).arrayBuffer());if(d.getUint16(0)!==0xFFD8)return-1;let p=2;
+  while(p+4<d.byteLength){const m=d.getUint16(p),n=d.getUint16(p+2);if(m===0xFFE1&&d.getUint32(p+4)===0x45786966){const t=p+10,le=d.getUint16(t)===0x4949,u16=a=>d.getUint16(t+a,le),u32=a=>d.getUint32(t+a,le);
+      const look=(a,tag)=>{for(let i=0,c=u16(a);i<c;i++)if(u16(a+2+i*12)===tag)return u32(a+10+i*12);return 0},ex=look(u32(4),0x8769),at=ex&&look(ex,0x9003);if(!at)return-1;
+      let s="";for(let i=0;i<7;i++)s+=String.fromCharCode(d.getUint8(t+at+i));return s.slice(0,5)==="2026:"?+s.slice(5,7)-1:-1}
+    if((m&0xFF00)!==0xFF00||m===0xFFDA)return-1;p+=2+n}}catch(e){}return-1}
+function home(m){if(m>=0&&m<12&&P[m].length<2)return m;const e=P.findIndex(l=>!l.length);return e>=0?e:P.findIndex(l=>l.length<2)}
+$("addP").onclick=()=>{target=null;$("file").click()};
+$("file").onchange=async()=>{const fs=[...$("file").files];$("file").value="";if(!fs.length)return;let bad=0,long=0,many=0,full=0,ok=0;const first=target;target=null;$("addP").disabled=true;
+  const L=[];for(const f of fs)L.push([f,first!==null?first:await taken(f)]);if(first===null)L.sort((a,b)=>(b[1]>=0)-(a[1]>=0));
+  for(const[f,m]of L){if(count()>=MAX){full++;continue}say1(`Adding your pictures… ${ok+1} of ${fs.length}`);const vid=f.type.startsWith("video");if(vid&&P.flat().filter(o=>o.vid).length>=MAXV){many++;continue}
+    const o=await open(f,Date.now().toString(36)+Math.random().toString(36).slice(2,7));if(!o){bad++;continue}if(vid&&o.el.duration>10.5){URL.revokeObjectURL(o.u);long++;continue}
+    P[home(m)].push(o);ok++;if(vid){if(f.size<4e7)put(o.id,f)}else o.el.toBlob(b=>b&&put(o.id,b),"image/jpeg",.88);draw()}
+  order();$("addP").disabled=false;draw();const n=count();say1([ok?`${n} picture${n===1?"":"s"} in your book.`:"",long?"Videos need to be 10 seconds or less. Trim it in Photos, then add it again.":"",many?`${MAXV} videos is the most one book can hold.`:"",full?"All 24 spots are full. Remove one to swap it.":"",bad?"One or more didn't open. Try a different photo or video.":""].filter(Boolean).join(" "));track("add")};
+/* ---- the 12 months ---- */
+function cover(x,o,w){const e=o.el,a=e.videoWidth||e.width,b=e.videoHeight||e.height;if(!a)return;const k=Math.max(w/a,w/b);x.drawImage(e,(a-w/k)/2,(b-w/k)*.2,w/k,w/k,0,0,w,w)}
+const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s)e.textContent=s;if(t==="button")e.type="button";return e};
+$("months").append(...MON.map((n,i)=>{const li=el("li"),t=el("input"),b=el("button","idea","Give me an idea");t.type="text";t.id="m"+i;t.maxLength=44;t.autocomplete="off";t.placeholder="Write a few words";t.value=S.m[i];t.setAttribute("aria-label",n+" words");
+  t.oninput=()=>{S.m[i]=t.value;keep();reset()};let k=0;b.setAttribute("aria-label","Give me an idea for "+n);b.onclick=()=>{const l=[...IDEAS[i],...old];if(!l.length)l.push("A month to remember");t.value=S.m[i]=l[k++%l.length].slice(0,44);keep();reset()};
+  li.append(el("h3","",n),el("div","slots"),el("div","tools"),t,b);return li}));
+function draw(){P.forEach((l,i)=>{const li=$("months").children[i],box=li.children[1],tl=li.children[2];
+    box.replaceChildren(...[0,1].map(j=>{const o=l[j],b=el("button","slot");if(!o){b.textContent=j?"+ 1 more":"+ Add";b.setAttribute("aria-label",`Add a picture to ${MON[i]}`);b.hidden=j===1&&!l.length;b.onclick=()=>{target=i;$("file").click()};return b}
+      const c=el("canvas");c.width=c.height=300;cover(c.getContext("2d"),o,300);if(o.vid)setTimeout(()=>cover(c.getContext("2d"),o,300),500);b.classList.add("has");b.classList.toggle("on",sel===o);b.setAttribute("aria-label",`${MON[i]} ${o.vid?"video":"picture"} ${j+1}. Tap to move or remove it`);b.setAttribute("aria-expanded",sel===o);b.onclick=()=>{sel=sel===o?null:o;draw()};b.append(c);return b}));
+    const o=l.find(v=>v===sel);tl.hidden=!o;tl.replaceChildren();if(!o)return;
+    const lab=el("label","","Move it to"),s=el("select"),rm=el("button","btn","Remove"),ok=el("button","btn","Done");s.id="mv";lab.htmlFor="mv";s.append(...MON.map((n,k)=>new Option(n+(P[k].length>1&&k!==i?" (full, swaps)":""),k)));s.value=i;
+    s.onchange=()=>{const k=+s.value,at=l.indexOf(o);if(P[k].length>1){const x=P[k][0];P[k][0]=o;l[at]=x}else{l.splice(at,1);P[k].push(o)}sel=null;order();draw();say1(`Moved to ${MON[k]}.`);$("months").children[k].scrollIntoView({block:"center"})};
+    rm.onclick=()=>{if(o.vid){o.el.pause();URL.revokeObjectURL(o.u)}l.splice(l.indexOf(o),1);put(o.id);sel=null;order();draw()};ok.onclick=()=>{sel=null;draw()};tl.append(lab,s,rm,ok)});
+  const n=count();$("addP").textContent=n>=MAX?"All 24 pictures are in":n?`Add more (${n} of 24)`:"Add photos or videos";$("addP").disabled=n>=MAX;reset()}
+fetch("shows.json").then(r=>r.json()).then(d=>{for(const s of d.shows||d)if(String(s.date).startsWith("2026-")){const l=IDEAS[+s.date.slice(5,7)-1],v="ARIRANG in "+s.city;if(!l.includes(v))l.push(v)}}).catch(()=>{});
+/* ---- steps and style ---- */
+const steps=[...document.querySelectorAll("main>div .step")],phone=matchMedia("(max-width:899px)");
+function step(n,jump){document.querySelector("main").dataset.s=n;steps.forEach((s,i)=>s.hidden=i!==n&&!(n===2&&!phone.matches&&i===0));[...$("tabs").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===n));reset();if(jump)(n===2?$("tabs"):$("tabs")).scrollIntoView({block:"start"})}
+[...$("tabs").children].forEach((b,i)=>b.onclick=()=>step(i,1));
+$("toBook").onclick=()=>{step(2,1);track("open")};
+const press=(e,v)=>[...e.children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));
+$("theme").append(...Object.entries(THEMES).map(([k,v])=>{const b=el("button","",v[0]);b.dataset.v=k;return b}));
+for(const k of["theme","size","title"]){press($(k),S[k]);$(k).onclick=e=>{const b=e.target.closest("button");if(!b||busy)return;S[k]=b.dataset.v;press($(k),S[k]);keep();reset()}}
+$("who").value=S.who;$("who").oninput=()=>{S.who=$("who").value;keep();reset()};
+let sure=0;$("wipe").onclick=()=>{if(!sure){sure=1;$("wipe").textContent="Tap again to clear everything";setTimeout(()=>{sure=0;$("wipe").textContent="Start over"},4000);return}
+  for(const o of P.flat()){if(o.vid){o.el.pause();URL.revokeObjectURL(o.u)}put(o.id)}P.forEach((l,i)=>{l.length=0;S.m[i]=$("m"+i).value=""});keep();order();sure=0;$("wipe").textContent="Start over";say1("");draw();step(0,1)};
+/* ---- the book (flip-journal.js draws it) ---- */
+let book=null,jt=-1,j0=0;const jv=$("jv"),jx=jv.getContext("2d"),calm=matchMedia("(prefers-reduced-motion: reduce)"),Hof=()=>S.size==="story"?1920:1350;
+const pages=()=>MON.map((month,i)=>({month,moment:S.m[i].trim(),media:P[i]})).filter(p=>p.moment||p.media.length);
+const make=k=>djJournal({H:Hof(),k,q:THEMES[S.theme],title:S.title,who:S.who.trim()?"by "+S.who.trim():"",pages:pages()});
+function reset(){if(busy)return;jt=-1;$("play").textContent="Watch it flip";$("make").disabled=!pages().length;jv.width=540;jv.height=Math.round(Hof()/2);book=make(.5);book.draw(jx,540,0)}
+function loop(){if(jt<0||busy)return;const t=(performance.now()-j0)/1000;if(t>=book.length){jt=-1;book.draw(jx,540,book.length-.01);$("play").textContent="Watch it again";return}book.draw(jx,540,t);requestAnimationFrame(loop)}
+$("play").onclick=jv.onclick=()=>{if(busy)return;if(!pages().length){say("Add a picture or a few words first. Then your pages fill in.");return}say("");jt=0;j0=performance.now();$("play").textContent="Start over";jv.scrollIntoView({behavior:calm.matches?"auto":"smooth",block:"center"});requestAnimationFrame(loop);track("watch")};
+/* ---- saving ---- */
+const touch=()=>matchMedia("(hover:none) and (pointer:coarse)").matches;
+async function give(blob,name){const u=URL.createObjectURL(blob),v=el("video");v.controls=v.loop=v.muted=v.playsInline=true;v.src=u;$("out").replaceChildren(v);const f=new File([blob],name,{type:blob.type});let can=false;try{can=touch()&&navigator.canShare&&navigator.canShare({files:[f]})}catch(e){}
+  if(can){const b=el("button","btn go w","Save to Photos or share");b.onclick=()=>navigator.share({files:[f]}).then(()=>say("Done. If you tapped Save, it's in your Photos.")).catch(()=>{});$("out").append(b)}
+  else{const a=el("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove()}
+  say("Your video is ready.");v.scrollIntoView({behavior:"smooth",block:"center"})}
+$("make").onclick=async()=>{const mime=window.MediaRecorder&&["video/mp4;codecs=avc1.42E01E","video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9","video/webm"].find(m=>MediaRecorder.isTypeSupported(m));
+  if(!mime||busy){if(!mime)say("This browser can't make videos. Try Safari or Chrome.");return}
+  busy=true;jt=-1;$("make").disabled=$("play").disabled=true;try{const c=el("canvas");c.width=720;c.height=Math.round(720*Hof()/1080/2)*2;const x=c.getContext("2d"),b=make(.667),all=b.length;b.draw(x,720,0);
+  const rec=new MediaRecorder(c.captureStream(30),{mimeType:mime,videoBitsPerSecond:8e6}),ch=[];rec.ondataavailable=e=>{if(e.data.size)ch.push(e.data)};const end=new Promise(r=>rec.onstop=r);rec.start(250);const t0=performance.now();
+  await new Promise(ok=>{(function go(){const t=(performance.now()-t0)/1000;b.draw(x,720,Math.min(t,all-.01));jx.setTransform(1,0,0,1,0,0);jx.drawImage(c,0,0,jv.width,jv.height);say(`Making your video. Keep this page open: ${Math.max(0,Math.ceil(all-t))}`);t>=all?ok():setTimeout(go,33)})()});
+  rec.stop();await end;const mp4=mime.includes("mp4");await give(new Blob(ch,{type:mime.split(";")[0]}),"my-2026-flip-journal."+(mp4?"mp4":"webm"));if(!mp4)say("Ready. This browser made a WebM, which iPhones can't play. Use Safari or Chrome for an MP4.");track("video/"+S.size)}
+  catch(e){say("The video didn't finish. Try again.")}busy=false;$("make").disabled=$("play").disabled=false;$("play").textContent="Watch it flip"};
+const LINK="https://djspinthat.net/flip-journal.html",copy=(t,done)=>(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(done).catch(()=>{const a=el("textarea");a.value=t;a.rows=10;a.setAttribute("aria-label","Copy this");$("out").replaceChildren(a);step(2);a.select();say("Copy it from the box below.")});
+$("cap").onclick=()=>{const p=pages();copy(`My 2026, month by month 📖💜\n${p.length?"\n"+p.filter(v=>v.moment).map(v=>v.month+": "+v.moment).join("\n")+"\n":""}\nMade with @djspinthat0613. Make yours: djspinthat.net/flip-journal.html`,()=>say("Caption copied. Paste it in your post."));track("caption")};
+$("shTop").onclick=()=>{track("share/page");const b=$("shTop"),c=()=>copy(LINK,()=>{b.textContent="Link copied";setTimeout(()=>b.textContent="Share",2500)});if(navigator.share)navigator.share({title:"My 2026 Flip Journal",text:"Your 2026 with BTS, month by month 📖💜",url:LINK}).catch(e=>{if(!e||e.name!=="AbortError")c()});else c()};
+draw();step(0);
+/* bring back the pictures from last time */
+DB.then(async d=>{if(!d)return;const get=k=>new Promise(r=>{try{const q=d.transaction("p").objectStore("p").get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r()}catch(e){r()}}),o=await get("order");if(!Array.isArray(o)||!o.flat().length)return;$("addP").disabled=true;say1("Bringing back your pictures…");
+  for(let i=0;i<12;i++)for(const id of o[i]||[]){const b=await get(id),m=b&&await open(b,id);if(m&&P[i].length<2)P[i].push(m)}draw();say1(count()?"Your pictures from last time are here.":"")});
+if(document.fonts)Promise.all(['600 40px "Lexend"','700 60px "Gaegu"','400 60px "Gochi Hand"'].map(f=>document.fonts.load(f))).then(()=>{if(jt<0)reset()}).catch(()=>{});
+}
+</script>
+</body>
+</html>
