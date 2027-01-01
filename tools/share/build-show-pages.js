@@ -75,7 +75,7 @@ const FOOT=`<footer><div class="row"><a class="btn" href="https://www.tiktok.com
    "location":{"@type":"Place","name":s.venue||s.city,"address":{"@type":"PostalAddress","addressLocality":s.city,"addressCountry":s.country||""}},"performer":{"@type":"MusicGroup","name":"BTS"},"image":[img],"url":url,"description":desc};
   const tag=tagOf(s.city),d6=(s.date||'').replace(/-/g,'').slice(2);
   const songCards=s.songs.map(x=>{const pl=PLAYS[x.title]||[];const others=pl.filter(o=>o!==s).map(o=>`${o.city} N${nightNo(o)}`);
-   return `<article class="song"><h2>${esc(x.title)}</h2><div class="al">${esc([x.album,x.year,x.unit&&x.unit!=='OT7'?x.unit:''].filter(Boolean).join(' · '))}</div>
+   return `<article class="song"><h2 translate="no">${esc(x.title)}</h2><div class="al">${esc([x.album,x.year,x.unit&&x.unit!=='OT7'?x.unit:''].filter(Boolean).join(' · '))}</div>
 <div class="pl">${pl.length>1?`Played ${pl.length}× on the ARIRANG tour · also ${esc(others.slice(0,8).join(', '))}${others.length>8?'…':''}`:'Only played here so far on the ARIRANG tour'}</div>${s.notes&&s.notes[x.title]?`<p class="note">${esc(s.notes[x.title])}</p>`:''}</article>`}).join('\n');
   const prev=played[i-1],next=played[i+1];
   const html=HEAD(title,desc,url,img,`<script type="application/ld+json">${JSON.stringify(ld)}</script>`)+`
@@ -102,15 +102,47 @@ document.getElementById('cardHome').addEventListener('click',function(e){if(!win
   fs.writeFileSync(path.join(OUT,slug+'.html'),html)}
 
  // every night, city by city
- const legs={};for(const s of shows){const k=s.date.slice(0,7);(legs[k]=legs[k]||[]).push(s)}
+ // latest night, then search, then places (region > city > night), then nights still to come
+ const byDate=shows.slice().sort((x,y)=>x.date<y.date?-1:x.date>y.date?1:0),hasSongs=s=>!!(s.songs&&s.songs.length),done=byDate.filter(hasSongs),later=byDate.filter(s=>!hasSongs(s));
+ const byMonth=l=>{const m={};for(const s of l){const k=s.date.slice(0,7);(m[k]=m[k]||[]).push(s)}return Object.keys(m).sort().map(k=>[k,m[k]])};
+ const LISTCSS=`<style>[hidden]{display:none!important}h3{font-size:16px}header h1{font-size:clamp(28px,5vw,40px)}
+.list a,.list span.up{padding:12px 14px;min-height:52px}.list a b{font-size:18px}.sg{display:block;color:var(--lilac);font-size:17px!important}.list .d{font-size:15px}
+.hero{display:block;text-decoration:none;color:#fff;border-radius:18px;padding:20px;border:1px solid #ff5c7f;background:linear-gradient(120deg,rgba(255,42,75,.38),rgba(168,85,247,.38)),var(--panel)}.hero small{display:block;font-size:16px;font-weight:600;color:#ffe3ea}.hero strong{display:block;font:400 clamp(28px,7vw,42px)/1.12 "Black Han Sans",Lexend,sans-serif;margin:8px 0 12px;text-wrap:balance}.hero em{font-style:normal;font-weight:600;font-size:17px;text-decoration:underline;text-underline-offset:4px}
+.find label{display:block;font-size:20px;font-weight:700;margin-bottom:10px}.find input{width:100%;min-height:58px;font:500 18px Lexend,system-ui,sans-serif;color:var(--ink);background:#0c0a12;border:2px solid #b48cff;border-radius:14px;padding:12px 16px}.find input::placeholder{color:var(--muted);opacity:1}.find input:focus-visible{outline:3px solid #fff;outline-offset:2px}.find p{margin:10px 0;font-size:17px}
+.list span.up{opacity:1}.hero:focus-visible,.list a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.browse{display:grid;gap:10px}.browse h2{margin:0;font-size:20px}
+details.rg,details.ct{border:1px solid var(--line);border-radius:14px;background:var(--panel)}details.ct{background:#0f0c17}
+summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:12px 16px;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:14px}
+summary b{font-size:19px;font-weight:700}summary small{display:block;font-size:16px;color:var(--lilac)}summary::after{content:"+";flex:none;font-size:30px;line-height:1;color:var(--ink)}[open]>summary::after{content:"\\2212"}
+.in{display:grid;gap:8px;padding:0 10px 12px}.in .list a{background:#1d1729}.in section{padding:4px 4px 8px}.in .list span.up{opacity:1;background:transparent;align-items:center}
+.left .btn{font-size:18px;min-height:52px}</style>`;
+ const REGION={Asia:['South Korea','Japan','Taiwan','Thailand','Malaysia','Singapore','Indonesia','Hong Kong','Philippines'],'North America':['USA','United States','Canada','Mexico'],'Latin America':['Peru','Chile','Argentina','Brazil','Colombia'],Europe:['Spain','Belgium','UK','United Kingdom','England','Germany','France'],Australia:['Australia']};
+ const regionOf=s=>Object.keys(REGION).find(r=>REGION[r].includes(s.country))||'More cities';
+ const group=(l,f)=>{const m=new Map();for(const s of l){const k=f(s);if(!m.has(k))m.set(k,[]);m.get(k).push(s)}return[...m]};
+ const newest=done.slice().reverse(),last=newest[0],many=(n,w)=>`${n} ${w}${n===1?'':w==='city'?'':'s'}`.replace(/^(\d+) city$/,(m,n)=>n==='1'?m:n+' cities');
+ const nightRow=s=>`<a href="/s/${slugOf(s)}.html" data-t="${s.date}" data-k="${esc([s.city,s.country,fmt(s.date),month(s.date.slice(0,7)),...s.songs.map(x=>x.title)].join(' '))}"><span><b>${esc(s.city)} ${esc(nightLabel(s))}</b><span class="sg" translate="no">${esc(s.songs.map(x=>x.title).join(' × '))}</span></span><span class="d">${esc(fmt(s.date))}</span></a>`;
+ const LISTJS=`<script>(function(){var q=document.getElementById('q'),out=document.getElementById('hits'),msg=document.getElementById('msg'),rest=document.getElementById('rest'),sent=0;
+var f=function(s){return s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/['\\u2019.]/g,'').replace(/[^a-z0-9\\u3131-\\ud79d]+/g,' ').trim()};
+var all=[].map.call(document.querySelectorAll('#rest [data-k]'),function(a){return{a:a,k:' '+f(a.dataset.k)}}).sort(function(x,y){return x.a.dataset.t<y.a.dataset.t?1:-1});
+q.addEventListener('input',function(){var w=f(q.value);out.textContent='';rest.hidden=!!w;if(!w){msg.textContent='';return}
+var h=all.filter(function(x){return x.k.indexOf(' '+w)>-1});h.forEach(function(x){out.appendChild(x.a.cloneNode(true))});
+msg.textContent=h.length?h.length+(h.length===1?' night':' nights'):'No night with that yet. If it is a song, it may still be in the vault.';document.getElementById('none').hidden=!!h.length;
+if(!sent&&w.length>2&&window.goatcounter&&goatcounter.count){sent=1;goatcounter.count({path:'s/find',title:'Song list search',event:true})}});
+q.addEventListener('input',function(){if(!q.value.trim())document.getElementById('none').hidden=true})})();</script>`;
  const month=k=>new Date(k+'-15T12:00:00Z').toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'});
  const allTitle='Every BTS ARIRANG Tour Surprise Song, City by City · DJ Spin That';
  const allDesc=`All ${played.length} nights of BTS ARIRANG World Tour surprise songs so far, from ${played[0]?played[0].city:''} to ${played.length?played[played.length-1].city:''}. Updated after every show. Fan-made.`;
  if(ALL||!fs.existsSync(path.join(ROOT,'og-tour.jpg')))await shot(path.join(ROOT,'og-tour.jpg'),{kick:'BTS ARIRANG Tour · every night',city:'Surprise songs',night:'City by city · updated after every show',songs:played.slice(-2).map(s=>`${s.city} N${nightNo(s)}`),note:`${played.length} nights so far`});
- fs.writeFileSync(path.join(OUT,'index.html'),HEAD(allTitle,allDesc,`${SITE}/s/`,`${SITE}/og-tour.jpg`)+`
+ fs.writeFileSync(path.join(OUT,'index.html'),HEAD(allTitle,allDesc,`${SITE}/s/`,`${SITE}/og-tour.jpg`,LISTCSS)+`
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">DJ Spin That</a> › ARIRANG tour surprise songs</nav>
 <header><h1><small>BTS ARIRANG World Tour</small>Every surprise song, city by city</h1><p class="meta">${played.length} nights so far · updated after every show</p></header>
-${Object.keys(legs).sort().reverse().map(k=>`<section><h3>${esc(month(k))}</h3><div class="list">${legs[k].slice().reverse().map(s=>s.songs&&s.songs.length?`<a href="/s/${slugOf(s)}.html"><span><b>${esc(s.city)} ${esc(nightLabel(s))}</b><span class="sg">${esc(s.songs.map(x=>x.title).join(' × '))}</span></span><span class="d">${esc(fmt(s.date))}</span></a>`:`<span class="up"><span><b>${esc(s.city)} ${esc(nightLabel(s))}</b><span class="sg">Coming up</span></span><span class="d">${esc(fmt(s.date))}</span></span>`).join('')}</div></section>`).join('\n')}
+${last?`<a class="hero" href="/s/${slugOf(last)}.html"><small>Latest night · ${esc(last.city)} ${esc(nightLabel(last))} · ${esc(fmt(last.date).replace(/, \d+$/,''))}</small><strong translate="no">${esc(last.songs.map(x=>x.title).join(' × '))}</strong><em>See this night →</em></a>`:''}
+<section class="find"><label for="q">Find your show or a song</label><input id="q" type="search" autocomplete="off" placeholder="Try Chicago or Spring Day"><p id="msg" role="status"></p><div class="list" id="hits"></div><div class="row left" id="none" hidden><a class="btn main" href="/#left-to-play">See what’s left to play →</a></div></section>
+<div id="rest" class="browse"><h2>Or pick a place</h2>
+${group(newest,regionOf).map(([r,l])=>{const c=group(l,s=>s.city+s.date.slice(0,4));return`<details class="rg"><summary><span><b>${esc(r)}</b><small>${many(c.length,'city')} · ${many(l.length,'night')}</small></span></summary><div class="in">${c.map(([,n])=>`<details class="ct"><summary><span><b>${esc(n[0].city)}</b><small>${many(n.length,'night')} · ${esc(month(n[0].date.slice(0,7)))}</small></span></summary><div class="in"><div class="list">${n.slice().reverse().map(nightRow).join('')}</div></div></details>`).join('\n')}</div></details>`}).join('\n')}
+${later.length?`<details class="rg"><summary><span><b>Coming up</b><small>Next: ${esc(later[0].city)} ${esc(nightLabel(later[0]))} · ${esc(fmt(later[0].date).replace(/, \d+$/,''))}</small></span></summary><div class="in">${byMonth(later).map(([k,l])=>`<section><h3>${esc(month(k))}</h3><div class="list">${l.map(s=>`<span class="up" data-t="${s.date}" data-k="${esc([s.city,s.country,fmt(s.date),month(s.date.slice(0,7))].join(' '))}"><span><b>${esc(s.city)} ${esc(nightLabel(s))}</b><span class="sg">Coming up</span></span><span class="d">${esc(fmt(s.date))}</span></span>`).join('')}</div></section>`).join('\n')}</div></details>`:''}
+<div class="row left"><a class="btn main" href="/#left-to-play" data-goatcounter-click="s/left-to-play">See what’s left to play →</a></div></div>
+${LISTJS}
 ${FOOT}</body></html>
 `);
  fs.writeFileSync(path.join(OUT,'index.json'),JSON.stringify(index));

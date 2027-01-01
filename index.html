@@ -4043,6 +4043,7 @@ function goPlayed(){setTab("music",{noScroll:true,keepHash:true});const q=new UR
 function routeHash(){const h=(location.hash||"").slice(1);if(!h)return false;
   if(h==="rabbit-hole"||h==="kookie-burrow"||h==="kooky-burrow"||h==="dance"){setTab("burrow");return true}
   if(h==="played"||h==="search"){goPlayed();return true}
+  if(h==="left-to-play"){setTab("checklist",{noScroll:true,keepHash:true});discoFilter="left";document.querySelectorAll("#disco .seg button").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.f==="left")));try{renderDisco()}catch(e){}return true}
   if(TAB_ALIAS[h]){setTab(h,{noScroll:true,keepHash:true});return true}
   if(TAB_SECTIONS[h]){setTab(h,{noScroll:true});return true}
   const sh=findBySlug(h);if(sh){openShow(sh);return true}
