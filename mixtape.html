@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://djspinthat.net/og-mixtape.jpg">
 <script data-goatcounter="https://djspinthat.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Lexend:wght@400;500;600;700;800&family=Nanum+Pen+Script&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Lexend:wght@400;500;600;700;800&family=Nanum+Pen+Script&family=Gaegu:wght@700&family=Gochi+Hand&display=swap">
 <style>
 :root{--bg:#110a1d;--card:#1a1129;--ink:#f4efff;--soft:#ddd3ef;--line:#7d6a9e;--gold:#e6c577;--sans:"Lexend",system-ui,-apple-system,"Segoe UI",sans-serif;--big:"Black Han Sans","Lexend",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -60,7 +60,8 @@ ol.list button{width:52px;height:52px;border-radius:12px;border:2px solid var(--
 .found button{display:grid;gap:2px;width:100%;min-height:60px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:#0c0616;color:#fff;font:700 20px/1.2 var(--sans);text-align:left;cursor:pointer}.found small{font-weight:500;font-size:17px;color:var(--soft)}.found p{margin:0}
 .wish{border-top:2px solid var(--line);margin-top:24px;padding-top:20px}#wishNow{display:flex;gap:12px;align-items:center;justify-content:space-between;border:2px solid var(--gold);border-radius:12px;padding:12px 14px;font-weight:700;font-size:21px;margin-bottom:10px}#wishNow button{min-height:50px;border-radius:10px;border:2px solid var(--line);background:none;color:#fff;font:700 18px var(--sans);padding:0 14px;cursor:pointer}
 #media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 0}
-#media div{border-radius:12px;background:#0c0616;padding:8px}#media canvas{display:block;width:100%;border-radius:8px}#media button{width:100%;min-height:48px;margin-top:8px;border-radius:10px;border:2px solid var(--line);background:none;color:#fff;font:700 18px var(--sans);cursor:pointer}
+#media div{border-radius:12px;background:#0c0616;padding:8px}#media canvas{display:block;width:100%;border-radius:8px}#media strong{display:block;font-size:19px;margin:0 0 6px}#media button:disabled{opacity:.45}#media button{width:100%;min-height:48px;margin-top:8px;border-radius:10px;border:2px solid var(--line);background:none;color:#fff;font:700 18px var(--sans);cursor:pointer}
+#jv{display:block;width:100%;max-width:360px;margin:0 auto 14px;border-radius:14px;cursor:pointer;background:#0c0616}#jSay{min-height:30px;margin:14px 0 0;font-weight:700;color:var(--gold)}#jOut img,#jOut video{display:block;width:100%;max-width:340px;margin:12px auto;border-radius:14px}#jOut textarea{width:100%;font:18px var(--sans);padding:12px;border-radius:12px}
 #ideas{display:flex;flex-wrap:wrap;gap:10px}
 #ideas button{min-height:50px;border-radius:999px;border:2px solid var(--line);background:none;color:#fff;font:600 18px/1.2 var(--sans);padding:8px 16px;cursor:pointer;text-align:left}
 #ideas button:disabled{opacity:.45;text-decoration:line-through}
@@ -72,7 +73,7 @@ ol.list button{width:52px;height:52px;border-radius:12px;border:2px solid var(--
 <body>
 <div class="top"><a href="./">← DJ Spin That</a><button type="button" class="btn" id="shTop">Share</button></div>
 <main>
-<header class="h"><h1>My 2026 Mixtape</h1><p class="lead">Record 7 songs with the DJ, then fill the liner notes with your year. Your photos and clips stay on your phone.</p></header>
+<header class="h"><h1>My 2026 Mixtape</h1><p class="lead">Record 7 songs with the DJ, then add your photos, clips and moments. You get a mixtape and a flip journal. Everything stays on your phone.</p></header>
 <div class="view"><canvas id="cv" role="img" aria-label="Your mixtape. Tap to turn it over."></canvas><button type="button" class="btn" id="flip">See the track list</button></div>
 <div>
 <div id="tabs" role="group" aria-label="Steps"><button type="button" data-s="0">1<br>Songs</button><button type="button" data-s="1">2<br>Notes</button><button type="button" data-s="2">3<br>Style</button><button type="button" data-s="3">4<br>Save</button></div>
@@ -87,7 +88,7 @@ ol.list button{width:52px;height:52px;border-radius:12px;border:2px solid var(--
 <div class="wish"><h2>Your wish track</h2><p>The last spot is for the song you wish BTS would play. Pick one they haven't played on this tour, or a member's solo song you'd love to hear all seven sing.</p><div id="wishNow" hidden></div>
 <label class="l" for="q2">Find your wish</label><input type="text" id="q2" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type a song name"><label class="l" for="al2">Or look through an album</label><select id="al2"><option value="">Choose an album</option></select><div class="pick" id="only" style="margin-top:12px"><button type="button" data-v="new" aria-pressed="true">Not played yet</button><button type="button" data-v="all" aria-pressed="false">All songs</button><button type="button" data-v="solo" aria-pressed="false" style="grid-column:1/-1">Solo songs, for an OT7 version</button></div><div class="found" id="f2" role="status"></div></div>
 <button type="button" class="btn go next" style="width:100%;margin-top:22px">Next: liner notes</button></section>
-<section class="step" hidden><h2>Your liner notes</h2><p>Up to 4 photos or short videos from your year. Videos can be up to 10 seconds, and play without sound.</p>
+<section class="step" hidden><p id="jHint" hidden style="border:2px solid var(--gold);border-radius:12px;padding:14px;color:#fff;font-weight:700">Making a flip journal? Add your photos and your Top 7 moments here. Your songs from step 1 go on the pages too. Then tap 4, Save, to watch it flip.</p><h2>Your liner notes</h2><p>Up to 7 photos or short videos from your year. Videos can be up to 10 seconds, and play without sound.</p><p>Photo 1 goes with moment 1 in your flip journal, photo 2 with moment 2, and so on. The first 4 also show on your liner notes card.</p>
 <button type="button" class="btn go" id="addP" style="width:100%">Add photos or videos</button><input type="file" id="file" accept="image/*,video/*" multiple hidden><div id="media"></div><p id="mSay" role="status" style="margin:12px 0 0"></p>
 <h3 style="margin:22px 0 10px;font-size:22px">My Top 7 OT7 moments</h3><ol id="moms" class="list m"></ol><h3 style="margin:0 0 10px;font-size:20px">Need an idea?</h3><div id="ideas"></div>
 <button type="button" class="btn go next" style="width:100%;margin-top:18px">Next: style</button></section>
@@ -101,12 +102,18 @@ ol.list button{width:52px;height:52px;border-radius:12px;border:2px solid var(--
 <button type="button" class="btn go" id="shMine" style="width:100%;margin-top:14px;min-height:68px;font-size:23px">Share my mixtape</button><p style="margin:10px 0 0">Sends your tape, track list and liner notes (if you filled them in) together, or your song list if your browser can't send pictures.</p>
 <div class="row" style="margin-top:14px"><button type="button" class="btn" id="sV">Make the video</button><button type="button" class="btn" data-pic="0">Save the tape</button><button type="button" class="btn" data-pic="1">Save the track list</button><button type="button" class="btn" data-pic="2">Save the liner notes</button><button type="button" class="btn" id="cap">Copy a caption</button></div>
 <p id="say" role="status"></p><div id="out"></div></section>
+<section class="step more" id="journal" hidden><h2>My flip journal</h2><p>Your year as a little book that flips by itself. Every page gets one of your moments, your photo and one of your songs. Your tape is on the last page.</p>
+<canvas id="jv" role="img" aria-label="Your flip journal. Tap to watch it."></canvas>
+<button type="button" class="btn go" id="jPlay" style="width:100%;min-height:68px;font-size:23px">Watch it flip</button>
+<div class="row" style="margin-top:10px"><button type="button" class="btn" id="jMake">Make the video</button><button type="button" class="btn" id="jCap">Copy a caption</button></div>
+<p id="jSay" role="status"></p><div id="jOut"></div></section>
 <section class="step more" hidden><h2>Listen to it</h2><div class="pick" id="app"><button type="button" data-v="sp" aria-pressed="true">Spotify</button><button type="button" data-v="am" aria-pressed="false">Apple Music</button></div><div class="found" id="links"></div>
 <h3 style="margin:24px 0 8px;font-size:22px">Make it a real playlist</h3><p>This copies your song list and opens Tune My Music, a free website that isn't ours. Paste your list there, sign in to your music app, and it builds the playlist. A few songs may not be on every app.</p><a class="btn go" id="tmm" target="_blank" rel="noopener" style="width:100%">Copy my songs and open it</a><p id="tSay" role="status" style="margin:12px 0 0"></p></section>
 </div>
 <footer style="grid-column:1/-1;font-size:18px;color:var(--soft)">Fan-made by djspinthat.net. Not affiliated with BTS, BIGHIT MUSIC or HYBE.</footer>
 </main>
 <script src="disco.js"></script>
+<script src="flip-journal.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -191,9 +198,9 @@ function list(x,H,t){const q=T(),st=H>1500;bg(x,H);const top=st?90:36,bot=H-(st?
   by(x,H,q[3]);mark(x,H)}
 function cover(x,o,a,b,w,h){const e=o.el,ew=e.videoWidth||e.width,eh=e.videoHeight||e.height;if(!ew)return;const k=Math.max(w/ew,h/eh),sw=w/k,sh=h/k;x.drawImage(e,(ew-sw)/2,(eh-sh)*.4,sw,sh,a,b,w,h)}
 function notes(x,H,t){const q=T(),st=H>1500;bg(x,H);const top=st?90:36,bot=H-(st?140:114),z0=st?92:70;paper(x,H,top,bot);head(x,top,"Liner notes","2026",z0);
-  let y=top+z0*1.52+(st?34:24);const n=media.length;
+  let y=top+z0*1.52+(st?34:24);const M4=media.slice(0,4),n=M4.length;
   if(n){const h=st?(n>2?660:600):340,two=n>2&&st,cols=n===1?1:two?2:n,g=10,Q=two?(h-g)/2:h;
-    media.forEach((o,i)=>{const r=Math.floor(i/cols),inRow=Math.min(cols,n-r*cols),W=(912-g*(inRow-1))/inRow;x.save();x.beginPath();const X=84+(i%cols)*(W+g),Y=y+r*(Q+g);x.rect(X,Y,W,Q);x.fillStyle="#d8d4cc";x.fill();x.clip();cover(x,o,X,Y,W,Q);x.restore()});y+=h+(st?20:12)}
+    M4.forEach((o,i)=>{const r=Math.floor(i/cols),inRow=Math.min(cols,n-r*cols),W=(912-g*(inRow-1))/inRow;x.save();x.beginPath();const X=84+(i%cols)*(W+g),Y=y+r*(Q+g);x.rect(X,Y,W,Q);x.fillStyle="#d8d4cc";x.fill();x.clip();cover(x,o,X,Y,W,Q);x.restore()});y+=h+(st?20:12)}
   x.fillStyle="#55515c";x.font=`600 ${st?40:34}px ${G}`;x.fillText("My Top 7 OT7 moments",84,y+(st?44:34));y+=st?62:46;
   const h=(bot-18-y)/7,z=Math.min(st?56:46,h*.56);
   for(let i=0;i<7;i++){const m=y+h*(i+.5),s=S.m[i].trim();x.fillStyle=INK;x.font=`700 ${z}px ${G}`;x.fillText(i+1,86,m+z*.35);if(s){const v=fit(x,s,`600 $px ${G}`,z,850,32);x.fillText(v,150,m+z*.35)}x.fillStyle=s?"rgba(20,18,22,.18)":"rgba(20,18,22,.8)";if(i<6||!s)x.fillRect(150,s?m+h/2:m+z*.45,846,2.5)}
@@ -209,7 +216,7 @@ function show(n){view=n;$("flip").textContent=["See the track list","See the lin
 $("flip").onclick=cv.onclick=()=>show((view+1)%3);
 /* ---- steps ---- */
 const steps=[...document.querySelectorAll("section.step:not(.more)")];
-function step(n,jump){steps.forEach((s,i)=>s.hidden=i!==n);[...$("tabs").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===n));show([0,2,0,0][n]);document.querySelector(".more").hidden=n!==3;if(n===3)listen();if(jump)$("tabs").scrollIntoView({behavior:"smooth",block:"start"})}
+function step(n,jump){steps.forEach((s,i)=>s.hidden=i!==n);[...$("tabs").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===n));show([0,2,0,0][n]);document.querySelectorAll(".more").forEach(s=>s.hidden=n!==3);if(n===3){listen();jReset()}else jt=-1;if(jump)$("tabs").scrollIntoView({behavior:"smooth",block:"start"})}
 $("tabs").onclick=e=>{const b=e.target.closest("button");if(b)step(+b.dataset.s)};
 document.querySelectorAll(".next").forEach((b,i)=>b.onclick=()=>step(i+1,1));
 /* ---- the game: the DJ spins, you record or rewind ---- */
@@ -252,24 +259,24 @@ $("ideas").onclick=e=>{const b=e.target.closest("button");if(!b)return;const i=S
 const mSay=m=>$("mSay").textContent=m;
 const once=(el,ev)=>new Promise((r,j)=>{el.addEventListener(ev,r,{once:true});el.addEventListener("error",j,{once:true});setTimeout(j,12000)});
 $("addP").onclick=()=>$("file").click();
-$("file").onchange=async()=>{const fs=[...$("file").files];$("file").value="";mSay("");for(const f of fs){if(media.length>=4){mSay("That's 4, the liner notes are full. Remove one to swap it.");break}const u=URL.createObjectURL(f);
+$("file").onchange=async()=>{const fs=[...$("file").files];$("file").value="";mSay("");for(const f of fs){if(media.length>=7){mSay("That's 7, one for every page. Remove one to swap it.");break}const u=URL.createObjectURL(f);
   try{if(f.type.startsWith("video")){const v=document.createElement("video");v.muted=v.loop=v.playsInline=true;v.setAttribute("playsinline","");v.preload="auto";const l=once(v,"loadeddata");v.src=u;v.load();v.play().catch(()=>{});await l;if(v.duration>10.5){mSay("That video is longer than 10 seconds. Trim it in Photos, then add it again.");v.pause();URL.revokeObjectURL(u);continue}media.push({el:v,vid:1,u})}
     else{const im=new Image(),l=once(im,"load");im.src=u;await l;const k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);media.push({el:c})}}catch(e){mSay("One of those didn't open. Try a different photo or video.");URL.revokeObjectURL(u)}}
   gallery();show(2)};
-function gallery(){$("media").replaceChildren(...media.map((o,i)=>{const d=document.createElement("div"),c=document.createElement("canvas"),b=document.createElement("button");c.width=300;c.height=220;const go=()=>cover(c.getContext("2d"),o,0,0,300,220);go();if(o.vid)setTimeout(go,500);b.type="button";b.textContent=o.vid?"Remove video":"Remove photo";b.onclick=()=>{if(o.vid){o.el.pause();URL.revokeObjectURL(o.u)}media.splice(i,1);gallery();show(2)};d.append(c,b);return d}));$("addP").disabled=media.length>=4}
+function gallery(){$("media").replaceChildren(...media.map((o,i)=>{const d=document.createElement("div"),c=document.createElement("canvas"),b=document.createElement("button");c.width=300;c.height=220;const go=()=>cover(c.getContext("2d"),o,0,0,300,220);go();if(o.vid)setTimeout(go,500);b.type="button";b.textContent=o.vid?"Remove video":"Remove photo";b.onclick=()=>{if(o.vid){o.el.pause();URL.revokeObjectURL(o.u)}media.splice(i,1);gallery();show(2)};const h=document.createElement("strong"),e=document.createElement("button");h.textContent="Photo "+(i+1);e.type="button";e.textContent="Move earlier";e.setAttribute("aria-label",`Move photo ${i+1} earlier`);e.disabled=!i;e.onclick=()=>{[media[i-1],media[i]]=[media[i],media[i-1]];gallery();show(2)};d.append(h,c,e,b);return d}));$("addP").disabled=media.length>=7;jReset()}
 /* ---- style ---- */
 for(const k of["name","bias","shows","who"]){$(k).value=S[k];$(k).addEventListener("input",()=>{S[k]=$(k).value;show(0);keep()})}
 const press=(el,v)=>[...el.children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));
 $("theme").innerHTML=Object.entries(THEMES).map(([k,v])=>`<button type="button" data-v="${k}">${v[0]}</button>`).join("");
-for(const k of["theme","size","title","top"]){press($(k),S[k]);$(k).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S[k]=b.dataset.v;press($(k),S[k]);show(0);size();keep();if(k==="top")track("top/"+S.top)})}
+for(const k of["theme","size","title","top"]){press($(k),S[k]);$(k).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S[k]=b.dataset.v;press($(k),S[k]);show(0);size();keep();jReset();if(k==="top")track("top/"+S.top)})}
 /* ---- saving ---- */
 const say=m=>{$("say").textContent=m;$("doneSay").textContent=m},NAMES=["tape","track-list","liner-notes"];
 const touch=()=>matchMedia("(hover:none) and (pointer:coarse)").matches;
-async function give(blob,name,kind){const u=URL.createObjectURL(blob),el=document.createElement(kind);if(kind==="video"){el.controls=el.loop=el.muted=el.playsInline=true;el.src=u}else{el.alt="Your mixtape card";el.src=u}$("out").replaceChildren(el);
+async function give(blob,name,kind,box=$("out"),msg=say){const u=URL.createObjectURL(blob),el=document.createElement(kind);if(kind==="video"){el.controls=el.loop=el.muted=el.playsInline=true;el.src=u}else{el.alt="Your mixtape card";el.src=u}box.replaceChildren(el);
   const f=new File([blob],name,{type:blob.type});let can=false;try{can=touch()&&navigator.canShare&&navigator.canShare({files:[f]})}catch(e){}
-  const save=()=>navigator.share({files:[f]}).then(()=>say("Done. If you tapped Save, it's in your Photos.")).catch(()=>{});
-  if(can){const b=document.createElement("button");b.className="btn go";b.style.width="100%";b.textContent="Save to Photos or share";b.onclick=save;$("out").append(b);if(kind==="img"){save()}say(kind==="img"?"Tap Save Image to keep it in Photos.":"Your video is ready.")}
-  else{const a=document.createElement("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();say(kind==="img"?"Saved. On a phone, press and hold the picture to save it.":"Your video is ready.")}
+  const save=()=>navigator.share({files:[f]}).then(()=>msg("Done. If you tapped Save, it's in your Photos.")).catch(()=>{});
+  if(can){const b=document.createElement("button");b.className="btn go";b.style.width="100%";b.textContent="Save to Photos or share";b.onclick=save;box.append(b);if(kind==="img"){save()}msg(kind==="img"?"Tap Save Image to keep it in Photos.":"Your video is ready.")}
+  else{const a=document.createElement("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();msg(kind==="img"?"Saved. On a phone, press and hold the picture to save it.":"Your video is ready.")}
   el.scrollIntoView({behavior:"smooth",block:"center"})}
 const still=n=>{const c=document.createElement("canvas");c.width=1080;c.height=Hof();const pp=party;party=0;frame(c.getContext("2d"),1080,n,.4);party=pp;return new Promise(r=>c.toBlob(r,"image/png"))};
 document.querySelectorAll("[data-pic]").forEach(b=>b.onclick=async()=>{const n=+b.dataset.pic;show(n);await give(await still(n),`my-2026-mixtape-${NAMES[n]}.png`,"img");track("save/"+NAMES[n]+"/"+S.size)});
@@ -299,6 +306,22 @@ $("shMine").onclick=async()=>{const b=$("shMine");if(b.disabled||busy)return;if(
     else if(navigator.share&&touch()){await navigator.share({text:caption()});say("Shared!")}
     else copyCap("Your song list and link are copied. Paste them in your post, and add your pictures with the Save buttons below.")}
   catch(e){if(e&&e.name==="AbortError")say("");else copyCap("Your song list and link are copied. Paste them in your post, and add your pictures with the Save buttons below.")}b.disabled=false};
+/* ---- the flip journal (flip-journal.js draws it): page n = moment n + photo n + song n ---- */
+let book=null,jt=-1,j0=0;const jv=$("jv"),jx=jv.getContext("2d"),jSay=m=>$("jSay").textContent=m;
+const jPages=()=>[0,1,2,3,4,5,6].map(i=>{const q=S.t[i];return{moment:S.m[i].trim(),song:q?q.s:"",from:q?(q.at?"spun in "+q.at.replace(/ Night/,", Night"):"my pick"):"",media:media[i]||null}}).filter(p=>p.moment||p.song||p.media);
+const jBook=k=>djJournal({H:Hof(),k,q:T(),title:S.title,who:S.who.trim()?"by "+S.who.trim():"",wish:S.wish?S.wish+(S.wishBy?", OT7 version":""):"",pages:jPages(),tape:(x,t)=>cassette(x,-484,-315,968,630,reel+t*1.6)});
+function jReset(){if(busy)return;jt=-1;book=null;$("jPlay").textContent="Watch it flip";$("jMake").disabled=!jPages().length;jSay("");if($("journal").hidden)return;jv.width=540;jv.height=Math.round(540*Hof()/1080);book=jBook(.5);book.draw(jx,540,0)}
+function jLoop(){if(jt<0||busy||!book)return;const t=(performance.now()-j0)/1000;if(t>=book.length){jt=-1;book.draw(jx,540,book.length-.01);$("jPlay").textContent="Watch it again";return}book.draw(jx,540,t);requestAnimationFrame(jLoop)}
+$("jPlay").onclick=jv.onclick=()=>{if(busy)return;if(!jPages().length){jSay("Record a song or add a moment first. Then your pages fill in.");return}if(!book)jReset();jt=0;j0=performance.now();$("jPlay").textContent="Start over";jv.scrollIntoView({behavior:calm.matches?"auto":"smooth",block:"center"});requestAnimationFrame(jLoop);track("journal/watch")};
+$("jMake").onclick=async()=>{const mime=window.MediaRecorder&&["video/mp4;codecs=avc1.42E01E","video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9","video/webm"].find(m=>MediaRecorder.isTypeSupported(m));
+  if(!mime||busy){if(!mime)jSay("This browser can't make videos. Try Safari or Chrome.");return}
+  busy=true;jt=-1;$("jMake").disabled=$("jPlay").disabled=true;try{const c=document.createElement("canvas");c.width=720;c.height=Math.round(720*Hof()/1080/2)*2;const x=c.getContext("2d"),b=jBook(.667),all=b.length;b.draw(x,720,0);
+  const rec=new MediaRecorder(c.captureStream(30),{mimeType:mime,videoBitsPerSecond:8e6}),ch=[];rec.ondataavailable=e=>{if(e.data.size)ch.push(e.data)};const end=new Promise(r=>rec.onstop=r);rec.start(250);const t0=performance.now();
+  await new Promise(ok=>{(function go(){const t=(performance.now()-t0)/1000;b.draw(x,720,Math.min(t,all-.01));jx.setTransform(1,0,0,1,0,0);jx.drawImage(c,0,0,jv.width,jv.height);jSay(`Making your video. Keep this page open: ${Math.max(0,Math.ceil(all-t))}`);t>=all?ok():setTimeout(go,33)})()});
+  rec.stop();await end;const mp4=mime.includes("mp4");await give(new Blob(ch,{type:mime.split(";")[0]}),"my-2026-flip-journal."+(mp4?"mp4":"webm"),"video",$("jOut"),jSay);if(!mp4)jSay("Ready. This browser made a WebM, which iPhones can't play. Use Safari or Chrome for an MP4.");track("journal/video/"+S.size)}
+  catch(e){jSay("The video didn't finish. Try again.")}busy=false;$("jMake").disabled=$("jPlay").disabled=false;$("jPlay").textContent="Watch it flip"};
+$("jCap").onclick=()=>{const p=jPages(),m=`My 2026 in ${p.length||7} page${p.length===1?"":"s"} 📖💜\n${p.length?"\n"+p.map((v,i)=>`${i+1}. ${v.moment||v.song||"📷"}`).join("\n")+"\n":""}\nMade with @djspinthat0613. Make yours: djspinthat.net/mixtape.html`;
+  (navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).then(()=>jSay("Caption copied. Paste it in your post.")).catch(()=>{const a=document.createElement("textarea");a.value=m;a.rows=12;a.setAttribute("aria-label","Your caption");$("jOut").replaceChildren(a);a.select();jSay("Copy your caption from the box below.")})};
 /* ---- listening: each song opens in the fan's app; the full playlist goes through Tune My Music ---- */
 let app="sp";const artist=q=>q.ar||"BTS";
 function listen(){const L=S.t.map(q=>({s:q.s,a:artist(q)}));$("links").replaceChildren(...L.map((q,i)=>{const a=document.createElement("a"),e=encodeURIComponent(q.a+" "+q.s);a.className="btn";a.style.cssText="width:100%;justify-content:flex-start;border-color:var(--line);text-align:left";a.target="_blank";a.rel="noopener";a.href=app==="sp"?"https://open.spotify.com/search/"+e:"https://music.apple.com/us/search?term="+e;a.textContent=`${i+1}. ${q.s}`;return a}));
@@ -308,7 +331,9 @@ $("app").onclick=e=>{const b=e.target.closest("button");if(!b)return;app=b.datas
 $("tmm").onclick=()=>{const m=S.t.map(q=>artist(q)+" - "+q.s).join("\n"),done=k=>{$("tSay").textContent=k?"Your songs are copied. Paste them on the page that opened.":"Copy this list, then paste it on the page that opened:";if(!k){const a=document.createElement("textarea");a.value=m;a.rows=8;a.setAttribute("aria-label","Your song list");a.style.cssText="display:block;width:100%;margin-top:10px;font:18px var(--sans);padding:12px;border-radius:12px";$("tSay").append(a)}};track("playlist/"+app);
   (navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).then(()=>done(1)).catch(()=>done(0))};
 moms();tracks();step(0);size();requestAnimationFrame(loop);
-if(document.fonts)Promise.all(['700 40px "Lexend"','800 40px "Lexend"','600 40px "Lexend"','400 60px "Nanum Pen Script"'].map(f=>document.fonts.load(f))).then(paint).catch(()=>{});
+/* mixtape.html#flip-journal: straight to the book, or to the photos and moments if there is nothing in it yet */
+if(location.hash==="#flip-journal"){const ready=S.m.some(m=>m.trim());step(ready?3:1);$("jHint").hidden=ready;setTimeout(()=>(ready?$("journal"):$("tabs")).scrollIntoView({block:"start"}),60)}
+if(document.fonts)Promise.all(['700 40px "Lexend"','800 40px "Lexend"','600 40px "Lexend"','400 60px "Nanum Pen Script"','700 60px "Gaegu"','400 60px "Gochi Hand"'].map(f=>document.fonts.load(f))).then(()=>{paint();jReset()}).catch(()=>{});
 }
 </script>
 </body>
