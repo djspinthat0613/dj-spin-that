@@ -322,8 +322,27 @@ const PF=[
 [42,'p','So many thoughts',0],
 [11,'p','This guy: V',0]].map(([n,k,title,by])=>{const f='bsides/pf/pf'+String(n).padStart(2,'0'),g=k==='g';return{id:'positive-'+n,pal:'positivefeelings-borahae',gif:g?1:0,shelf:'pf'+k,name:title,title,credit:'Meme: @positivefeelings.borahae'+(by?`. ${g?'Clip':'Photo'}: name shown on it`:''),file:f+(g?'.gif':'-full.jpg'),video:g?f+'.mp4':'',poster:f+'.jpg'}});
 ITEMS.push(...PF);
-// @gofilipinaflow's memes: [number, title, photographer's name if it shows on the picture]. Files are bsides/gf/gf##.
+// @gofilipinaflow's memes, newest first: [number, title, photographer's name if it shows on the picture, who is in it (letters as in PWHO)]. Files are bsides/gf/gf##.
 const GF=[
+[11,'I’ve seen enough','','K'],
+[12,'She already know who I am?!','','K'],
+[13,'Reading my social media posts from 10 years ago','','K'],
+[14,'Reading my grocery store receipt','','K'],
+[15,'Don’t pay that much for that vinyl, babe!','','K'],
+[16,'My friend showing me the guy she met online','','K'],
+[17,'Namjoon would never','','K'],
+[18,'Jin would never','','K'],
+[19,'Yoongi would never','','K'],
+[20,'Hobi would never','','K'],
+[21,'This is the cause of my dysphoria','','K'],
+[22,'Girl, the tariffs','','K'],
+[23,'I drunk messaged who?!','','K'],
+[24,'My flabbers are ghasted','','K'],
+[25,'They really said that','','K'],
+[26,'Maybe I don’t need it','','K'],
+[27,'I spent how much?!','','K'],
+[28,'Speak English?!','','K'],
+[29,'Jungkook would never','','K'],
 [1,'Well this is awkward','alice.leegomez'],
 [2,'Photos of BTS on their private time',''],
 [3,'Life on its way to humble me','tsukimi'],
@@ -333,7 +352,7 @@ const GF=[
 [7,'Me and inclusive kpop spaces',''],
 [8,'That’s what’s up',''],
 [9,'Shut up, I’m concentrating',''],
-[10,'Cheers! We made it to the weekend','']].map(([n,title,by])=>{const f='bsides/gf/gf'+String(n).padStart(2,'0');return{id:'gofilipina-'+n,pal:'gofilipinaflow',shelf:'gf',name:title,title,credit:'Meme: @gofilipinaflow'+(by?`. Photo: ${by}, name shown on it`:''),file:f+'-full.jpg',video:'',poster:f+'.jpg'}});
+[10,'Cheers! We made it to the weekend','']].map(([n,title,by,m])=>{const f='bsides/gf/gf'+String(n).padStart(2,'0');return{id:'gofilipina-'+n,in:m||'',pal:'gofilipinaflow',shelf:'gf',name:title,title,credit:'Meme: @gofilipinaflow'+(by?`. Photo: ${by}, name shown on it`:''),file:f+'-full.jpg',video:'',poster:f+'.jpg'}});
 ITEMS.push(...GF);
 // Who is in each of her memes, from her own file names. R RM, N Jin, S SUGA, H J-Hope, M Jimin, V V, K Jung Kook. Not listed = Group and more.
 const PWHO=[['R','RM'],['N','Jin'],['S','SUGA'],['H','J-Hope'],['M','Jimin'],['V','V'],['K','Jung Kook'],['G','Group and more']],IN={1:'K',2:'NK',5:'HM',6:'M',7:'VK',8:'M',9:'M',10:'SH',11:'V',12:'M',13:'H',14:'RNV',15:'HVK',16:'K',17:'M',18:'M',19:'M',20:'R',25:'V',26:'V',27:'S',28:'M',29:'VK',30:'RM',31:'R',32:'HM',33:'H',34:'S',35:'K',36:'S',37:'K',38:'R',39:'SV',41:'K',42:'S',44:'SK',45:'M',46:'K',47:'V',48:'V',49:'N',50:'H',51:'M',52:'K',53:'R',54:'M',55:'S',57:'R'};
@@ -408,7 +427,7 @@ document.addEventListener('click',async e=>{
  if(e.target.closest('.ask')){e.preventDefault();const d=$('#request');d.open=true;d.scrollIntoView();$('#request summary').focus({preventScroll:true});return}
  if(e.target.closest('.tile')){if(!open())lastY=scrollY;return}
  const b=e.target.closest('button');if(!b)return;
- if(b.dataset.share!=null){const h=b.dataset.share;share(h==='site'?'https://djspinthat.net/':h?LIVE+h:LIVE.slice(0,-1),h==='site'?'DJ Spin That':h==='gofilipinaflow'?'@gofilipinaflow’s memes on DJ Spin That':h?'Meme friends on DJ Spin That':'B-Sides by DJ Spin That',t=>b.nextElementSibling.textContent=t);return}
+ if(b.dataset.share!=null){const h=b.dataset.share;share(h==='site'?'https://djspinthat.net/':h==='gofilipinaflow'?'https://djspinthat.net/gofilipinaflow/':h?LIVE+h:LIVE.slice(0,-1),h==='site'?'DJ Spin That':h==='gofilipinaflow'?'@gofilipinaflow’s memes on DJ Spin That':h?'Meme friends on DJ Spin That':'B-Sides by DJ Spin That',t=>b.nextElementSibling.textContent=t);return}
  if(b.dataset.tab){tab=b.dataset.tab;if(open()||spot())history.replaceState(null,'',location.pathname+location.search);show();$(`[data-tab="${tab}"]`).focus({preventScroll:true});return}
  if(b.dataset.grp){const far=b.className==='all';grp=b.dataset.grp;list();$(`#who [data-grp="${grp}"]`).focus({preventScroll:!far});if(far)$('#pick').scrollIntoView();return}
  if(b.dataset.pal){pwho=b.dataset.pal;list();$(`[data-pal="${pwho}"]`).focus({preventScroll:true});return}
