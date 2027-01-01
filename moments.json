@@ -192,6 +192,26 @@
    "act": "Anytime"
   },
   {
+   "id": "hobi-fya",
+   "label": "J-Hope in FYA",
+   "song": "FYA",
+   "note": "All eyes on Hobi",
+   "q": "J-Hope FYA",
+   "act": "Act 2",
+   "special": true,
+   "emoji": "🔥"
+  },
+  {
+   "id": "long-act-3",
+   "label": "Most of Act 3",
+   "song": "One long video",
+   "note": "Settle in, it plays most of the encore in one go",
+   "q": "encore",
+   "act": "Encore",
+   "special": true,
+   "emoji": "🎬"
+  },
+  {
    "id": "cute-funny",
    "label": "Cute & funny",
    "song": "All night",
@@ -2468,9 +2488,8 @@
    "show": "2026-0650-jakarta-n1",
    "moment": "hobi-mic-drop-intro",
    "url": "https://www.youtube.com/watch?v=utjo4DkStow",
-   "credit": "YouTube fancam · MIC Drop + FYA + Fire",
-   "found": "2026-12-28",
-   "check": true
+   "credit": "@mneigooagrb on YouTube · MIC Drop + FYA + Fire",
+   "found": "2026-12-28"
   },
   {
    "show": "2026-0650-jakarta-n1",
@@ -2480,172 +2499,54 @@
    "found": "2026-12-30"
   },
   {
-   "show": "2026-0650-jakarta-n1",
-   "moment": "butter-trio",
-   "url": "https://www.youtube.com/shorts/f75G9-s8NBQ",
-   "credit": "YouTube fancam · Butter",
-   "found": "2026-12-28",
-   "check": true
-  },
-  {
    "show": "2026-0660-jakarta-n2",
    "moment": "butter-trio",
    "url": "https://www.youtube.com/shorts/snvjF2l8fXE",
-   "credit": "YouTube fancam · Butter",
-   "found": "2026-12-28",
-   "check": true
-  },
-  {
-   "show": "2026-0070-tampa-n2",
-   "moment": "hobi-mic-drop-intro",
-   "url": "https://www.youtube.com/watch?v=AwbrBnl9fTU",
-   "credit": "YouTube fancam · MIC Drop + FYA intro",
-   "found": "2026-12-28",
-   "check": true
-  },
-  {
-   "show": "2026-0070-tampa-n2",
-   "moment": "jimin-hip-rolls",
-   "url": "https://www.youtube.com/watch?v=m1ABjIrsypM",
-   "credit": "YouTube fancam · 2.0",
-   "found": "2026-12-28",
-   "check": true
+   "credit": "@Penikmatmusik29 on YouTube · Butter",
+   "found": "2026-12-28"
   },
   {
    "show": "2026-0070-tampa-n2",
    "moment": "butter-trio",
    "url": "https://www.youtube.com/watch?v=Qt7unMmTEr8",
-   "credit": "YouTube fancam · Butter",
-   "found": "2026-12-28",
-   "check": true
+   "credit": "@powdrrrpuff on YouTube · Butter",
+   "found": "2026-12-28"
   },
   {
    "show": "2026-0070-tampa-n2",
-   "moment": "dynamite-dance-break",
+   "moment": "long-act-3",
    "url": "https://www.youtube.com/watch?v=jRWgnervW3g",
-   "credit": "YouTube fancam · Butter + Dynamite + surprise songs",
+   "credit": "@Anisian on YouTube",
    "found": "2026-12-28",
-   "check": true
+   "what": "Butter to the ending talks, 38 minutes"
   },
   {
    "show": "2026-0070-tampa-n2",
    "moment": "who-says-dj-spin-that",
    "url": "https://www.youtube.com/watch?v=hzC8zpEMlu4",
-   "credit": "YouTube fancam · Surprise song: Pied Piper",
-   "found": "2026-12-28",
-   "check": true
-  },
-  {
-   "show": "2026-0070-tampa-n2",
-   "moment": "into-the-sun-adlibs",
-   "url": "https://www.youtube.com/watch?v=HdT9yQn1RAw",
-   "credit": "YouTube fancam · Into the Sun",
-   "found": "2026-12-28",
-   "check": true
+   "credit": "@powdrrrpuff on YouTube · Surprise song: Pied Piper",
+   "found": "2026-12-28"
   },
   {
    "show": "2026-0060-tampa-n1",
    "moment": "hobi-mic-drop-intro",
    "url": "https://www.youtube.com/watch?v=T3FOwEzIioA",
-   "credit": "YouTube fancam · Not Today + MIC Drop",
-   "found": "2026-12-28",
-   "check": true
+   "credit": "@TouchyReactions on YouTube · Not Today + MIC Drop",
+   "found": "2026-12-28"
   },
   {
    "show": "2026-0060-tampa-n1",
    "moment": "jk-sings-arirang",
    "url": "https://www.youtube.com/watch?v=Y4A5w99cm34",
-   "credit": "YouTube fancam · Body to Body",
-   "found": "2026-12-28",
-   "check": true
-  },
-  {
-   "show": "2026-0060-tampa-n1",
-   "moment": "butter-trio",
-   "url": "https://www.youtube.com/watch?v=ZxoseekbAGM",
-   "credit": "YouTube fancam · Butter + Dynamite",
-   "found": "2026-12-28",
-   "check": true
-  },
-  {
-   "show": "2026-0060-tampa-n1",
-   "moment": "dynamite-dance-break",
-   "url": "https://www.youtube.com/watch?v=ZxoseekbAGM",
-   "credit": "YouTube fancam · Butter + Dynamite",
-   "found": "2026-12-28",
-   "check": true
+   "credit": "@powdrrrpuff on YouTube · Body to Body",
+   "found": "2026-12-28"
   },
   {
    "show": "2026-0060-tampa-n1",
    "moment": "who-says-dj-spin-that",
    "url": "https://www.youtube.com/watch?v=kugZMcYTucY",
-   "credit": "YouTube fancam · Surprise song: Magic Shop",
-   "found": "2026-12-28",
-   "check": true
-  },
-  {
-   "show": "2026-0060-tampa-n1",
-   "moment": "into-the-sun-adlibs",
-   "url": "https://www.youtube.com/watch?v=YlaFErfLu3A",
-   "credit": "YouTube fancam · Into the Sun",
-   "found": "2026-12-28",
-   "check": true
-  },
-  {
-   "show": "2026-0050-tokyo-n2",
-   "moment": "jk-sings-arirang",
-   "url": "https://www.youtube.com/watch?v=sEPz6csjb2Y",
-   "credit": "YouTube fancam · Body to Body + IDOL",
-   "found": "2026-12-28",
-   "check": true
-  },
-  {
-   "show": "2026-0050-tokyo-n2",
-   "moment": "into-the-sun-adlibs",
-   "url": "https://www.youtube.com/watch?v=OwHJFifznB4",
-   "credit": "YouTube fancam · Into the Sun",
-   "found": "2026-12-28",
-   "check": true
-  },
-  {
-   "show": "2026-0040-tokyo-n1",
-   "moment": "hobi-mic-drop-intro",
-   "url": "https://www.youtube.com/watch?v=s5bFL_y5VAs",
-   "credit": "YouTube fancam · MIC Drop + Butter + Dynamite",
-   "found": "2026-12-28",
-   "check": true
-  },
-  {
-   "show": "2026-0040-tokyo-n1",
-   "moment": "butter-trio",
-   "url": "https://www.youtube.com/watch?v=s5bFL_y5VAs",
-   "credit": "YouTube fancam · MIC Drop + Butter + Dynamite",
-   "found": "2026-12-28",
-   "check": true
-  },
-  {
-   "show": "2026-0040-tokyo-n1",
-   "moment": "dynamite-dance-break",
-   "url": "https://www.youtube.com/watch?v=s5bFL_y5VAs",
-   "credit": "YouTube fancam · MIC Drop + Butter + Dynamite",
-   "found": "2026-12-28",
-   "check": true
-  },
-  {
-   "show": "2026-0040-tokyo-n1",
-   "moment": "who-says-dj-spin-that",
-   "url": "https://www.youtube.com/watch?v=tS-HGrfoDvQ",
-   "credit": "YouTube fancam · Surprise song: Save Me",
-   "found": "2026-12-28",
-   "check": true
-  },
-  {
-   "show": "2026-0040-tokyo-n1",
-   "moment": "first-crystal-snow",
-   "url": "https://www.youtube.com/watch?v=3ty7zA3LdlI",
-   "credit": "YouTube fancam · Surprise song: Crystal Snow",
-   "found": "2026-12-28",
-   "check": true
+   "credit": "@powdrrrpuff on YouTube · Surprise song: Magic Shop",
+   "found": "2026-12-28"
   },
   {
    "show": "2026-0665-jakarta-n3",
@@ -2686,121 +2587,57 @@
    "show": "2026-0660-jakarta-n2",
    "moment": "hobi-mic-drop-intro",
    "url": "https://www.youtube.com/watch?v=i11uBwsO4vw",
-   "credit": "YouTube fancam · MIC Drop",
-   "found": "2026-12-30",
-   "check": true
+   "credit": "@arisalee01 on YouTube · MIC Drop",
+   "found": "2026-12-30"
   },
   {
    "show": "2026-0660-jakarta-n2",
    "moment": "jk-sings-arirang",
    "url": "https://www.youtube.com/watch?v=kElbe7DwCaw",
-   "credit": "YouTube fancam · Body to Body + IDOL",
-   "found": "2026-12-30",
-   "check": true
-  },
-  {
-   "show": "2026-0030-goyang-n3",
-   "moment": "into-the-sun-adlibs",
-   "url": "https://www.youtube.com/watch?v=6r9VcAlTpPs",
-   "credit": "YouTube fancam · Into the Sun",
-   "found": "2026-12-30",
-   "check": true
-  },
-  {
-   "show": "2026-0030-goyang-n3",
-   "moment": "who-says-dj-spin-that",
-   "url": "https://www.youtube.com/watch?v=uvb9iAFTwS0",
-   "credit": "YouTube fancam · Surprise song: Spring Day",
-   "found": "2026-12-30",
-   "check": true
+   "credit": "@MasittaVibes on YouTube · Body to Body + IDOL",
+   "found": "2026-12-30"
   },
   {
    "show": "2026-0030-goyang-n3",
    "moment": "jimin-hip-rolls",
    "url": "https://www.youtube.com/watch?v=h6fZTX8nT9U",
-   "credit": "YouTube fancam · 2.0 (Jimin focus)",
-   "found": "2026-12-30",
-   "check": true
+   "credit": "@jiminiimimi on YouTube · 2.0 (Jimin focus)",
+   "found": "2026-12-30"
   },
   {
    "show": "2026-0030-goyang-n3",
    "moment": "dynamite-dance-break",
    "url": "https://www.youtube.com/watch?v=XHY5fq89Q2Q",
-   "credit": "YouTube fancam · Dynamite (Jimin focus)",
-   "found": "2026-12-30",
-   "check": true
+   "credit": "@jiminiimimi on YouTube · Dynamite (Jimin focus)",
+   "found": "2026-12-30"
   },
   {
    "show": "2026-0020-goyang-n2",
    "moment": "hobi-mic-drop-intro",
    "url": "https://www.youtube.com/watch?v=EHXf_2z6-kI",
-   "credit": "YouTube fancam · MIC Drop",
-   "found": "2026-12-30",
-   "check": true
+   "credit": "@powdrrrpuff on YouTube · MIC Drop",
+   "found": "2026-12-30"
   },
   {
    "show": "2026-0020-goyang-n2",
    "moment": "who-says-dj-spin-that",
    "url": "https://www.youtube.com/watch?v=2C7tzj8UE1c",
-   "credit": "YouTube fancam · Surprise song: Take Two",
-   "found": "2026-12-30",
-   "check": true
-  },
-  {
-   "show": "2026-0020-goyang-n2",
-   "moment": "butter-trio",
-   "url": "https://www.youtube.com/watch?v=efHZAhrag7A",
-   "credit": "YouTube fancam · Butter",
-   "found": "2026-12-30",
-   "check": true
-  },
-  {
-   "show": "2026-0020-goyang-n2",
-   "moment": "dynamite-dance-break",
-   "url": "https://www.youtube.com/watch?v=tWk1vKSujvY",
-   "credit": "YouTube fancam · Dynamite",
-   "found": "2026-12-30",
-   "check": true
-  },
-  {
-   "show": "2026-0020-goyang-n2",
-   "moment": "jimin-hip-rolls",
-   "url": "https://www.youtube.com/watch?v=AIlN4LZq6V0",
-   "credit": "YouTube fancam · 2.0",
-   "found": "2026-12-30",
-   "check": true
-  },
-  {
-   "show": "2026-0020-goyang-n2",
-   "moment": "jk-sings-arirang",
-   "url": "https://www.youtube.com/watch?v=Rz4uGHl2KvA",
-   "credit": "YouTube fancam · Body to Body",
-   "found": "2026-12-30",
-   "check": true
-  },
-  {
-   "show": "2026-0020-goyang-n2",
-   "moment": "into-the-sun-adlibs",
-   "url": "https://www.youtube.com/watch?v=6eM3QFdcjkw",
-   "credit": "YouTube fancam · Into the Sun",
-   "found": "2026-12-30",
-   "check": true
+   "credit": "@powdrrrpuff on YouTube · Surprise song: Take Two",
+   "found": "2026-12-30"
   },
   {
    "show": "2026-0010-goyang-n1",
    "moment": "who-says-dj-spin-that",
    "url": "https://www.youtube.com/watch?v=kZ31hr7X2BU",
-   "credit": "YouTube fancam · Surprise songs: Mikrokosmos + I NEED U",
-   "found": "2026-12-30",
-   "check": true
+   "credit": "@Focus_on_cam on YouTube · Surprise songs: Mikrokosmos + I NEED U",
+   "found": "2026-12-30"
   },
   {
    "show": "2026-0010-goyang-n1",
    "moment": "first-i-need-u",
    "url": "https://www.youtube.com/watch?v=XwMn52rBxs8",
-   "credit": "YouTube fancam · I NEED U",
-   "found": "2026-12-30",
-   "check": true
+   "credit": "@powdrrrpuff on YouTube · I NEED U",
+   "found": "2026-12-30"
   },
   {
    "show": "2026-0665-jakarta-n3",
@@ -2905,120 +2742,107 @@
    "moment": "fire-monitor-spin",
    "url": "https://www.instagram.com/reel/DhjjbvXhZpa/",
    "credit": "@dianesjavier on Instagram · Fire (Jung Kook focus)",
-   "found": "2026-12-31",
-   "check": true
+   "found": "2026-12-31"
   },
   {
    "show": "2026-0665-jakarta-n3",
    "moment": "fire-monitor-spin",
    "url": "https://www.instagram.com/reel/DhjkK2UBEIV/",
    "credit": "@dianesjavier on Instagram · Fire (V focus)",
-   "found": "2026-12-31",
-   "check": true
+   "found": "2026-12-31"
   },
   {
    "show": "2026-0665-jakarta-n3",
    "moment": "fire-monitor-spin",
    "url": "https://www.instagram.com/reel/Dhjl9F4hQ9m/",
    "credit": "@dianesjavier on Instagram · Fire (J-Hope focus)",
-   "found": "2026-12-31",
-   "check": true
+   "found": "2026-12-31"
   },
   {
    "show": "2026-0665-jakarta-n3",
    "moment": "swim-wave",
    "url": "https://www.instagram.com/reel/DhizPd2zu5g/",
    "credit": "@dianesjavier on Instagram · SWIM (V focus)",
-   "found": "2026-12-31",
-   "check": true
+   "found": "2026-12-31"
   },
   {
    "show": "2026-0665-jakarta-n3",
    "moment": "swim-wave",
    "url": "https://www.instagram.com/reel/DhizwfezjeZ/",
    "credit": "@dianesjavier on Instagram · SWIM (J-Hope focus)",
-   "found": "2026-12-31",
-   "check": true
+   "found": "2026-12-31"
   },
   {
    "show": "2026-0665-jakarta-n3",
    "moment": "swim-wave",
    "url": "https://www.instagram.com/reel/Dhil8GjzUsF/",
    "credit": "@dianesjavier on Instagram · SWIM (J-Hope focus)",
-   "found": "2026-12-31",
-   "check": true
+   "found": "2026-12-31"
   },
   {
    "show": "2026-0665-jakarta-n3",
    "moment": "who-says-dj-spin-that",
    "url": "https://www.instagram.com/reel/DhiawoJzh51/",
    "credit": "@dianesjavier on Instagram · Surprise song: Cypher Pt.4 (V focus)",
-   "found": "2026-12-31",
-   "check": true
+   "found": "2026-12-31"
   },
   {
    "show": "2026-0665-jakarta-n3",
    "moment": "who-says-dj-spin-that",
    "url": "https://www.instagram.com/reel/DhibxFNh2GP/",
    "credit": "@dianesjavier on Instagram · Surprise song: Cypher Pt.4 (V focus)",
-   "found": "2026-12-31",
-   "check": true
+   "found": "2026-12-31"
   },
   {
    "show": "2026-0665-jakarta-n3",
    "moment": "who-says-dj-spin-that",
    "url": "https://www.instagram.com/reel/DhicWvOzG58/",
    "credit": "@dianesjavier on Instagram · Surprise song: Cypher Pt.4 (RM focus)",
-   "found": "2026-12-31",
-   "check": true
+   "found": "2026-12-31"
   },
   {
    "show": "2026-0665-jakarta-n3",
    "moment": "who-says-dj-spin-that",
    "url": "https://www.instagram.com/reel/Dhids3HzxM4/",
    "credit": "@dianesjavier on Instagram · Surprise song: Cypher Pt.4 (Jimin focus)",
-   "found": "2026-12-31",
-   "check": true
+   "found": "2026-12-31"
   },
   {
    "show": "2026-0665-jakarta-n3",
    "moment": "first-blue-and-grey",
    "url": "https://www.instagram.com/reel/DhifdI6Tm2l/",
    "credit": "@dianesjavier on Instagram · Surprise song: Blue & Grey (J-Hope focus)",
-   "found": "2026-12-31",
-   "check": true
+   "found": "2026-12-31"
   },
   {
    "show": "2026-0665-jakarta-n3",
    "moment": "run-bts-choreo",
    "url": "https://www.instagram.com/reel/DhitzFeTtKO/",
    "credit": "@dianesjavier on Instagram · Run BTS (V focus)",
-   "found": "2026-12-31",
-   "check": true
+   "found": "2026-12-31"
   },
   {
    "show": "2026-0665-jakarta-n3",
    "moment": "hooligan-outfits",
    "url": "https://www.instagram.com/reel/DhinFydzUzj/",
    "credit": "@dianesjavier on Instagram · Hooligan (J-Hope focus)",
-   "found": "2026-12-31",
-   "check": true
+   "found": "2026-12-31"
   },
   {
    "show": "2026-0665-jakarta-n3",
-   "moment": "jk-rm-fya-dance",
+   "moment": "hobi-fya",
    "url": "https://www.instagram.com/reel/DhjgEJGBIMn/",
-   "credit": "@dianesjavier on Instagram · FYA (J-Hope focus)",
+   "credit": "@dianesjavier on Instagram",
    "found": "2026-12-31",
-   "check": true
+   "what": "J-Hope in V's leopard jacket"
   },
   {
    "show": "2026-0665-jakarta-n3",
-   "moment": "jk-rm-fya-dance",
+   "moment": "hobi-fya",
    "url": "https://www.instagram.com/reel/Dhjh1ZvhLXy/",
-   "credit": "@dianesjavier on Instagram · FYA (J-Hope focus)",
+   "credit": "@dianesjavier on Instagram",
    "found": "2026-12-31",
-   "check": true
+   "what": "J-Hope dancing to FYA"
   },
   {
    "show": "2026-0650-jakarta-n1",
@@ -3033,6 +2857,126 @@
    "url": "https://www.youtube.com/watch?v=ae4Mruwe96E",
    "credit": "@deaiskpopfan on YouTube · Into the Sun fireworks",
    "found": "2026-12-31"
+  },
+  {
+   "show": "2026-0650-jakarta-n1",
+   "moment": "butter-trio",
+   "url": "https://www.youtube.com/watch?v=mqioAcUefeE",
+   "credit": "@BangtanMagictales on YouTube · Butter",
+   "found": "2026-12-31",
+   "check": true
+  },
+  {
+   "show": "2026-0060-tampa-n1",
+   "moment": "butter-trio",
+   "url": "https://www.youtube.com/watch?v=2P7M62t14ig",
+   "credit": "@amimom2020 on YouTube · Butter",
+   "found": "2026-12-31",
+   "check": true
+  },
+  {
+   "show": "2026-0060-tampa-n1",
+   "moment": "dynamite-dance-break",
+   "url": "https://www.youtube.com/watch?v=eyycS8EW0Kg",
+   "credit": "@amimom2020 on YouTube · Dynamite",
+   "found": "2026-12-31",
+   "check": true
+  },
+  {
+   "show": "2026-0060-tampa-n1",
+   "moment": "into-the-sun-adlibs",
+   "url": "https://www.youtube.com/watch?v=gHAQzof-jaM",
+   "credit": "@amimom2020 on YouTube · Into the Sun",
+   "found": "2026-12-31",
+   "check": true
+  },
+  {
+   "show": "2026-0070-tampa-n2",
+   "moment": "into-the-sun-adlibs",
+   "url": "https://www.youtube.com/watch?v=T_zBv8vmarw",
+   "credit": "@powdrrrpuff on YouTube · Into the Sun",
+   "found": "2026-12-31",
+   "check": true
+  },
+  {
+   "show": "2026-0070-tampa-n2",
+   "moment": "hobi-mic-drop-intro",
+   "url": "https://www.youtube.com/watch?v=XP6kT_KcgeA",
+   "credit": "@powdrrrpuff on YouTube · MIC Drop",
+   "found": "2026-12-31",
+   "check": true
+  },
+  {
+   "show": "2026-0070-tampa-n2",
+   "moment": "jimin-hip-rolls",
+   "url": "https://www.youtube.com/watch?v=Ngy_On6FnoM",
+   "credit": "@powdrrrpuff on YouTube · 2.0",
+   "found": "2026-12-31",
+   "check": true
+  },
+  {
+   "show": "2026-0070-tampa-n2",
+   "moment": "dynamite-dance-break",
+   "url": "https://www.youtube.com/watch?v=vUwKt2ERucY",
+   "credit": "@bluejay1010 on YouTube · Butter + Dynamite",
+   "found": "2026-12-31",
+   "check": true
+  },
+  {
+   "show": "2026-0020-goyang-n2",
+   "moment": "butter-trio",
+   "url": "https://www.youtube.com/watch?v=qQ_vgmszTVs",
+   "credit": "@kimbillly on YouTube · Butter",
+   "found": "2026-12-31",
+   "check": true
+  },
+  {
+   "show": "2026-0020-goyang-n2",
+   "moment": "dynamite-dance-break",
+   "url": "https://www.youtube.com/watch?v=45BVk_fCGOM",
+   "credit": "@lingo_ykjk on YouTube · Dynamite",
+   "found": "2026-12-31",
+   "check": true
+  },
+  {
+   "show": "2026-0020-goyang-n2",
+   "moment": "jimin-hip-rolls",
+   "url": "https://www.youtube.com/watch?v=l8-yN63-7K4",
+   "credit": "@itsmefann_95 on YouTube · 2.0 (Jimin focus)",
+   "found": "2026-12-31",
+   "check": true
+  },
+  {
+   "show": "2026-0020-goyang-n2",
+   "moment": "jk-sings-arirang",
+   "url": "https://www.youtube.com/watch?v=ELqNwtGUKfw",
+   "credit": "@kimbillly on YouTube · Body to Body",
+   "found": "2026-12-31",
+   "check": true
+  },
+  {
+   "show": "2026-0020-goyang-n2",
+   "moment": "into-the-sun-adlibs",
+   "url": "https://www.youtube.com/watch?v=7V7jbZ7bHCY",
+   "credit": "@kimbillly on YouTube · Into the Sun",
+   "found": "2026-12-31",
+   "check": true
+  },
+  {
+   "show": "2026-0030-goyang-n3",
+   "moment": "into-the-sun-adlibs",
+   "url": "https://www.youtube.com/watch?v=rqXHhI8ugKQ",
+   "credit": "@MrVIRUSAlexx on YouTube · Into the Sun",
+   "found": "2026-12-31",
+   "check": true
+  },
+  {
+   "show": "2026-0030-goyang-n3",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=bXJsPoTCjY0",
+   "credit": "@Kittyganggbliss on YouTube · Surprise song: Spring Day",
+   "found": "2026-12-31",
+   "check": true
   }
  ],
  "featured": [],
@@ -4037,6 +3981,111 @@
    "show": "2026-0665-jakarta-n3",
    "moment": "into-the-sun-adlibs",
    "url": "https://www.youtube.com/watch?v=QKvRPllwqcw"
+  },
+  {
+   "show": "2026-0650-jakarta-n1",
+   "moment": "butter-trio",
+   "url": "https://www.youtube.com/shorts/f75G9-s8NBQ"
+  },
+  {
+   "show": "2026-0070-tampa-n2",
+   "moment": "hobi-mic-drop-intro",
+   "url": "https://www.youtube.com/watch?v=AwbrBnl9fTU"
+  },
+  {
+   "show": "2026-0070-tampa-n2",
+   "moment": "jimin-hip-rolls",
+   "url": "https://www.youtube.com/watch?v=m1ABjIrsypM"
+  },
+  {
+   "show": "2026-0070-tampa-n2",
+   "moment": "into-the-sun-adlibs",
+   "url": "https://www.youtube.com/watch?v=HdT9yQn1RAw"
+  },
+  {
+   "show": "2026-0060-tampa-n1",
+   "moment": "butter-trio",
+   "url": "https://www.youtube.com/watch?v=ZxoseekbAGM"
+  },
+  {
+   "show": "2026-0060-tampa-n1",
+   "moment": "dynamite-dance-break",
+   "url": "https://www.youtube.com/watch?v=ZxoseekbAGM"
+  },
+  {
+   "show": "2026-0060-tampa-n1",
+   "moment": "into-the-sun-adlibs",
+   "url": "https://www.youtube.com/watch?v=YlaFErfLu3A"
+  },
+  {
+   "show": "2026-0050-tokyo-n2",
+   "moment": "jk-sings-arirang",
+   "url": "https://www.youtube.com/watch?v=sEPz6csjb2Y"
+  },
+  {
+   "show": "2026-0050-tokyo-n2",
+   "moment": "into-the-sun-adlibs",
+   "url": "https://www.youtube.com/watch?v=OwHJFifznB4"
+  },
+  {
+   "show": "2026-0040-tokyo-n1",
+   "moment": "hobi-mic-drop-intro",
+   "url": "https://www.youtube.com/watch?v=s5bFL_y5VAs"
+  },
+  {
+   "show": "2026-0040-tokyo-n1",
+   "moment": "butter-trio",
+   "url": "https://www.youtube.com/watch?v=s5bFL_y5VAs"
+  },
+  {
+   "show": "2026-0040-tokyo-n1",
+   "moment": "dynamite-dance-break",
+   "url": "https://www.youtube.com/watch?v=s5bFL_y5VAs"
+  },
+  {
+   "show": "2026-0040-tokyo-n1",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=tS-HGrfoDvQ"
+  },
+  {
+   "show": "2026-0040-tokyo-n1",
+   "moment": "first-crystal-snow",
+   "url": "https://www.youtube.com/watch?v=3ty7zA3LdlI"
+  },
+  {
+   "show": "2026-0030-goyang-n3",
+   "moment": "into-the-sun-adlibs",
+   "url": "https://www.youtube.com/watch?v=6r9VcAlTpPs"
+  },
+  {
+   "show": "2026-0030-goyang-n3",
+   "moment": "who-says-dj-spin-that",
+   "url": "https://www.youtube.com/watch?v=uvb9iAFTwS0"
+  },
+  {
+   "show": "2026-0020-goyang-n2",
+   "moment": "butter-trio",
+   "url": "https://www.youtube.com/watch?v=efHZAhrag7A"
+  },
+  {
+   "show": "2026-0020-goyang-n2",
+   "moment": "dynamite-dance-break",
+   "url": "https://www.youtube.com/watch?v=tWk1vKSujvY"
+  },
+  {
+   "show": "2026-0020-goyang-n2",
+   "moment": "jimin-hip-rolls",
+   "url": "https://www.youtube.com/watch?v=AIlN4LZq6V0"
+  },
+  {
+   "show": "2026-0020-goyang-n2",
+   "moment": "jk-sings-arirang",
+   "url": "https://www.youtube.com/watch?v=Rz4uGHl2KvA"
+  },
+  {
+   "show": "2026-0020-goyang-n2",
+   "moment": "into-the-sun-adlibs",
+   "url": "https://www.youtube.com/watch?v=6eM3QFdcjkw"
   }
  ],
  "finderLastRun": {
