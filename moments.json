@@ -2863,54 +2863,48 @@
    "moment": "butter-trio",
    "url": "https://www.youtube.com/watch?v=mqioAcUefeE",
    "credit": "@BangtanMagictales on YouTube · Butter",
-   "found": "2026-12-31",
-   "check": true
+   "found": "2026-12-31"
   },
   {
    "show": "2026-0060-tampa-n1",
    "moment": "butter-trio",
    "url": "https://www.youtube.com/watch?v=2P7M62t14ig",
    "credit": "@amimom2020 on YouTube · Butter",
-   "found": "2026-12-31",
-   "check": true
+   "found": "2026-12-31"
   },
   {
    "show": "2026-0060-tampa-n1",
    "moment": "dynamite-dance-break",
    "url": "https://www.youtube.com/watch?v=eyycS8EW0Kg",
    "credit": "@amimom2020 on YouTube · Dynamite",
-   "found": "2026-12-31",
-   "check": true
+   "found": "2026-12-31"
   },
   {
    "show": "2026-0060-tampa-n1",
    "moment": "into-the-sun-adlibs",
    "url": "https://www.youtube.com/watch?v=gHAQzof-jaM",
    "credit": "@amimom2020 on YouTube · Into the Sun",
-   "found": "2026-12-31",
-   "check": true
+   "found": "2026-12-31"
   },
   {
    "show": "2026-0070-tampa-n2",
    "moment": "into-the-sun-adlibs",
    "url": "https://www.youtube.com/watch?v=T_zBv8vmarw",
    "credit": "@powdrrrpuff on YouTube · Into the Sun",
-   "found": "2026-12-31",
-   "check": true
+   "found": "2026-12-31"
   },
   {
    "show": "2026-0070-tampa-n2",
    "moment": "hobi-mic-drop-intro",
    "url": "https://www.youtube.com/watch?v=XP6kT_KcgeA",
    "credit": "@powdrrrpuff on YouTube · MIC Drop",
-   "found": "2026-12-31",
-   "check": true
+   "found": "2026-12-31"
   },
   {
    "show": "2026-0070-tampa-n2",
    "moment": "jimin-hip-rolls",
-   "url": "https://www.youtube.com/watch?v=Ngy_On6FnoM",
-   "credit": "@powdrrrpuff on YouTube · 2.0",
+   "url": "https://www.youtube.com/watch?v=GnFwudFe5p8&t=160s",
+   "credit": "@bluejay1010 on YouTube · 2.0 (part of a 24-min video)",
    "found": "2026-12-31",
    "check": true
   },
@@ -2919,38 +2913,34 @@
    "moment": "dynamite-dance-break",
    "url": "https://www.youtube.com/watch?v=vUwKt2ERucY",
    "credit": "@bluejay1010 on YouTube · Butter + Dynamite",
-   "found": "2026-12-31",
-   "check": true
+   "found": "2026-12-31"
   },
   {
    "show": "2026-0020-goyang-n2",
    "moment": "butter-trio",
    "url": "https://www.youtube.com/watch?v=qQ_vgmszTVs",
    "credit": "@kimbillly on YouTube · Butter",
-   "found": "2026-12-31",
-   "check": true
+   "found": "2026-12-31"
   },
   {
    "show": "2026-0020-goyang-n2",
    "moment": "dynamite-dance-break",
    "url": "https://www.youtube.com/watch?v=45BVk_fCGOM",
    "credit": "@lingo_ykjk on YouTube · Dynamite",
-   "found": "2026-12-31",
-   "check": true
+   "found": "2026-12-31"
   },
   {
    "show": "2026-0020-goyang-n2",
    "moment": "jimin-hip-rolls",
    "url": "https://www.youtube.com/watch?v=l8-yN63-7K4",
    "credit": "@itsmefann_95 on YouTube · 2.0 (Jimin focus)",
-   "found": "2026-12-31",
-   "check": true
+   "found": "2026-12-31"
   },
   {
    "show": "2026-0020-goyang-n2",
    "moment": "jk-sings-arirang",
-   "url": "https://www.youtube.com/watch?v=ELqNwtGUKfw",
-   "credit": "@kimbillly on YouTube · Body to Body",
+   "url": "https://www.youtube.com/watch?v=70YTxOcnMuc",
+   "credit": "@1013JiMinutes on YouTube · Body to Body",
    "found": "2026-12-31",
    "check": true
   },
@@ -2959,24 +2949,21 @@
    "moment": "into-the-sun-adlibs",
    "url": "https://www.youtube.com/watch?v=7V7jbZ7bHCY",
    "credit": "@kimbillly on YouTube · Into the Sun",
-   "found": "2026-12-31",
-   "check": true
+   "found": "2026-12-31"
   },
   {
    "show": "2026-0030-goyang-n3",
    "moment": "into-the-sun-adlibs",
    "url": "https://www.youtube.com/watch?v=rqXHhI8ugKQ",
    "credit": "@MrVIRUSAlexx on YouTube · Into the Sun",
-   "found": "2026-12-31",
-   "check": true
+   "found": "2026-12-31"
   },
   {
    "show": "2026-0030-goyang-n3",
    "moment": "who-says-dj-spin-that",
    "url": "https://www.youtube.com/watch?v=bXJsPoTCjY0",
    "credit": "@Kittyganggbliss on YouTube · Surprise song: Spring Day",
-   "found": "2026-12-31",
-   "check": true
+   "found": "2026-12-31"
   }
  ],
  "featured": [],
@@ -4086,6 +4073,16 @@
    "show": "2026-0020-goyang-n2",
    "moment": "into-the-sun-adlibs",
    "url": "https://www.youtube.com/watch?v=6eM3QFdcjkw"
+  },
+  {
+   "show": "2026-0070-tampa-n2",
+   "moment": "jimin-hip-rolls",
+   "url": "https://www.youtube.com/watch?v=Ngy_On6FnoM"
+  },
+  {
+   "show": "2026-0020-goyang-n2",
+   "moment": "jk-sings-arirang",
+   "url": "https://www.youtube.com/watch?v=ELqNwtGUKfw"
   }
  ],
  "finderLastRun": {
