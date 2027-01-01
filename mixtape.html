@@ -103,6 +103,7 @@ ol.list button{width:52px;height:52px;border-radius:12px;border:2px solid var(--
 <div class="row" style="margin-top:14px"><button type="button" class="btn" id="sV">Make the video</button><button type="button" class="btn" data-pic="0">Save the tape</button><button type="button" class="btn" data-pic="1">Save the track list</button><button type="button" class="btn" data-pic="2">Save the liner notes</button><button type="button" class="btn" id="cap">Copy a caption</button></div>
 <p id="say" role="status"></p><div id="out"></div></section>
 <section class="step more" id="journal" hidden><h2>My flip journal</h2><p>Your year as a little book that flips by itself. Every page gets one of your moments, your photo and one of your songs. Your tape is on the last page.</p>
+<button type="button" class="btn go" id="jAdd" style="width:100%;margin-bottom:14px">Add photos or videos</button>
 <canvas id="jv" role="img" aria-label="Your flip journal. Tap to watch it."></canvas>
 <button type="button" class="btn go" id="jPlay" style="width:100%;min-height:68px;font-size:23px">Watch it flip</button>
 <div class="row" style="margin-top:10px"><button type="button" class="btn" id="jMake">Make the video</button><button type="button" class="btn" id="jCap">Copy a caption</button></div>
@@ -320,6 +321,7 @@ $("jMake").onclick=async()=>{const mime=window.MediaRecorder&&["video/mp4;codecs
   await new Promise(ok=>{(function go(){const t=(performance.now()-t0)/1000;b.draw(x,720,Math.min(t,all-.01));jx.setTransform(1,0,0,1,0,0);jx.drawImage(c,0,0,jv.width,jv.height);jSay(`Making your video. Keep this page open: ${Math.max(0,Math.ceil(all-t))}`);t>=all?ok():setTimeout(go,33)})()});
   rec.stop();await end;const mp4=mime.includes("mp4");await give(new Blob(ch,{type:mime.split(";")[0]}),"my-2026-flip-journal."+(mp4?"mp4":"webm"),"video",$("jOut"),jSay);if(!mp4)jSay("Ready. This browser made a WebM, which iPhones can't play. Use Safari or Chrome for an MP4.");track("journal/video/"+S.size)}
   catch(e){jSay("The video didn't finish. Try again.")}busy=false;$("jMake").disabled=$("jPlay").disabled=false;$("jPlay").textContent="Watch it flip"};
+$("jAdd").onclick=()=>{step(1);$("jHint").hidden=false;$("tabs").scrollIntoView({block:"start"});track("journal/add")};
 $("jCap").onclick=()=>{const p=jPages(),m=`My 2026 in ${p.length||7} page${p.length===1?"":"s"} 📖💜\n${p.length?"\n"+p.map((v,i)=>`${i+1}. ${v.moment||v.song||"📷"}`).join("\n")+"\n":""}\nMade with @djspinthat0613. Make yours: djspinthat.net/mixtape.html`;
   (navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).then(()=>jSay("Caption copied. Paste it in your post.")).catch(()=>{const a=document.createElement("textarea");a.value=m;a.rows=12;a.setAttribute("aria-label","Your caption");$("jOut").replaceChildren(a);a.select();jSay("Copy your caption from the box below.")})};
 /* ---- listening: each song opens in the fan's app; the full playlist goes through Tune My Music ---- */
