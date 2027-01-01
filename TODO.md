@@ -2,6 +2,7 @@
 
 - [ ] **Fan edits:** recut the ARIRANG "Dynamite" edit to the Tropical Remix.
 - [ ] **Fan edits (on hold):** new edit to Jung Kook's "Euphoria". Still to decide: whose footage (SUGA, JK or mix), which clips, and versions (full song for the Fan edits page + silent 1-min and short cuts for Reels/TikTok). Send an audio copy of the song to time cuts to the beat.
+- [x] **Whole site:** Lexend replaces Geist and the small label fonts, B-Sides and Spec Check share one yellow, birthday candles line up on phones. Live 2026-12-31.
 - [x] **Music tab:** Watch it on YouTube box (official videos for the goal songs, #youtube) with a link from DJ Spin TV, and One More Night added to the ARIRANG 300M card, with Come Over as a bonus track. Live 2026-12-31.
 - [x] **V's birthday:** candle lit on the Tour tab and five Jakarta Night 3 videos in the Journal. Backstage photo still to add. Live 2026-12-29.
 - [x] **Tour tab:** old Jakarta soundcheck card removed, so Bangtan birthdays is first for V's birthday week. Live 2026-12-28.
@@ -31,7 +32,6 @@
 - [x] **Fan edits:** SUGA-only "with you?" switch (+ shelf card) and Babydoll update with Paris Day 1 clips. Live 2026-12-11.
 - [x] **Scrapbook on phones:** the "Birthdays & firsts" card row was stretching moments.html about 3× wider than the screen; now the page fits and the cards swipe inside their own box. Live 2026-12-11.
 
-- [ ] **Whole site:** change Geist (and the small Geist Mono labels) to Lexend, preview first. New Year and Mixtape pages already done.
 - [ ] **Marketing angle:** tell the site's story through a little ARMY: a young fan who loves all things BTS, handing out freebies and meeting ARMY at shows and live viewings. (Details kept off this public repo.)
 - [ ] **Reddit for the nightly update:** add `www.reddit.com` to the Default cloud environment's allowed domains, then add a step that reads r/bangtan's newest posts.
 - [ ] **Moments board step 4 ideas:** "ARMY who lit up the board" thank-you list and contributor cards.
