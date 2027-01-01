@@ -97,7 +97,7 @@ ${FOOT}
 document.getElementById('share').addEventListener('click',function(){if(navigator.share)navigator.share({title:'DJ Spin That',text:t,url:u}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){document.getElementById('share').textContent='Link copied'});});
 document.getElementById('card').addEventListener('click',function(e){if(!window.DJCard)return;DJCard.share({allowPhoto:true,kicker:${JSON.stringify('BTS ARIRANG Tour · '+fmt(s.date))},headline:${JSON.stringify('I was at '+s.city+'\n'+night)},sub:${JSON.stringify(s.venue||'')},label:'The DJ spun',lines:${JSON.stringify(titles)},cta:'What did YOUR night get? 👇',url:${JSON.stringify('djspinthat.net/s/'+slug)},file:${JSON.stringify('dj-spin-that-'+slug)},text:t+' '+u,track:${JSON.stringify('show/'+slug)}},e.currentTarget)});
 document.getElementById('cardHome').addEventListener('click',function(e){if(!window.DJCard)return;DJCard.share({mood:'home',allowPhoto:true,kicker:${JSON.stringify('BTS ARIRANG Tour · '+fmt(s.date))},headline:${JSON.stringify('Watching '+s.city+' '+night+' from home')},sub:${JSON.stringify((s.venue?s.venue+' · ':'')+'cheering from afar 💜')},label:'The DJ spun',lines:${JSON.stringify(titles)},cta:'Where did YOU watch from? 👇',url:${JSON.stringify('djspinthat.net/s/'+slug)},file:${JSON.stringify('dj-spin-that-'+slug+'-from-home')},text:'Watching from home 💜 '+t+' '+u,track:${JSON.stringify('show/'+slug+'/home')}},e.currentTarget)});})();</script>
-</body></html>
+<script defer src="/lang-tip.js?v=1"></script></body></html>
 `;
   fs.writeFileSync(path.join(OUT,slug+'.html'),html)}
 
@@ -143,7 +143,7 @@ ${group(newest,regionOf).map(([r,l])=>{const c=group(l,s=>s.city+s.date.slice(0,
 ${later.length?`<details class="rg"><summary><span><b>Coming up</b><small>Next: ${esc(later[0].city)} ${esc(nightLabel(later[0]))} · ${esc(fmt(later[0].date).replace(/, \d+$/,''))}</small></span></summary><div class="in">${byMonth(later).map(([k,l])=>`<section><h3>${esc(month(k))}</h3><div class="list">${l.map(s=>`<span class="up" data-t="${s.date}" data-k="${esc([s.city,s.country,fmt(s.date),month(s.date.slice(0,7))].join(' '))}"><span><b>${esc(s.city)} ${esc(nightLabel(s))}</b><span class="sg">Coming up</span></span><span class="d">${esc(fmt(s.date))}</span></span>`).join('')}</div></section>`).join('\n')}</div></details>`:''}
 <div class="row left"><a class="btn main" href="/#left-to-play" data-goatcounter-click="s/left-to-play">See what’s left to play →</a></div></div>
 ${LISTJS}
-${FOOT}</body></html>
+${FOOT}<script defer src="/lang-tip.js?v=1"></script></body></html>
 `);
  fs.writeFileSync(path.join(OUT,'index.json'),JSON.stringify(index));
 
