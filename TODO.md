@@ -6,6 +6,7 @@
 - [x] **Music tab:** Watch it on YouTube box (official videos for the goal songs, #youtube) with a link from DJ Spin TV, and One More Night added to the ARIRANG 300M card, with Come Over as a bonus track. Live 2026-12-31.
 - [x] **V's birthday:** candle lit on the Tour tab and five Jakarta Night 3 videos in the Journal. Backstage photo still to add. Live 2026-12-29.
 - [x] **Tour tab:** old Jakarta soundcheck card removed, so Bangtan birthdays is first for V's birthday week. Live 2026-12-28.
+- [x] **B-Sides:** Speak English?! B-Side (Jung Kook), first in @gofilipinaflow’s section. Live 2027-01-01.
 - [x] **B-Sides:** 10 new cards (Meme Matches, Water Memes), 19 more @gofilipinaflow memes, her own link djspinthat.net/gofilipinaflow/, and Friends is the second tab. Live 2027-01-01.
 - [x] **B-Sides:** 5 new Jin and Wootteo cards (Why does it get harder?, MM YUMMY and MMMM YEMMY, short and long), at the top of the page. Live 2026-12-27.
 - [x] **Site space:** old post videos and rabbit-hole videos moved to the archive-old-posts branch, about 80 MB cleared. Live 2026-12-27.
