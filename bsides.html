@@ -82,7 +82,7 @@ footer{text-align:center;font-size:17px;color:#d6cae6;padding:10px 16px 40px}
 <main>
 <section class="why" aria-labelledby="why"><h2 id="why">Why “B-Sides”?</h2><p>A vinyl single has two sides. The A-side is the hit. The B-side is the extra track on the back, and it’s often the one fans love most.</p><p>Our cards work the same way. There’s a BTS clip on one side and a meme on the other. So flip it over.</p></section>
 <section id="one" hidden></section>
-<nav id="tabs" aria-label="B-Sides, GIFs or Friends"></nav>
+<nav id="tabs" aria-label="B-Sides, Friends or GIFs"></nav>
 <h2 class="pick" id="pick">Pick your member</h2>
 <div id="who" role="group" aria-labelledby="pick"></div>
 <div id="shelves"></div>
@@ -386,7 +386,7 @@ const big=i=>`<button id="back">Close</button><article class="item" data-id="${i
 const tiles=(its,now)=>`<div class="grid">${its.map(i=>`<a class="tile" href="#${i.id}"${i===now?' aria-current="true"':''}><img src="${i.poster}" alt="" loading="lazy"><span>${i.name}</span></a>`).join('')}</div>`;
 function list(){
  const now=open(),g=tab==='gifs';
- $('#tabs').innerHTML=[['sides','B-Sides'],['gifs','GIFs'],['pals','Friends']].map(([k,t])=>`<button data-tab="${k}" aria-pressed="${k===tab}">${t}</button>`).join('');
+ $('#tabs').innerHTML=[['sides','B-Sides'],['pals','Friends'],['gifs','GIFs']].map(([k,t])=>`<button data-tab="${k}" aria-pressed="${k===tab}">${t}</button>`).join('');
  const pals=tab==='pals';$('#friends').hidden=!pals;$('#tip').hidden=pals;$('#pick').hidden=$('#who').hidden=$('#shelves').hidden=pals;if(pals){
   const pfew=wide.matches?6:mid.matches?4:2,first=i=>PWHO.findIndex(([k])=>i.in.includes(k)),pick=PF.filter(i=>pwho==='A'||i.in.includes(pwho)).sort((x,y)=>first(x)-first(y));
   const box=(t,its,k)=>{const long=k&&its.length>pfew,cut=long&&!more.has(k);return its.length?`<section class="shelf"><h2>${t}</h2>${tiles(cut?its.slice(0,pfew):its,now)}${long?`<button class="all" data-more="${k}">${cut?`Show all ${its.length}`:'Show fewer'}</button>`:''}</section>`:''};
