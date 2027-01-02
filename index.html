@@ -1822,6 +1822,29 @@ html.mu-units #disco{padding-bottom:4px}
 .yt-jump{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;margin:0 0 18px;padding:12px 18px;border-radius:12px;border:2px solid #ff5468;background:#1a1129;color:#fff;text-decoration:none;font:700 19px/1.3 var(--v2sans)}
 .yt-jump:focus-visible{outline:4px solid #fff;outline-offset:3px}
 @media (max-width:560px){.yt-go{grid-template-columns:1fr}}
+/* Suga's birthday goals + No Premium card (Jan 2027): sits under the loaded tape; birthday card leaves after March 9 */
+.sb-box{margin:16px 0 0;padding:20px;border-radius:14px;border:2px solid #ff63a9;background:#1a1129;color:#fff;font:500 19px/1.45 var(--v2sans);scroll-margin-top:90px}
+.sb-box[hidden]{display:none}
+.sb-box h3{margin:0 0 14px;font:400 clamp(28px,6.5vw,36px)/1.15 var(--hfont);color:#fff}
+.sb-box p{margin:0}
+.sb-box .sb-top{display:flex;align-items:center;gap:16px;margin:0 0 24px}
+.sb-top b{flex:none;font:400 clamp(64px,17vw,92px)/.9 var(--hfont);color:#ffc6d2}
+.sb-top span{font:600 21px/1.3 var(--v2sans)}
+.sb-goals{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.sb-goals .r{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px}
+.sb-goals b{font:700 28px/1.2 var(--v2sans)}.sb-goals em{font:600 19px/1.3 var(--v2sans);color:#ffc6d2}
+.sb-goals .st-bar{margin:8px 0 6px;height:16px}
+.sb-box .sb-fine{margin-top:18px;font-size:18px;color:#d8cde6}
+.np-box{border-color:#1ed760}
+.np-steps{list-style:none;counter-reset:n;margin:0 0 20px;padding:0;display:grid;gap:16px}
+.np-steps li{counter-increment:n;position:relative;padding-left:56px;min-height:42px}
+.np-steps li::before{content:counter(n);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#1ed760;color:#08210f;font:700 22px/1 var(--v2sans)}
+.np-steps b{display:block;font:700 22px/1.3 var(--v2sans)}
+.np-go{display:grid;gap:12px}
+.np-go a,.np-go button{display:flex;align-items:center;justify-content:center;min-height:64px;padding:12px 18px;border-radius:12px;border:2px solid transparent;font:700 21px/1.25 var(--v2sans);text-align:center;text-decoration:none;cursor:pointer}
+.np-go a{background:#1ed760;color:#08210f}.np-go button{background:transparent;border-color:rgba(255,255,255,.5);color:#fff}
+.np-go a:focus-visible,.np-go button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+@media (min-width:640px){.np-go{grid-template-columns:1fr 1fr}}
 /* stream goals: one YouTube button (on the loaded tape), compact 300M list */
 .a3box .a3-bonus{margin:8px 0 0;font:500 18px/1.45 var(--v2sans);color:#e9e4ee}
 .a3box .a3-row .svc.dp,#mgList .mg .svc.dp,#mgList .mg .svc.yt{display:none}
@@ -2212,6 +2235,26 @@ if(Date.now()>=Date.UTC(2027,0,4,10)||/holDate=2027-01-(0[4-9]|[1-3])/.test(loca
       <div class="st-yay" id="stYay" hidden></div>
       <div class="tp-deck" id="tpDeck" role="group" aria-label="Stream goal tapes"><p class="sc-wait">Loading the tapes…</p></div>
       <div class="tp-now" id="tpNow" aria-live="polite"></div>
+      <div class="sb-box" id="sugaGoal" role="group" aria-labelledby="sugaGoalH" hidden>
+        <h3 id="sugaGoalH">Haegeum for Suga's birthday</h3>
+        <p class="sb-top"><b id="sbDays"></b><span id="sbLabel"></span></p>
+        <ul class="sb-goals" id="sbGoals"></ul>
+        <p class="sb-fine">Goals are for the end of March 9 in Korea. Spotify plays only.</p>
+      </div>
+      <div class="sb-box np-box" id="noPremium" role="group" aria-labelledby="noPremiumH">
+        <h3 id="noPremiumH">No Premium? Start here</h3>
+        <ol class="np-steps">
+          <li><b>Use free Spotify</b>Free plays count too. A computer is easiest, because the phone app limits how long you can pick songs each day.</li>
+          <li><b>Let it play</b>A play counts after 30 seconds. The whole song is best, with the sound on.</li>
+          <li><b>Mix it in</b>Put Haegeum in a playlist with other songs instead of looping it.</li>
+          <li><b>Bring one more ARMY</b>More people listening helps the most.</li>
+        </ol>
+        <div class="np-go">
+          <a href="https://open.spotify.com/track/4bjN59DRXFRxBE1g5ne6B1" target="_blank" rel="noopener" data-track="stream/free/haegeum">Play Haegeum on Spotify</a>
+          <button type="button" id="npShare">Invite a friend</button>
+        </div>
+        <p class="sb-fine">Stationhead needs Spotify Premium or Apple Music, so you can skip it.</p>
+      </div>
       <div class="yt-box" id="ytWatch" role="group" aria-labelledby="ytWatchH">
         <h3 id="ytWatchH">Watch it on YouTube</h3>
         <p class="yt-lead">YouTube is back on Billboard in 2027.</p>
@@ -4868,6 +4911,20 @@ function a300(A){const el=document.getElementById("a300");if(!el||!A)return;
   el.innerHTML=`<h3><small>💜 HELP ARIRANG SET THE RECORD</small>Every ARIRANG song past 300M</h3>
 <div class="a3-big">${done} of ${total} ✓<small>songs past 300M</small></div>
 <p>ARIRANG is on day ${dayN}. The fastest album to get every song past 300M on Spotify is ${E(rec.album||"Midnights")}, at ${rec.days||748} days. ${total-done>0?`Just ${total-done} to go:`:"ARIRANG did it! 🎉"}</p>${rows}`;el.hidden=false}
+/* Suga's birthday goals: everything is worked out from Haegeum's numbers in streams.json */
+function bday(){const el=document.getElementById("sugaGoal"),x=songs.find(s=>s.id==="haegeum");if(!el)return;
+  const START=Date.UTC(2027,2,8,15),END=START+864e5,now=Date.now(),n=x&&est(x); /* March 9 in Korea */
+  if(!n||x.reached||now>=END){el.hidden=true;return}
+  const d=Math.ceil((START-now)/864e5),left=(END-now)/864e5;
+  document.getElementById("sbDays").textContent=d>0?d:"🎂";
+  document.getElementById("sbLabel").textContent=d>0?(d===1?"day":"days")+" until March 9 in Korea":"It's Suga's birthday in Korea!";
+  const per=v=>v>=1e6?(v/1e6).toFixed(1)+" million":(Math.ceil(v/5e3)*5e3).toLocaleString("en-US");
+  document.getElementById("sbGoals").innerHTML=[[925e6,"First goal"],[935e6,"Stretch goal"],[1e9,"The dream"]].map(([g,t])=>{const ok=n>=g,name=g>=1e9?"1 billion":g/1e6+" million";
+    return `<li><div class="r"><b>${name}</b><em>${ok?"Done! 🎉":t}</em></div><div class="st-bar" role="progressbar" aria-label="Progress to ${name}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.min(100,Math.floor((n-9e8)/(g-9e8)*100))}"><i style="width:${Math.max(3,Math.min(100,(n-9e8)/(g-9e8)*100)).toFixed(1)}%"></i></div>${ok?"Thank you, ARMY 💜":left>1?`Needs about ${per((g-n)/left)} plays a day`:big(g-n)+" to go"}</li>`}).join("")
+    +(x.daily?`<li>Right now Haegeum gets about <strong>${(Math.round(x.daily/5e3)*5e3).toLocaleString("en-US")}</strong> a day. Bars start at 900 million.</li>`:"");
+  el.hidden=false}
+document.getElementById("npShare").addEventListener("click",()=>{try{track("share-page/haegeum-free")}catch(_){}
+  doShare("Haegeum to 1 billion",`No Premium? You can still help Haegeum get to 1 billion. Free Spotify plays count 💜`,"https://djspinthat.net/#stream")});
 function drawDeck(){deck.innerHTML=focus.map(tape).join("")}
 function tick(){songs.forEach(x=>{const n=est(x);if(n==null)return;const p=pct(x,n);
   deck.querySelectorAll(`[data-tn="${x.id}"]`).forEach(e=>e.textContent=big(n));
@@ -4886,7 +4943,7 @@ document.getElementById("stShare").addEventListener("click",()=>{
   doShare("Keep it spinning · DJ Spin That",`Help ARMY hit the stream goals! ${bits.join(" · ")} 🎧💜`,"https://djspinthat.net/#stream")});
 fetch("streams.json?v="+Date.now().toString(36).slice(0,-4),{cache:"no-cache"}).then(r=>r.json()).then(d=>{
   songs=d.songs||[];const live=songs.filter(x=>!x.reached||x.hot100);focus=live.filter(x=>x.focus).slice(0,2);if(!focus.length)focus=live.slice(0,2);
-  yay(songs.filter(x=>x.reached));a300(d.arirang300);
+  yay(songs.filter(x=>x.reached));a300(d.arirang300);bday();setInterval(bday,60000);
   drawDeck();panel();more.innerHTML=live.filter(x=>!focus.includes(x)&&!x.a300).map(moreRow).join("")+(d.album?albumRow(d.album):"");
   if(d.updated)document.getElementById("stNote").insertAdjacentText("afterbegin",`Updated ${day(d.updated)}. `);
   setInterval(()=>{if(!document.hidden)tick()},reduce?60000:1000);
@@ -4897,7 +4954,7 @@ fetch("streams.json?v="+Date.now().toString(36).slice(0,-4),{cache:"no-cache"}).
 /* ===== Music tab clean-up (Dec 2026): 4 mini tabs, one station at a time, share a station ===== */
 (()=>{const nav=document.getElementById("muNav");if(!nav)return;const R=document.documentElement;
  const VIEWS={disco:"checklist",stream:"stream",vault:"vault",credits:"liner-notes"};
- const ID2VIEW={disco:"disco",stream:"stream",ytWatch:"stream",vault:"vault",credits:"credits",thanks:"credits",units:"disco"};
+ const ID2VIEW={disco:"disco",stream:"stream",ytWatch:"stream",sugaGoal:"stream",noPremium:"stream",vault:"vault",credits:"credits",thanks:"credits",units:"disco"};
  Object.assign(TAB_ALIAS,{"liner-notes":["music","credits"],lyrics:["music","credits"],subunits:["music","units"],"song-vault":["music","vault"],"stream-goals":["music","stream"]});
  const top=()=>{let t=0;const vh=innerHeight;for(const id of ["v2head","tabbar"]){const e=document.getElementById(id);if(!e)continue;const cs=getComputedStyle(e);if(cs.display==="none")continue;const r=e.getBoundingClientRect();
    if(cs.position==="fixed"&&r.top>vh/2)continue;if(cs.position==="fixed"||cs.position==="sticky")t=Math.max(t,(parseFloat(cs.top)||0)+r.height)}
